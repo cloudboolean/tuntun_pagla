@@ -4,6 +4,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SERVICES } from "@/data/services";
+import { assetUrl } from "@/utils/assetUrl";
 
 const HERO_LINKS = SERVICES.slice(0, 4);
 
@@ -52,7 +53,7 @@ export function HeroSection() {
           <div className="space-y-3 sm:space-y-4 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
               <img
-                src="/assets/images/about-team.jpg"
+                src={assetUrl("assets/images/about-team.jpg")}
                 alt="CloudBoolean Technology team collaborating on software architecture"
                 className="aspect-[16/10] w-full object-cover"
               />

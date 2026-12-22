@@ -5,6 +5,7 @@ import { FOOTER_QUICK_LINKS, SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Container } from "@/components/ui/Container";
+import { assetUrl } from "@/utils/assetUrl";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -132,7 +133,7 @@ export function Footer() {
             <Link to="/terms" className="hover:text-[var(--ink)]">
               Terms of Service
             </Link>
-            <a href="/sitemap.xml" className="hover:text-[var(--ink)]">
+            <a href={assetUrl("sitemap.xml")} className="hover:text-[var(--ink)]">
               Sitemap
             </a>
           </div>

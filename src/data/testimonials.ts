@@ -1,4 +1,5 @@
 import type { NormalTestimonialAuthor, VideoTestimonial } from "@/types";
+import { assetUrl } from "@/utils/assetUrl";
 
 /**
  * Normal testimonials strictly display ONLY who made the testimonial
@@ -82,7 +83,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     topic: "Web Platform Modernization & Lead Generation Setup",
     duration: "02:14",
     recordedYear: "2026",
-    posterImage: "/assets/images/case-marketing.jpg",
+    posterImage: assetUrl("assets/images/case-marketing.jpg"),
     chapters: ["Website Architecture", "Lead Funnel Setup", "Ad Profile Launch"],
   },
   {
@@ -95,7 +96,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     topic: "Scaling Multi-Store Retail Operations with Custom ERP",
     duration: "02:48",
     recordedYear: "2026",
-    posterImage: "/assets/images/case-retail.jpg",
+    posterImage: assetUrl("assets/images/case-retail.jpg"),
     chapters: ["Inventory Consolidation", "Sales & Purchase Flows", "Daily Reporting"],
   },
   {
@@ -108,7 +109,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     topic: "Unifying Clinic Appointments, Billing & Patient Records",
     duration: "01:56",
     recordedYear: "2026",
-    posterImage: "/assets/images/case-healthcare.jpg",
+    posterImage: assetUrl("assets/images/case-healthcare.jpg"),
     chapters: ["Clinic Onboarding", "Doctor Scheduling", "Consolidated Reporting"],
   },
   {
@@ -121,7 +122,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     topic: "Building Digital Presence & Strategic Client Acquisition",
     duration: "02:05",
     recordedYear: "2026",
-    posterImage: "/assets/images/case-crm.jpg",
+    posterImage: assetUrl("assets/images/case-crm.jpg"),
     chapters: ["Brand Positioning", "Digital Visibility", "Audience Reach"],
   },
 ];

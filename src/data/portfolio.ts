@@ -1,4 +1,5 @@
 import type { CaseStudy } from "@/types";
+import { assetUrl } from "@/utils/assetUrl";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -40,7 +41,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "-25%",
     outcomeLabel: "Reduced operational cost",
-    image: "/assets/images/case-retail.jpg",
+    image: assetUrl("assets/images/case-retail.jpg"),
     imageAlt: "Retail ERP dashboard on a POS terminal",
     stack: [".NET Core", "React", "SQL Server", "Azure"],
     serviceSlug: "custom-software",
@@ -90,7 +91,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "+40%",
     outcomeLabel: "Improved operational efficiency",
-    image: "/assets/images/case-healthcare.jpg",
+    image: assetUrl("assets/images/case-healthcare.jpg"),
     imageAlt: "Doctor reviewing a healthcare management dashboard",
     stack: ["ASP.NET Core", "React", "PostgreSQL", "Azure"],
     serviceSlug: "custom-software",
@@ -140,7 +141,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "100%",
     outcomeLabel: "Digitized school operations",
-    image: "/assets/images/case-school.jpg",
+    image: assetUrl("assets/images/case-school.jpg"),
     imageAlt: "Students using laptops with a school ERP on screen",
     stack: ["Node.js", "React", "PostgreSQL", "AWS"],
     serviceSlug: "cloud-devops",
@@ -190,7 +191,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "+38%",
     outcomeLabel: "Higher lead conversion rate",
-    image: "/assets/images/case-crm.jpg",
+    image: assetUrl("assets/images/case-crm.jpg"),
     imageAlt: "Sales team viewing CRM analytics on a large display",
     stack: ["Next.js", "Node.js", "PostgreSQL", "Redis"],
     serviceSlug: "saas-development",
@@ -240,7 +241,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "2.7x",
     outcomeLabel: "Online revenue in 6 months",
-    image: "/assets/images/case-ecom.jpg",
+    image: assetUrl("assets/images/case-ecom.jpg"),
     imageAlt: "Smartphone displaying an e-commerce checkout",
     stack: ["Next.js", "TypeScript", "Razorpay", "GA4"],
     serviceSlug: "web-development",
@@ -290,7 +291,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomeMetric: "+300%",
     outcomeLabel: "Increase in qualified leads",
-    image: "/assets/images/case-marketing.jpg",
+    image: assetUrl("assets/images/case-marketing.jpg"),
     imageAlt: "Laptop showing rising digital marketing analytics",
     stack: ["Technical SEO", "Google Ads", "Meta Ads", "GTM / GA4"],
     serviceSlug: "digital-marketing",

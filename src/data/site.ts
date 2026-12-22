@@ -1,4 +1,5 @@
 import type { NavLinkItem } from "@/types";
+import { assetUrl } from "@/utils/assetUrl";
 
 export const SITE_CONFIG = {
   brandShort: "CloudBoolean",
@@ -6,7 +7,7 @@ export const SITE_CONFIG = {
   tagline: "Custom Software, Cloud & Digital Solutions",
   foundedYear: 2021,
   domain: "https://cloudboolean.com",
-  logoPath: "/assets/images/logo.png",
+  logoPath: assetUrl("assets/images/logo.png"),
   email: "info@cloudboolean.com",
   phone: "+91 9674134655",
   phoneHref: "tel:+919674134655",

@@ -13,6 +13,7 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { COMPANY_VALUES, TRUST_GUARANTEES, WHY_PILLARS } from "@/data/company";
 import { SITE_CONFIG } from "@/data/site";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { assetUrl } from "@/utils/assetUrl";
 
 export function AboutPage() {
   usePageMeta({
@@ -53,7 +54,7 @@ export function AboutPage() {
             <div className="space-y-5 lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
                 <img
-                  src="/assets/images/about-team.jpg"
+                  src={assetUrl("assets/images/about-team.jpg")}
                   alt="CloudBoolean engineering team collaborating around system analytics"
                   className="aspect-[4/3] w-full object-cover"
                 />

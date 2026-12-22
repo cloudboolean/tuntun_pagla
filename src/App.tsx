@@ -13,8 +13,10 @@ import { TestimonialsPage } from "@/pages/TestimonialsPage";
 import { WorkPage } from "@/pages/WorkPage";
 
 export function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <PageShell>
         <Routes>
           <Route path="/" element={<HomePage />} />

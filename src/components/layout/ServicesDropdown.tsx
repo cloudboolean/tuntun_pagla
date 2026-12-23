@@ -13,7 +13,7 @@ export function ServicesDropdown({ open, onClose }: ServicesDropdownProps) {
 
   return (
     <div
-      className="w-[780px] max-w-[92vw] rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] p-6 shadow-[8px_8px_0_rgba(201,192,178,0.42)]"
+      className="w-[780px] max-w-[92vw] rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] p-6 shadow-[8px_8px_0_var(--dropdown-shadow)]"
       role="region"
       aria-label="Services directory"
     >

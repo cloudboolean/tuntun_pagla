@@ -44,7 +44,7 @@ export function HeroClientStrip() {
                     to={dest.to}
                     title={`${client.company} — ${dest.hint}`}
                     aria-label={`${client.company} — ${dest.hint}`}
-                    className="flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                    className="logo-plate flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--logo-border)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
                   >
                     <img
                       src={client.logo}
@@ -68,7 +68,7 @@ export function HeroClientStrip() {
                     key={`${client.id}-dup`}
                     to={dest.to}
                     tabIndex={-1}
-                    className="flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                    className="logo-plate flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--logo-border)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
                   >
                     <img
                       src={client.logo}

@@ -248,7 +248,7 @@ export function Footer() {
                   aria-invalid={Boolean(emailError)}
                   aria-describedby={emailError ? "footer-newsletter-error" : undefined}
                   className={`min-h-[46px] min-w-0 flex-1 rounded-[3px] border bg-[var(--paper-card)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none ${
-                    emailError ? "border-[#b91c1c]" : "border-[var(--line-strong)]"
+                    emailError ? "border-[var(--error)]" : "border-[var(--line-strong)]"
                   }`}
                 />
                 <button
@@ -260,7 +260,7 @@ export function Footer() {
                 </button>
               </form>
               {emailError && (
-                <p id="footer-newsletter-error" role="alert" className="mt-1.5 text-xs font-semibold text-[#991b1b]">
+                <p id="footer-newsletter-error" role="alert" className="mt-1.5 text-xs font-semibold text-[var(--error-text)]">
                   {emailError}
                 </p>
               )}
@@ -273,7 +273,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--line)] pt-5 text-sm text-[var(--quiet)] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--line)] pr-12 pt-5 text-sm text-[var(--quiet)] sm:flex-row sm:items-center sm:pr-14">
           <div className="flex flex-wrap items-center gap-4">
             <span>© {new Date().getFullYear()} {SITE_CONFIG.brandName}</span>
             <span>Thoughtfully engineered. Built to last.</span>

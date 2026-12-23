@@ -34,7 +34,7 @@ export function LivingShowcaseSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1b1815]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1815]/60 to-transparent"
         />
         <div className="absolute bottom-5 left-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:left-8">
           ENGINEERED FOR LONGEVITY

@@ -20,7 +20,7 @@ export function NormalTestimonialCard({
         highlighted ? "border-[var(--signal)] ring-2 ring-[var(--signal)]/30" : "border-[var(--line)]"
       }`}
     >
-      <div className="flex aspect-[20/11] w-full items-center justify-center overflow-hidden border-b border-[var(--line)] bg-[var(--paper-card)] p-4">
+      <div className="logo-plate flex aspect-[20/11] w-full items-center justify-center overflow-hidden border-b border-[var(--logo-border)] p-4">
         <img
           src={author.logo}
           alt={`${author.company} logo`}

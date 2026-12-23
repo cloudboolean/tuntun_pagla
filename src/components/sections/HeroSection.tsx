@@ -59,13 +59,13 @@ export function HeroSection() {
         {/* Subtle warm gradient legibility edge only at bottom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1815]/55 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1815]/65 to-transparent"
         />
 
         {/* Left Hairline Callout (Desktop) */}
         <div className="pointer-events-none absolute left-[4%] top-[44%] hidden items-center gap-3 lg:flex xl:left-[6%]">
-          <div className="h-px w-10 bg-[var(--line-strong)]" />
-          <p className="max-w-[165px] text-xs leading-relaxed text-[var(--ink)]">
+          <div className="h-px w-8 bg-[#4d453d]" />
+          <p className="paper-glass max-w-[175px] rounded-[2px] px-3 py-2 text-xs leading-relaxed text-[var(--ink)]">
             Senior architecture. Built for daily operations.
           </p>
         </div>

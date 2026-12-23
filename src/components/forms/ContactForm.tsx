@@ -215,7 +215,7 @@ export function ContactForm({
 
   const inputClass = (hasError?: boolean) =>
     `mt-1.5 min-h-[48px] w-full rounded-[3px] border bg-[var(--paper)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none ${
-      hasError ? "border-[#b91c1c]" : "border-[var(--line-strong)]"
+      hasError ? "border-[var(--error)]" : "border-[var(--line-strong)]"
     }`;
 
   const trimmedMessageLen = message.trim().length;
@@ -245,7 +245,7 @@ export function ContactForm({
         aria-invalid={Boolean(fieldErrors.service)}
       >
         <legend className="block text-sm font-semibold text-[var(--ink)]">
-          What do you need? <span className="text-[#b91c1c]">*</span>
+          What do you need? <span className="text-[var(--error)]">*</span>
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {SERVICE_CHOICES.map((opt, idx) => {
@@ -279,7 +279,7 @@ export function ContactForm({
           })}
         </div>
         {fieldErrors.service && (
-          <p id="cf-service-error" className="mt-2 text-xs font-semibold text-[#991b1b]">
+          <p id="cf-service-error" className="mt-2 text-xs font-semibold text-[var(--error-text)]">
             {fieldErrors.service}
           </p>
         )}
@@ -289,7 +289,7 @@ export function ContactForm({
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className="block text-sm font-semibold text-[var(--ink)]">
-            Full name <span className="text-[#b91c1c]">*</span>
+            Full name <span className="text-[var(--error)]">*</span>
           </label>
           <input
             ref={nameRef}
@@ -317,7 +317,7 @@ export function ContactForm({
             className={inputClass(Boolean(fieldErrors.name))}
           />
           {fieldErrors.name && (
-            <p id="cf-name-error" className="mt-1.5 text-xs font-semibold text-[#991b1b]">
+            <p id="cf-name-error" className="mt-1.5 text-xs font-semibold text-[var(--error-text)]">
               {fieldErrors.name}
             </p>
           )}
@@ -325,7 +325,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="cf-email" className="block text-sm font-semibold text-[var(--ink)]">
-            Email address <span className="text-[#b91c1c]">*</span>
+            Email address <span className="text-[var(--error)]">*</span>
           </label>
           <input
             ref={emailRef}
@@ -353,7 +353,7 @@ export function ContactForm({
             className={inputClass(Boolean(fieldErrors.email))}
           />
           {fieldErrors.email && (
-            <p id="cf-email-error" className="mt-1.5 text-xs font-semibold text-[#991b1b]">
+            <p id="cf-email-error" className="mt-1.5 text-xs font-semibold text-[var(--error-text)]">
               {fieldErrors.email}
             </p>
           )}
@@ -361,7 +361,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="cf-phone" className="block text-sm font-semibold text-[var(--ink)]">
-            Mobile / WhatsApp number <span className="text-[#b91c1c]">*</span>
+            Mobile / WhatsApp number <span className="text-[var(--error)]">*</span>
           </label>
           <input
             ref={phoneRef}
@@ -392,7 +392,7 @@ export function ContactForm({
             10–15 digits · International example: +91 98765 43210 or +1 415 555 0132
           </p>
           {fieldErrors.phone && (
-            <p id="cf-phone-error" className="mt-1 text-xs font-semibold text-[#991b1b]">
+            <p id="cf-phone-error" className="mt-1 text-xs font-semibold text-[var(--error-text)]">
               {fieldErrors.phone}
             </p>
           )}
@@ -440,7 +440,7 @@ export function ContactForm({
                 htmlFor="cf-preferred-time"
                 className="block text-sm font-semibold text-[var(--ink)]"
               >
-                Preferred time and time zone <span className="text-[#b91c1c]">*</span>
+                Preferred time and time zone <span className="text-[var(--error)]">*</span>
               </label>
               <input
                 ref={preferredTimeRef}
@@ -460,7 +460,7 @@ export function ContactForm({
                 className={inputClass(Boolean(fieldErrors.preferredTime))}
               />
               {fieldErrors.preferredTime && (
-                <p id="cf-time-error" className="mt-1.5 text-xs font-semibold text-[#991b1b]">
+                <p id="cf-time-error" className="mt-1.5 text-xs font-semibold text-[var(--error-text)]">
                   {fieldErrors.preferredTime}
                 </p>
               )}
@@ -472,7 +472,7 @@ export function ContactForm({
         <div className="sm:col-span-2">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <label htmlFor="cf-message" className="block text-sm font-semibold text-[var(--ink)]">
-              Project goal and current obstacle <span className="text-[#b91c1c]">*</span>
+              Project goal and current obstacle <span className="text-[var(--error)]">*</span>
             </label>
             <span className="text-xs text-[var(--quiet)]">
               At least 10 characters ({trimmedMessageLen}/10)
@@ -510,7 +510,7 @@ export function ContactForm({
             At least 10 characters required. Please omit passwords, API keys, or confidential records.
           </p>
           {fieldErrors.message && (
-            <p id="cf-message-error" className="mt-1 text-xs font-semibold text-[#991b1b]">
+            <p id="cf-message-error" className="mt-1 text-xs font-semibold text-[var(--error-text)]">
               {fieldErrors.message}
             </p>
           )}
@@ -658,7 +658,7 @@ export function ContactForm({
             <span className="min-w-0 flex-1">
               <span className="font-semibold">
                 I allow CloudBoolean Technology to contact me regarding this inquiry via email,
-                phone, or WhatsApp. <span className="text-[#b91c1c]">*</span>
+                phone, or WhatsApp. <span className="text-[var(--error)]">*</span>
               </span>
               <span className="block text-xs text-[var(--quiet)]">
                 Used only to respond to your project inquiry — never shared or sold.
@@ -666,7 +666,7 @@ export function ContactForm({
             </span>
           </label>
           {fieldErrors.consent && (
-            <p id="cf-consent-error" className="mt-1.5 text-xs font-semibold text-[#991b1b]">
+            <p id="cf-consent-error" className="mt-1.5 text-xs font-semibold text-[var(--error-text)]">
               {fieldErrors.consent}
             </p>
           )}
@@ -677,7 +677,7 @@ export function ContactForm({
       {alertSummary && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-[3px] border border-red-800/35 bg-red-900/5 px-4 py-3 text-sm text-red-900"
+          className="mt-5 flex items-start gap-2.5 rounded-[3px] border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--error-text)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{alertSummary}</span>
@@ -687,7 +687,7 @@ export function ContactForm({
       {status === "success" && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-[3px] border border-emerald-800/35 bg-emerald-900/5 px-4 py-3 text-sm text-emerald-900"
+          className="mt-5 flex items-start gap-2.5 rounded-[3px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-sm text-[var(--success-text)]"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
@@ -700,7 +700,7 @@ export function ContactForm({
       {status === "error" && (
         <div
           role="alert"
-          className="mt-5 flex flex-col gap-3 rounded-[3px] border border-red-800/35 bg-red-900/5 px-4 py-3.5 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between"
+          className="mt-5 flex flex-col gap-3 rounded-[3px] border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3.5 text-sm text-[var(--error-text)] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />

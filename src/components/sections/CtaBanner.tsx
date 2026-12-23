@@ -19,7 +19,7 @@ export function CtaBanner({
     : "/contact?call=1#inquiry-form";
 
   return (
-    <section className="relative overflow-hidden bg-[var(--dark-plane)] py-16 text-[var(--dark-ink)] sm:py-20">
+    <section className="relative overflow-hidden border-t border-[var(--line)] bg-[var(--dark-plane)] py-16 text-[var(--dark-ink)] sm:py-20">
       {/* Aura Labs signature decorative squircle outline */}
       <div
         aria-hidden="true"

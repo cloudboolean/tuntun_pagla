@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --paper: #fdfcf9;
   --paper-card: #f4f1ea;
   --paper-split: #ece8df;
@@ -16,6 +17,7 @@
   --signal-bright: #f2b44f;
   --focus: #205a97;
   --dark-plane: #211d19;
+  --dark-border: #211d19;
   --dark-ink: #fdfcf9;
   --dark-muted: #f3ede4;
   --dark-copy: #ece6dc;
@@ -26,6 +28,68 @@
   --phone-metric: #f2efe7;
   --phone-score: #eae5da;
   --phone-toggle: #dfd8c9;
+  --error: #b91c1c;
+  --error-text: #991b1b;
+  --error-bg: rgba(153, 27, 27, 0.06);
+  --error-border: rgba(153, 27, 27, 0.35);
+  --success-text: #065f46;
+  --success-bg: rgba(6, 95, 70, 0.07);
+  --success-border: rgba(6, 95, 70, 0.35);
+  --glass-bg: rgba(253, 252, 249, 0.93);
+  --glass-border: #cfc9be;
+  --glass-shadow: rgba(190, 180, 164, 0.38);
+  --scrim: rgba(48, 43, 39, 0.6);
+  --float-shadow: rgba(48, 43, 39, 0.22);
+  --dropdown-shadow: rgba(201, 192, 178, 0.42);
+  --logo-surface: #f4f1ea;
+  --logo-border: #d6d0c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #14110e;
+    --paper-card: #1d1915;
+    --paper-split: #181411;
+    --paper-specs: #1a1613;
+    --plane: #26211c;
+    --ink: #f5f0e7;
+    --ink-soft: #d5cdc0;
+    --quiet: #c7bfb2;
+    --line: #342d26;
+    --line-strong: #786d5f;
+    --signal: #e59a2e;
+    --signal-text: #f6bc60;
+    --signal-bright: #f8ca77;
+    --focus: #60a5fa;
+    --dark-plane: #0d0b09;
+    --dark-border: #4a4035;
+    --dark-ink: #f7f3eb;
+    --dark-muted: #e5ded2;
+    --dark-copy: #d9d1c4;
+    --selection-bg: #5c4018;
+    --phone-frame: #4a4137;
+    --phone-screen: #1b1814;
+    --phone-shadow: #090806;
+    --phone-metric: #24201b;
+    --phone-score: #2b251f;
+    --phone-toggle: #3d352d;
+    --error: #f87171;
+    --error-text: #fca5a5;
+    --error-bg: rgba(248, 113, 113, 0.14);
+    --error-border: rgba(248, 113, 113, 0.45);
+    --success-text: #6ee7b7;
+    --success-bg: rgba(110, 231, 183, 0.12);
+    --success-border: rgba(110, 231, 183, 0.42);
+    --glass-bg: rgba(24, 20, 17, 0.90);
+    --glass-border: #5e5347;
+    --glass-shadow: rgba(0, 0, 0, 0.55);
+    --scrim: rgba(8, 7, 5, 0.78);
+    --float-shadow: rgba(0, 0, 0, 0.55);
+    --dropdown-shadow: rgba(0, 0, 0, 0.55);
+    --logo-surface: #f4f1ea;
+    --logo-border: #63584b;
+  }
 }
 
 @layer base {
@@ -111,9 +175,9 @@
 }
 
 .aura-btn-light {
-  background-color: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--paper);
+  background-color: var(--dark-ink);
+  color: var(--dark-plane);
+  border: 1px solid var(--dark-ink);
 }
 
 .aura-btn-light:hover:not(:disabled) {
@@ -156,11 +220,33 @@
 
 /* Frosted paper glass (Hero floating card) */
 .paper-glass {
-  background-color: rgba(253, 252, 249, 0.93);
+  background-color: var(--glass-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #cfc9be;
-  box-shadow: 7px 7px 0 rgba(190, 180, 164, 0.38);
+  border: 1px solid var(--glass-border);
+  box-shadow: 7px 7px 0 var(--glass-shadow);
+}
+
+/* Light matte behind transparent client PNG logos so dark ink logos remain crisp in dark mode */
+.logo-plate {
+  background-color: var(--logo-surface);
+  background-image: linear-gradient(var(--logo-surface), var(--logo-surface));
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo-mark {
+    filter: brightness(1.12) contrast(1.06) drop-shadow(0 0 1px rgba(245, 240, 231, 0.72))
+      drop-shadow(0 2px 8px rgba(147, 197, 253, 0.34));
+  }
+
+  .media-warm {
+    filter: brightness(0.94) contrast(1.02);
+  }
+
+  .group:hover .media-warm {
+    filter: brightness(1) contrast(1.02);
+  }
 }
 
 /* Custom thin scrollbars */

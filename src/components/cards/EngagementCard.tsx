@@ -13,7 +13,7 @@ export function EngagementCard({ model }: EngagementCardProps) {
     <div
       className={`flex h-full flex-col justify-between rounded-[3px] border p-7 ${
         isFeatured
-          ? "border-[var(--dark-plane)] bg-[var(--dark-plane)] text-[var(--dark-ink)]"
+          ? "border-[var(--dark-border)] bg-[var(--dark-plane)] text-[var(--dark-ink)]"
           : "border-[var(--line)] bg-[var(--paper-card)] text-[var(--ink)]"
       }`}
     >
@@ -44,7 +44,7 @@ export function EngagementCard({ model }: EngagementCardProps) {
         <p
           className={`mt-5 border-t pt-4 text-[11px] ${
             isFeatured
-              ? "border-white/15 text-[var(--dark-muted)]"
+              ? "border-[var(--dark-ink)]/15 text-[var(--dark-muted)]"
               : "border-[var(--line)] text-[var(--quiet)]"
           }`}
         >

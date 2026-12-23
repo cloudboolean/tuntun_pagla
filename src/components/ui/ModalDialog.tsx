@@ -33,7 +33,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#302b27]/65 p-3 backdrop-blur-xs sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--scrim)] p-3 backdrop-blur-xs sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -45,7 +45,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] shadow-[10px_10px_0_rgba(48,43,39,0.2)]"
+            className="w-full max-w-3xl overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] shadow-[10px_10px_0_var(--float-shadow)]"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] bg-[var(--paper-card)] px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="min-w-0">

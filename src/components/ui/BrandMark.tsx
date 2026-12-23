@@ -41,7 +41,7 @@ export function BrandMark({
       <img
         src={SITE_CONFIG.logoPath}
         alt="CloudBoolean logo"
-        className={`${imgClass} shrink-0 object-contain`}
+        className={`${imgClass} brand-logo-mark shrink-0 object-contain`}
       />
       <span
         className={`inline-flex min-w-0 items-baseline gap-1 min-[360px]:gap-1.5 leading-none ${

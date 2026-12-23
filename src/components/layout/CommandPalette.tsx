@@ -173,7 +173,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#302b27]/55 px-4 pt-20 backdrop-blur-xs sm:pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-20 backdrop-blur-xs sm:pt-28"
           role="dialog"
           aria-modal="true"
           aria-label="Quick navigation search"
@@ -184,7 +184,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0, scale: 0.98, y: -6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] shadow-[8px_8px_0_rgba(48,43,39,0.22)]"
+            className="w-full max-w-xl overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] shadow-[8px_8px_0_var(--float-shadow)]"
           >
             <div className="flex items-center gap-3 border-b border-[var(--line)] bg-[var(--paper-card)] px-4 py-3.5">
               <Search className="h-4 w-4 shrink-0 text-[var(--quiet)]" />

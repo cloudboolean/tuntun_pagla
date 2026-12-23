@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { PageShell } from "@/components/layout/PageShell";
+import { getAppBasePath } from "@/utils/assetUrl";
 import { AboutPage } from "@/pages/AboutPage";
 import { CaseStudyDetailPage } from "@/pages/CaseStudyDetailPage";
 import { ContactPage } from "@/pages/ContactPage";
@@ -13,7 +14,7 @@ import { TestimonialsPage } from "@/pages/TestimonialsPage";
 import { WorkPage } from "@/pages/WorkPage";
 
 export function App() {
-  const basename = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
+  const basename = getAppBasePath().replace(/\/+$/, "") || "/";
 
   return (
     <BrowserRouter basename={basename}>

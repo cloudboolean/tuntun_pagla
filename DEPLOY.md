@@ -23,7 +23,7 @@ The production static files are emitted to `dist/` (including `assets/images/log
 - **Hostinger**: Upload the contents of `dist/` (including `.htaccess`) into `public_html/`.
 - **Netlify / Cloudflare Pages**: Build command `npm run build`, publish directory `dist` (`public/_redirects` handles SPA fallback).
 - **Vercel**: Framework preset `Vite`, build command `npm run build`, output directory `dist`.
-- **GitHub Pages (configured)**: Push to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` with `VITE_BASE_PATH=/` (including `public/CNAME` -> `cloudboolean.com` and `pathSegmentsToKeep = 0` in `public/404.html`) and deploys to `https://cloudboolean.com/`. In the GitHub repo, ensure **Settings → Pages → Source** is **GitHub Actions** and **Custom domain** is set to `cloudboolean.com`.
+- **GitHub Pages (configured)**: Push to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` with runtime dual-host routing (`https://cloudboolean.github.io/tuntun_pagla/` and `https://cloudboolean.com/`) via `vite.config.ts`, `src/utils/assetUrl.ts`, `public/404.html`, and `public/CNAME`. In the GitHub repo, ensure **Settings → Pages → Source** is **GitHub Actions**.
 
 ## 4. EmailJS & Analytics Configuration
 

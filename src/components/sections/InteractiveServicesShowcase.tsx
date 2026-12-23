@@ -1,217 +1,216 @@
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Clock } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
-import { TagList } from "@/components/ui/TagList";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SERVICES } from "@/data/services";
 
 export function InteractiveServicesShowcase() {
   const [activeSlug, setActiveSlug] = useState(SERVICES[0].slug);
+  const [previewTab, setPreviewTab] = useState<"overview" | "workflow">("overview");
   const active = SERVICES.find((s) => s.slug === activeSlug) ?? SERVICES[0];
 
   return (
-    <>
-      {/* Mobile & Tablet Inline Accordion (< 1024px) */}
-      <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:hidden">
-        {SERVICES.map((service) => {
-          const isOpen = service.slug === activeSlug;
-          return (
-            <div key={service.slug}>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setActiveSlug(isOpen ? "" : service.slug)}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-[var(--surface-subtle)] sm:px-5"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <AppIcon
-                    name={service.icon}
-                    className={`h-4 w-4 shrink-0 ${
-                      isOpen ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
-                    }`}
-                  />
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-[var(--ink)]">
-                      {service.shortTitle}
-                    </span>
-                    <span className="block truncate text-xs text-[var(--ink-muted)]">
-                      {service.pillar}
-                    </span>
-                  </span>
-                </span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 ${
-                    isOpen ? "rotate-180 text-[var(--ink)]" : ""
-                  }`}
-                />
-              </button>
+    <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      {/* Left Column — Service Selector List */}
+      <div className="lg:col-span-5">
+        <Eyebrow label="Eight Capabilities" />
+        <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
+          Your product.
+          <br />
+          The bigger picture.
+        </h2>
+        <p className="mt-4 max-w-sm text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
+          Select any practice below to preview deliverables, timeline, and delivery workflow inside
+          the interactive console — or open its dedicated specification page.
+        </p>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden bg-[var(--bg)]"
-                  >
-                    <div className="space-y-4 border-t border-[var(--border)] px-4 py-4 sm:px-5">
-                      <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        {service.summary}
-                      </p>
-
-                      <div className="grid gap-2 sm:grid-cols-2">
-                        {service.deliverables.map((del) => (
-                          <div
-                            key={del.title}
-                            className="flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-                            <span className="font-medium text-[var(--ink)]">{del.title}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
-                          <Clock className="h-3.5 w-3.5" />
-                          {service.timelineEstimate}
-                        </span>
-                        <Link
-                          to={`/services/${service.slug}`}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--inverted-bg)] px-4 py-2 text-xs font-medium text-[var(--inverted-ink)]"
-                        >
-                          Open service page
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Desktop Hover/Click Split Showcase (>= 1024px) */}
-      <div className="hidden gap-8 lg:grid lg:grid-cols-12 lg:items-stretch">
-        <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:col-span-5">
-          {SERVICES.map((service) => {
-            const isActive = service.slug === active.slug;
+        {/* Interactive Numbered Practice Selector */}
+        <div className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {SERVICES.map((srv, idx) => {
+            const isSelected = srv.slug === active.slug;
             return (
               <button
-                key={service.slug}
+                key={srv.slug}
                 type="button"
-                onMouseEnter={() => setActiveSlug(service.slug)}
-                onFocus={() => setActiveSlug(service.slug)}
-                onClick={() => setActiveSlug(service.slug)}
-                className="relative flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors"
+                onClick={() => setActiveSlug(srv.slug)}
+                onMouseEnter={() => setActiveSlug(srv.slug)}
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left transition-colors ${
+                  isSelected ? "text-[var(--ink)]" : "text-[var(--quiet)] hover:text-[var(--ink)]"
+                }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="home-service-active-bg"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                    className="absolute inset-0 bg-[var(--surface-subtle)]"
-                  />
-                )}
-                <span className="relative z-10 flex min-w-0 items-center gap-3">
-                  <AppIcon
-                    name={service.icon}
-                    className={`h-4 w-4 shrink-0 transition-colors ${
-                      isActive ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
+                <span className="flex items-center gap-3">
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      isSelected ? "text-[var(--signal)]" : "text-[var(--quiet)]"
                     }`}
-                  />
-                  <span className="min-w-0">
-                    <span
-                      className={`block truncate text-sm font-semibold ${
-                        isActive ? "text-[var(--ink)]" : "text-[var(--ink-secondary)]"
-                      }`}
-                    >
-                      {service.shortTitle}
-                    </span>
-                    <span className="block truncate text-xs text-[var(--ink-muted)]">
-                      {service.pillar}
-                    </span>
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className={`text-xs ${isSelected ? "font-semibold" : "font-medium"}`}>
+                    {srv.shortTitle}
                   </span>
                 </span>
-                <ArrowRight
-                  className={`relative z-10 h-4 w-4 shrink-0 transition-transform duration-200 ${
-                    isActive
-                      ? "translate-x-0.5 text-[var(--accent)]"
-                      : "text-[var(--ink-muted)] opacity-45"
-                  }`}
-                />
+                <span className="text-[11px] text-[var(--quiet)]">{srv.pillar}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="h-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]">
+        {/* Aura-style bordered platform strip */}
+        <div className="mt-7 border-y border-[var(--line)] py-3.5">
+          <Link
+            to="/services"
+            className="flex items-center justify-between text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
+          >
+            <span>Explore all {SERVICES.length} dedicated service pages</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Right Column — Aura-style Framed Device / Console Mockup */}
+      <div className="relative flex flex-col items-center lg:col-span-7">
+        <div className="relative w-full max-w-[340px] sm:max-w-[360px]">
+          <div className="overflow-hidden rounded-[36px] border-[6px] border-[var(--phone-frame)] bg-[var(--phone-screen)] p-5 shadow-[12px_15px_0_var(--phone-shadow)]">
+            {/* Notch & Status bar */}
+            <div className="mb-4 flex items-center justify-between text-[10px] font-semibold text-[var(--ink)]">
+              <span>CloudBoolean</span>
+              <span className="h-3.5 w-20 rounded-full bg-[var(--phone-frame)]" aria-hidden="true" />
+              <span>{active.pillar.split(" ")[0]}</span>
+            </div>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.slug}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex h-full flex-col justify-between p-8"
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
-                      <AppIcon name={active.icon} className="h-3.5 w-3.5" />
-                      {active.pillar}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
-                      <Clock className="h-3.5 w-3.5" />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--signal)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+                    <span>{active.pillar}</span>
+                  </span>
+                  <AppIcon name={active.icon} className="h-4 w-4 text-[var(--ink)]" />
+                </div>
+
+                <h3 className="font-display mt-2 text-2xl font-normal leading-tight tracking-[-0.025em] text-[var(--ink)]">
+                  {active.shortTitle}
+                </h3>
+
+                {/* Highlight Score Box (.air-score style) */}
+                <div className="mt-4 rounded-[8px] bg-[var(--phone-score)] p-3.5">
+                  <div className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+                    Delivery Timeline
+                  </div>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <span className="font-display text-[16px] font-medium leading-snug text-[var(--ink)]">
                       {active.timelineEstimate}
                     </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8e7a5d]" />
                   </div>
-
-                  <h3 className="mt-5 text-xl font-semibold text-[var(--ink)]">{active.title}</h3>
-                  <p className="mt-2 text-sm font-medium text-[var(--ink-secondary)]">
-                    {active.tagline}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-                    {active.summary}
-                  </p>
-
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {active.deliverables.map((del) => (
-                      <div
-                        key={del.title}
-                        className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 text-xs"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                        <div>
-                          <div className="font-semibold text-[var(--ink)]">{del.title}</div>
-                          <div className="mt-0.5 line-clamp-2 text-[var(--ink-muted)]">
-                            {del.description}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#cec4b5]">
+                    <div className="h-1.5 w-2/3 rounded-full bg-[#8c7656]" />
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
-                  <TagList items={active.techStack} variant="subtle" limit={4} />
+                {/* Toggle: Overview vs Workflow (mirrors Aura Today vs Week) */}
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold text-[var(--ink)]">
+                    {previewTab === "overview" ? "Key Deliverables" : "Delivery Phases"}
+                  </span>
+                  <div className="inline-flex rounded-[6px] bg-[var(--phone-metric)] p-0.5 text-[10px] font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTab("overview")}
+                      className={`cursor-pointer rounded-[5px] px-2.5 py-1 transition-colors ${
+                        previewTab === "overview"
+                          ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
+                          : "text-[var(--quiet)]"
+                      }`}
+                    >
+                      Scope
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTab("workflow")}
+                      className={`cursor-pointer rounded-[5px] px-2.5 py-1 transition-colors ${
+                        previewTab === "workflow"
+                          ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
+                          : "text-[var(--quiet)]"
+                      }`}
+                    >
+                      Phases
+                    </button>
+                  </div>
+                </div>
+
+                {/* Content inside screen */}
+                <div className="mt-3 space-y-2">
+                  {previewTab === "overview"
+                    ? active.deliverables.map((del) => (
+                        <div
+                          key={del.title}
+                          className="flex items-start gap-2 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                          <div className="min-w-0">
+                            <div className="truncate text-[11px] font-semibold text-[var(--ink)]">
+                              {del.title}
+                            </div>
+                            <div className="line-clamp-1 text-[10px] text-[var(--quiet)]">
+                              {del.description}
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    : active.workflow.map((w) => (
+                        <div
+                          key={w.step}
+                          className="flex items-start gap-2.5 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
+                        >
+                          <span className="text-[10px] font-semibold text-[var(--signal)]">
+                            {w.step}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="truncate text-[11px] font-semibold text-[var(--ink)]">
+                              {w.title}
+                            </div>
+                            <div className="line-clamp-1 text-[10px] text-[var(--quiet)]">
+                              {w.detail}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                </div>
+
+                {/* Bottom inside-screen link */}
+                <div className="mt-4 rounded-[6px] bg-[#ebe6dc] p-3">
+                  <div className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+                    Core Stack
+                  </div>
+                  <div className="mt-1 truncate text-[11px] font-medium text-[var(--ink)]">
+                    {active.techStack.join(" · ")}
+                  </div>
                   <Link
                     to={`/services/${active.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--inverted-bg)] px-4 py-2 text-xs font-medium text-[var(--inverted-ink)] transition-opacity hover:opacity-90"
+                    className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                   >
-                    Open service page
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>Open {active.shortTitle} page</span>
+                    <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 </div>
               </motion.div>
             </AnimatePresence>
+
+            {/* Home bar */}
+            <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-[var(--line-strong)]" />
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

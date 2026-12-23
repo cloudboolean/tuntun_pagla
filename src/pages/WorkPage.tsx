@@ -4,7 +4,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs, type TabOption } from "@/components/motion/SlidingTabs";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
-import { TechStackSection } from "@/components/sections/TechStackSection";
+import { TechSpecsSection } from "@/components/sections/TechSpecsSection";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -39,15 +39,15 @@ export function WorkPage() {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-10">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Work" }]} />
           <div className="max-w-3xl">
-            <Eyebrow label="Work & Case Studies" />
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
-              Client systems shipped into daily operation
+            <Eyebrow label="Work & Case Studies" dot />
+            <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[52px]">
+              Client systems shipped into daily operation.
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+            <p className="mt-3 max-w-2xl text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
               Open any engagement for a full breakdown of challenge, architecture, deliverables, and
               measured outcomes.
             </p>
@@ -65,7 +65,7 @@ export function WorkPage() {
         </Container>
       </section>
 
-      <SectionWrapper className="pt-8 sm:pt-10">
+      <SectionWrapper className="pt-8 sm:pt-12">
         <Container>
           <RevealGroup immediate key={category} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleStudies.map((study) => (
@@ -78,7 +78,7 @@ export function WorkPage() {
       </SectionWrapper>
 
       <IndustriesSection />
-      <TechStackSection />
+      <TechSpecsSection />
       <CtaBanner />
     </>
   );

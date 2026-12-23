@@ -14,8 +14,8 @@ export const SITE_CONFIG = {
   address: {
     short: "9FWG+J7H, Sultanpur, West Bengal 721149",
     full: "Basantapur, Sultanpur, Paschim Medinipur, West Bengal 721149, India",
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d239.8603989035313!2d87.47552046924774!3d22.39637793611581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1d4d8cfde9f8a7%3A0x93463ea39de933d8!2s9FWG%2BJ7H%2C%20Sultanpur%2C%20West%20Bengal%20721149!5e1!3m2!1sen!2sin!4v1788712497573!5m2!1sen!2sin",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=22.396378,87.475520",
   },
   socials: [
     {

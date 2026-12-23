@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -43,7 +43,7 @@ export function CaseStudyDetailPage() {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-12">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-14">
         <Container>
           <Breadcrumbs
             items={[
@@ -55,11 +55,11 @@ export function CaseStudyDetailPage() {
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <Eyebrow label={`${study.category} · ${study.clientSector}`} />
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
+              <Eyebrow label={`${study.category} · ${study.clientSector}`} dot />
+              <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
                 {study.title}
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p className="mt-3 max-w-2xl text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
                 {study.summary}
               </p>
 
@@ -74,7 +74,7 @@ export function CaseStudyDetailPage() {
                   className="w-full sm:w-auto"
                 >
                   Build something similar
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </ActionButton>
                 <ActionButton to="/work" variant="secondary" size="lg" className="w-full sm:w-auto">
                   <ArrowLeft className="h-4 w-4" />
@@ -83,24 +83,26 @@ export function CaseStudyDetailPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--surface)] p-6 lg:col-span-4">
-              <span className="text-xs font-medium text-[var(--ink-muted)]">Measured Impact</span>
-              <div className="mt-2 text-4xl font-bold tracking-tight text-[var(--accent)]">
+            <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 lg:col-span-4">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+                Measured Impact
+              </span>
+              <div className="font-display mt-2 text-4xl font-normal tracking-[-0.03em] text-[var(--ink)]">
                 {study.outcomeMetric}
               </div>
-              <p className="mt-1 text-sm font-medium text-[var(--ink)]">{study.outcomeLabel}</p>
+              <p className="mt-1 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>
 
-              <div className="mt-5 space-y-2.5 border-t border-[var(--border)] pt-4 text-xs text-[var(--ink-secondary)]">
+              <div className="mt-5 space-y-2.5 border-t border-[var(--line)] pt-4 text-xs text-[var(--quiet)]">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                   <span>{study.timeline}</span>
                 </div>
                 {relatedService && (
                   <div className="flex items-center gap-2">
-                    <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                    <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                     <Link
                       to={`/services/${relatedService.slug}`}
-                      className="font-medium text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
+                      className="font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                     >
                       {relatedService.title} →
                     </Link>
@@ -110,24 +112,23 @@ export function CaseStudyDetailPage() {
             </div>
           </div>
 
-          <Reveal className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] sm:mt-10 sm:rounded-3xl">
+          <Reveal className="mt-10 overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--plane)]">
             <img
               src={study.image}
               alt={study.imageAlt}
-              className="aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
+              className="media-warm aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
             />
           </Reveal>
         </Container>
       </section>
 
-      {/* Interactive Before vs After Switcher */}
       <SectionWrapper>
         <Container>
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <Eyebrow label="Operational Shift" />
-              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-                Before &amp; after rollout
+              <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+                Before &amp; after rollout.
               </h2>
             </div>
 
@@ -152,22 +153,24 @@ export function CaseStudyDetailPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className={`grid gap-8 ${compareView === "both" ? "lg:grid-cols-2" : "max-w-3xl"}`}
+              className={`grid gap-6 ${compareView === "both" ? "lg:grid-cols-2" : "max-w-3xl"}`}
             >
               {(compareView === "both" || compareView === "before") && (
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-8">
-                  <h3 className="text-xl font-semibold text-[var(--ink)]">The Challenge</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-7">
+                  <h3 className="font-display text-2xl font-normal text-[var(--ink)]">
+                    The Challenge
+                  </h3>
+                  <p className="mt-3 text-xs leading-[1.85] text-[var(--quiet)]">
                     {study.challenge}
                   </p>
-                  <div className="mt-6 border-t border-[var(--border)] pt-5">
-                    <div className="text-xs font-semibold text-[var(--ink-muted)]">
+                  <div className="mt-6 border-t border-[var(--line)] pt-5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                       Before CloudBoolean
                     </div>
-                    <ul className="mt-3 space-y-2.5 text-sm text-[var(--ink-muted)]">
+                    <ul className="mt-3 space-y-2.5 text-xs text-[var(--quiet)]">
                       {study.beforePoints.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink-muted)]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--quiet)]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -177,17 +180,21 @@ export function CaseStudyDetailPage() {
               )}
 
               {(compareView === "both" || compareView === "after") && (
-                <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--surface)] p-7 sm:p-8">
-                  <h3 className="text-xl font-semibold text-[var(--ink)]">What We Built</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <div className="rounded-[3px] border border-[var(--ink)] bg-[var(--paper-card)] p-7">
+                  <h3 className="font-display text-2xl font-normal text-[var(--ink)]">
+                    What We Built
+                  </h3>
+                  <p className="mt-3 text-xs leading-[1.85] text-[var(--quiet)]">
                     {study.solution}
                   </p>
-                  <div className="mt-6 border-t border-[var(--border)] pt-5">
-                    <div className="text-xs font-semibold text-[var(--accent)]">After Rollout</div>
-                    <ul className="mt-3 space-y-2.5 text-sm text-[var(--ink)]">
+                  <div className="mt-6 border-t border-[var(--line)] pt-5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                      After Rollout
+                    </div>
+                    <ul className="mt-3 space-y-2.5 text-xs text-[var(--ink)]">
                       {study.afterPoints.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -200,13 +207,12 @@ export function CaseStudyDetailPage() {
         </Container>
       </SectionWrapper>
 
-      {/* Architecture & Deliverables */}
-      <SectionWrapper tone="subtle">
+      <SectionWrapper tone="specs">
         <Container>
           <Reveal>
             <SectionHeader
               eyebrow="Architecture"
-              title="Technical structure & deliverables"
+              title="Technical structure & deliverables."
               description="Key system layers and production components delivered in this engagement."
             />
           </Reveal>
@@ -214,37 +220,41 @@ export function CaseStudyDetailPage() {
           <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
             {study.architectureNotes.map((note) => (
               <RevealItem key={note.label}>
-                <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <h3 className="text-base font-semibold text-[var(--ink)]">{note.label}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-                    {note.detail}
-                  </p>
+                <div className="h-full rounded-[3px] border border-[var(--line)] bg-[var(--paper)] p-6">
+                  <h3 className="font-display text-lg font-normal text-[var(--ink)]">
+                    {note.label}
+                  </h3>
+                  <p className="mt-2 text-xs leading-[1.85] text-[var(--quiet)]">{note.detail}</p>
                 </div>
               </RevealItem>
             ))}
           </RevealGroup>
 
-          <Reveal className="mt-8 grid gap-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:grid-cols-12">
+          <Reveal className="mt-8 grid gap-6 rounded-[3px] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h3 className="text-base font-semibold text-[var(--ink)]">Key Deliverables</h3>
+              <h3 className="font-display text-lg font-normal text-[var(--ink)]">
+                Key Deliverables
+              </h3>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {study.deliverables.map((del) => (
-                  <li key={del} className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <li key={del} className="flex items-start gap-2.5 text-xs text-[var(--ink)]">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                     <span>{del}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="border-t border-[var(--border)] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <h3 className="text-base font-semibold text-[var(--ink)]">Technology Stack</h3>
+            <div className="border-t border-[var(--line)] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <h3 className="font-display text-lg font-normal text-[var(--ink)]">
+                Technology Stack
+              </h3>
               <div className="mt-4">
                 <TagList items={study.stack} />
               </div>
               {relatedService && (
                 <Link
                   to={`/services/${relatedService.slug}`}
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                 >
                   Explore {relatedService.title}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -255,23 +265,22 @@ export function CaseStudyDetailPage() {
         </Container>
       </SectionWrapper>
 
-      {/* Previous / Next Case Study Navigation */}
-      <SectionWrapper>
+      <SectionWrapper bordered={false}>
         <Container>
           <div className="grid gap-4 sm:grid-cols-2">
             {prevStudy ? (
               <Link
                 to={`/work/${prevStudy.slug}`}
-                className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--border-strong)]"
+                className="group rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 transition-colors hover:border-[var(--ink)]"
               >
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)]">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   Previous case study
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
                   {prevStudy.title}
                 </h3>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                <p className="mt-1 text-xs text-[var(--quiet)]">
                   {prevStudy.category} · {prevStudy.outcomeMetric} {prevStudy.outcomeLabel}
                 </p>
               </Link>
@@ -282,16 +291,16 @@ export function CaseStudyDetailPage() {
             {nextStudy ? (
               <Link
                 to={`/work/${nextStudy.slug}`}
-                className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-left transition-colors hover:border-[var(--border-strong)] sm:text-right"
+                className="group rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 text-left transition-colors hover:border-[var(--ink)] sm:text-right"
               >
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)]">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                   Next case study
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
                   {nextStudy.title}
                 </h3>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                <p className="mt-1 text-xs text-[var(--quiet)]">
                   {nextStudy.category} · {nextStudy.outcomeMetric} {nextStudy.outcomeLabel}
                 </p>
               </Link>

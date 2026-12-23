@@ -24,16 +24,16 @@ export function AboutPage() {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-12">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-14">
         <Container>
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "About" }]} />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Eyebrow label={`About CloudBoolean · Since ${SITE_CONFIG.foundedYear}`} />
-              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
-                A technology partner that works like your internal team
+              <Eyebrow label={`About CloudBoolean · Since ${SITE_CONFIG.foundedYear}`} dot />
+              <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
+                A technology partner that thinks like a co-founder.
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
                 CloudBoolean Technology is a software engineering, cloud consulting, and digital
                 growth firm helping startups, SMEs, and multi-branch companies ship software that
                 stays maintainable long after launch.
@@ -52,34 +52,29 @@ export function AboutPage() {
             </div>
 
             <div className="space-y-5 lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              <div className="overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)]">
                 <img
-                  src={assetUrl("assets/images/about-team.jpg")}
-                  alt="CloudBoolean engineering team collaborating around system analytics"
+                  src={assetUrl("assets/images/aura-studio.jpg")}
+                  alt="CloudBoolean Technology architectural workspace"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-5 py-3.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
-                    <ShieldCheck className="h-4 w-4" />
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-5 py-3.5 text-xs">
+                  <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
+                    <ShieldCheck className="h-4 w-4 text-[var(--signal)]" />
                     <span>ISO-aligned engineering &amp; security practices</span>
                   </div>
-                  <span className="text-xs text-[var(--ink-muted)]">
-                    Paschim Medinipur, India
-                  </span>
+                  <span className="text-[var(--quiet)]">Paschim Medinipur, India</span>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                <h2 className="text-lg font-semibold text-[var(--ink)]">
+              <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6">
+                <h2 className="font-display text-xl font-normal text-[var(--ink)]">
                   Client guarantees built into every contract
                 </h2>
                 <ul className="mt-4 space-y-2.5">
                   {TRUST_GUARANTEES.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                    <li key={item} className="flex items-start gap-2.5 text-xs text-[var(--ink)]">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -94,10 +89,7 @@ export function AboutPage() {
 
       <SectionWrapper>
         <Container>
-          <SectionHeader
-            eyebrow="Principles"
-            title="How we build and communicate"
-          />
+          <SectionHeader eyebrow="Principles" title="How we build and communicate." />
           <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_PILLARS.map((item) => (
               <FeatureCard key={item.code} item={item} />

@@ -3,8 +3,6 @@ import type {
   FeaturePillar,
   IndustryItem,
   ProcessStep,
-  StatMetric,
-  TechCategory,
 } from "@/types";
 
 export const WHY_PILLARS: FeaturePillar[] = [
@@ -201,40 +199,6 @@ export const INDUSTRIES: IndustryItem[] = [
     icon: "radio",
     focus: "Subscription platforms, analytics & audience growth",
   },
-];
-
-export const TECH_STACK: TechCategory[] = [
-  {
-    id: "frontend",
-    title: "Frontend & Mobile",
-    subtitle: "Component-driven interfaces",
-    items: ["React", "Next.js", "TypeScript", "Angular", "Tailwind CSS", "Flutter", "React Native", "HTML5 / CSS3"],
-  },
-  {
-    id: "backend",
-    title: "Backend & APIs",
-    subtitle: "Typed services & integrations",
-    items: [".NET", "ASP.NET Core", "Node.js", "Python", "REST APIs", "GraphQL", "Webhooks"],
-  },
-  {
-    id: "databases",
-    title: "Data & Caching",
-    subtitle: "Relational & vector storage",
-    items: ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "pgvector"],
-  },
-  {
-    id: "cloud",
-    title: "Cloud & DevOps",
-    subtitle: "Automated infrastructure",
-    items: ["Microsoft Azure", "AWS", "Docker", "Kubernetes", "GitHub Actions", "Azure DevOps", "GA4 / GTM"],
-  },
-];
-
-export const STATS_METRICS: StatMetric[] = [
-  { id: "projects", value: 20, suffix: "+", label: "Projects Shipped", detail: "Across web, ERP, SaaS & mobile" },
-  { id: "clients", value: 10, suffix: "+", label: "Active Client Partners", detail: "SMEs, founders & enterprises" },
-  { id: "experience", value: 10, suffix: "+", label: "Years Team Experience", detail: "Senior engineering leadership" },
-  { id: "satisfaction", value: 99, suffix: "%", label: "Client Satisfaction", detail: "4.9 / 5 average partner rating" },
 ];
 
 export const COMPANY_VALUES = [

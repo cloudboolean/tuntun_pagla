@@ -31,16 +31,16 @@ export function TestimonialsPage() {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-10">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Testimonials" }]} />
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-xl">
-              <Eyebrow label="Testimonials" />
-              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
-                Clients who work with CloudBoolean
+              <Eyebrow label="Testimonials" dot />
+              <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
+                Clients who work with CloudBoolean.
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
                 Switch between our client testimonial directory and recorded video testimonials.
               </p>
             </div>
@@ -94,7 +94,7 @@ export function TestimonialsPage() {
         </Container>
       </section>
 
-      <SectionWrapper className="pt-8 sm:pt-10">
+      <SectionWrapper bordered={false} className="pt-8 sm:pt-12">
         <Container>
           <AnimatePresence mode="wait">
             {mode === "normal" ? (
@@ -123,19 +123,19 @@ export function TestimonialsPage() {
                   transition={{ duration: 0.2 }}
                 >
                   {/* Mobile stacked roster */}
-                  <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] md:hidden">
+                  <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] md:hidden">
                     {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
                       <div key={author.id} className="space-y-2 p-5">
                         <div>
-                          <div className="text-base font-semibold text-[var(--ink)]">
+                          <div className="font-display text-lg text-[var(--ink)]">
                             {author.name}
                           </div>
-                          <div className="text-sm text-[var(--ink-secondary)]">
+                          <div className="text-xs text-[var(--quiet)]">
                             {author.role}, {author.company}
                           </div>
                         </div>
-                        <div className="flex flex-wrap justify-between gap-2 text-xs text-[var(--ink-muted)]">
-                          <span>{author.sector}</span>
+                        <div className="flex flex-wrap justify-between gap-2 text-xs text-[var(--quiet)]">
+                          <span className="font-medium text-[var(--ink)]">{author.sector}</span>
                           <span>{author.engagement}</span>
                         </div>
                       </div>
@@ -143,10 +143,10 @@ export function TestimonialsPage() {
                   </div>
 
                   {/* Desktop structured roster table */}
-                  <div className="hidden overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] md:block">
-                    <table className="w-full border-collapse text-left text-sm">
+                  <div className="hidden overflow-x-auto rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] md:block">
+                    <table className="w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-muted)]">
+                        <tr className="border-b border-[var(--line)] bg-[var(--paper-specs)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                           <th className="px-5 py-3.5">Client Name</th>
                           <th className="px-5 py-3.5">Role</th>
                           <th className="px-5 py-3.5">Organization</th>
@@ -154,23 +154,21 @@ export function TestimonialsPage() {
                           <th className="px-5 py-3.5">Engagement</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[var(--border)]">
+                      <tbody className="divide-y divide-[var(--line)]">
                         {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
                           <tr
                             key={author.id}
-                            className="transition-colors hover:bg-[var(--surface-subtle)]"
+                            className="transition-colors hover:bg-[var(--paper)]"
                           >
-                            <td className="px-5 py-4 font-semibold text-[var(--ink)]">
+                            <td className="px-5 py-4 text-sm font-semibold text-[var(--ink)]">
                               {author.name}
                             </td>
-                            <td className="px-5 py-4 text-[var(--ink-secondary)]">{author.role}</td>
+                            <td className="px-5 py-4 text-[var(--quiet)]">{author.role}</td>
                             <td className="px-5 py-4 font-medium text-[var(--ink)]">
                               {author.company}
                             </td>
-                            <td className="px-5 py-4 text-[var(--ink-muted)]">{author.sector}</td>
-                            <td className="px-5 py-4 text-xs text-[var(--ink-secondary)]">
-                              {author.engagement}
-                            </td>
+                            <td className="px-5 py-4 text-[var(--quiet)]">{author.sector}</td>
+                            <td className="px-5 py-4 text-[var(--ink)]">{author.engagement}</td>
                           </tr>
                         ))}
                       </tbody>

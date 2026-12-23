@@ -7,12 +7,12 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 export function ProcessGrid() {
   return (
-    <SectionWrapper id="process" tone="subtle">
+    <SectionWrapper id="process" tone="specs">
       <Container>
         <Reveal>
           <SectionHeader
             eyebrow="Execution Methodology"
-            title="How projects move from kickoff to release"
+            title="How projects move from kickoff to release."
             description="Every engagement follows clear engineering gates, tangible deliverables, and documented sign-offs."
           />
         </Reveal>

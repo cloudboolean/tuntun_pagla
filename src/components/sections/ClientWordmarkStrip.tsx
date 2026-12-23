@@ -1,54 +1,55 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ClientWordmarkItem } from "@/components/cards/ClientWordmarkItem";
-import { ActionButton } from "@/components/ui/ActionButton";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
 
 export function ClientWordmarkStrip() {
-  const marqueeClients = [...NORMAL_TESTIMONIAL_AUTHORS, ...NORMAL_TESTIMONIAL_AUTHORS];
-
   return (
-    <SectionWrapper id="clients" tone="subtle" className="overflow-hidden">
+    <SectionWrapper id="clients">
       <Container>
-        <SectionHeader
-          eyebrow="Client Partners"
-          title="Trusted across growing businesses"
-          description="Organizations running production websites, ERP platforms, and growth pipelines engineered by CloudBoolean."
-          action={
-            <ActionButton to="/testimonials" variant="secondary">
-              Testimonials &amp; Videos
-              <ArrowUpRight className="h-4 w-4" />
-            </ActionButton>
-          }
-        />
-      </Container>
+        <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-xl">
+            <Eyebrow label="From Our Clients, In Production" />
+            <h2 className="font-display mt-3 text-3xl font-normal leading-[1.15] tracking-[-0.03em] text-[var(--ink)] sm:text-[36px]">
+              Trusted by founders.
+              <br />
+              Built for real teams.
+            </h2>
+            <p className="mt-3 max-w-md text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
+              Organizations running custom ERPs, healthcare platforms, websites, and growth
+              systems engineered by CloudBoolean Technology.
+            </p>
+          </div>
 
-      <div className="marquee-wrapper relative mt-8 w-full overflow-hidden sm:mt-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[var(--surface-subtle)] to-transparent sm:w-16"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[var(--surface-subtle)] to-transparent sm:w-16"
-        />
+          <div className="flex flex-col items-start gap-6 lg:items-end">
+            {/* Aura signature tilted box stamp */}
+            <div className="hidden rotate-[-4deg] rounded-[2px] border border-[#a89a87] px-4 py-2.5 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-[#8d7e68] sm:block">
+              CLOUDBOOLEAN
+              <br />
+              CLIENT ROSTER / 2021–2026
+            </div>
 
-        <div className="marquee-track gap-3 px-4 sm:gap-4">
-          {marqueeClients.map((client, idx) => (
             <Link
-              key={`${client.id}-${idx}`}
               to="/testimonials"
-              tabIndex={idx >= NORMAL_TESTIMONIAL_AUTHORS.length ? -1 : undefined}
-              className="w-[240px] shrink-0 transition-transform duration-200 hover:-translate-y-0.5 sm:w-[290px]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
             >
+              <span>View Testimonials &amp; Videos</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {NORMAL_TESTIMONIAL_AUTHORS.map((client) => (
+            <Link key={client.id} to="/testimonials" className="block">
               <ClientWordmarkItem client={client} />
             </Link>
           ))}
         </div>
-      </div>
+      </Container>
     </SectionWrapper>
   );
 }

@@ -8,40 +8,41 @@ interface CaseStudyCardProps {
 
 export function CaseStudyCard({ study }: CaseStudyCardProps) {
   return (
-    <div className="h-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-md">
-      <Link to={`/work/${study.slug}`} className="group flex h-full flex-col justify-between">
+    <Link
+      to={`/work/${study.slug}`}
+      className="group flex h-full flex-col justify-between overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] transition-colors hover:border-[var(--ink)]"
+    >
+      <div>
+        <div className="aspect-[16/10] overflow-hidden border-b border-[var(--line)] bg-[var(--plane)]">
+          <img
+            src={study.image}
+            alt={study.imageAlt}
+            loading="lazy"
+            className="media-warm h-full w-full object-cover group-hover:scale-[1.03]"
+          />
+        </div>
+
+        <div className="p-6 sm:p-7">
+          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+            <span>{study.category}</span>
+            <span>{study.timeline.split("·")[0].trim()}</span>
+          </div>
+          <h3 className="font-display mt-3 text-2xl font-normal tracking-[-0.02em] text-[var(--ink)]">
+            {study.title}
+          </h3>
+          <p className="mt-2.5 text-xs leading-[1.85] text-[var(--quiet)]">{study.summary}</p>
+        </div>
+      </div>
+
+      <div className="mx-6 mb-6 flex items-end justify-between border-t border-[var(--line)] pt-5 sm:mx-7 sm:mb-7">
         <div>
-          <div className="aspect-[16/10] overflow-hidden bg-[var(--surface-subtle)]">
-            <img
-              src={study.image}
-              alt={study.imageAlt}
-              loading="lazy"
-              className="media-editorial h-full w-full object-cover group-hover:scale-[1.04]"
-            />
+          <div className="font-display text-3xl font-normal tracking-[-0.03em] text-[var(--ink)]">
+            {study.outcomeMetric}
           </div>
-
-          <div className="p-6">
-            <div className="flex items-center justify-between gap-2 text-xs font-medium">
-              <span className="text-[var(--ink-muted)]">{study.category}</span>
-              <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-semibold text-[var(--accent)]">
-                {study.outcomeMetric}
-              </span>
-            </div>
-            <h3 className="mt-2.5 text-lg font-semibold text-[var(--ink)]">{study.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{study.summary}</p>
-          </div>
+          <div className="mt-0.5 text-[11px] text-[var(--quiet)]">{study.outcomeLabel}</div>
         </div>
-
-        <div className="flex items-center justify-between border-t border-[var(--border)] px-6 py-4">
-          <span className="text-xs font-medium text-[var(--ink-secondary)]">
-            {study.outcomeLabel}
-          </span>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
-            Read case
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-        </div>
-      </Link>
-    </div>
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </div>
+    </Link>
   );
 }

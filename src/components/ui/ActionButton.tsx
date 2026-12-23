@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverted";
+type Variant = "primary" | "secondary" | "inverted" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 interface BaseProps {
   children: ReactNode;
+  rightMeta?: ReactNode;
   variant?: Variant;
   size?: Size;
   className?: string;
@@ -33,32 +34,43 @@ type ButtonProps = BaseProps &
   );
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  primary:
-    "bg-[var(--inverted-bg)] text-[var(--inverted-ink)] border border-[var(--inverted-bg)] hover:opacity-90",
-  secondary:
-    "bg-[var(--surface)] text-[var(--ink)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]",
+  primary: "aura-btn aura-btn-dark",
+  secondary: "aura-btn aura-btn-outline",
+  inverted: "aura-btn aura-btn-light",
   ghost:
-    "bg-transparent text-[var(--ink-secondary)] border border-transparent hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]",
-  inverted:
-    "bg-[var(--bg)] text-[var(--ink)] border border-[var(--bg)] hover:opacity-90",
+    "inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline cursor-pointer",
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
-  sm: "px-4 py-2 text-xs",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-6 py-3 text-sm",
+  sm: "px-4 py-2.5 min-h-[38px]",
+  md: "px-5 py-3 min-h-[43px]",
+  lg: "px-6 py-3.5 min-h-[46px]",
 };
 
 export function ActionButton(props: ButtonProps) {
-  const { children, variant = "primary", size = "md", className = "" } = props;
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-tight transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]";
-  const classes = `${base} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
+  const { children, rightMeta, variant = "primary", size = "md", className = "" } = props;
+  const paddingClass = variant === "ghost" ? "" : SIZE_CLASSES[size];
+  const classes = `${VARIANT_CLASSES[variant]} ${paddingClass} gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
+
+  const content = rightMeta ? (
+    <>
+      <span className="inline-flex items-center gap-2">{children}</span>
+      <span
+        aria-hidden="true"
+        className={`h-4 w-px ${
+          variant === "primary" ? "bg-white/20" : "bg-[var(--line-strong)]"
+        }`}
+      />
+      <span className="inline-flex items-center gap-2 font-medium opacity-90">{rightMeta}</span>
+    </>
+  ) : (
+    children
+  );
 
   if ("to" in props && props.to !== undefined) {
     return (
       <Link to={props.to} onClick={props.onClick} className={classes}>
-        {children}
+        {content}
       </Link>
     );
   }
@@ -72,7 +84,7 @@ export function ActionButton(props: ButtonProps) {
         onClick={props.onClick}
         className={classes}
       >
-        {children}
+        {content}
       </a>
     );
   }
@@ -84,7 +96,7 @@ export function ActionButton(props: ButtonProps) {
       disabled={props.disabled}
       className={classes}
     >
-      {children}
+      {content}
     </button>
   );
 }

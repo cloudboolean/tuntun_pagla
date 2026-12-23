@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import type { EngagementModel } from "@/types";
 
@@ -11,48 +11,70 @@ export function EngagementCard({ model }: EngagementCardProps) {
 
   return (
     <div
-      className={`h-full rounded-2xl bg-[var(--surface)] text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 ${
-        isFeatured ? "border-2 border-[var(--accent)] shadow-sm" : "border border-[var(--border)]"
+      className={`flex h-full flex-col justify-between rounded-[3px] border p-7 ${
+        isFeatured
+          ? "border-[var(--dark-plane)] bg-[var(--dark-plane)] text-[var(--dark-ink)]"
+          : "border-[var(--line)] bg-[var(--paper-card)] text-[var(--ink)]"
       }`}
     >
-      <div className="flex h-full flex-col justify-between p-7">
-        <div>
-          <span
-            className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-              isFeatured
-                ? "bg-[var(--accent)] text-white"
-                : "bg-[var(--surface-subtle)] text-[var(--ink-muted)]"
-            }`}
-          >
-            {model.tag}
-          </span>
+      <div>
+        <span
+          className={`inline-block text-[10px] font-semibold uppercase tracking-[0.16em] ${
+            isFeatured ? "text-[var(--signal)]" : "text-[var(--quiet)]"
+          }`}
+        >
+          {model.tag}
+        </span>
 
-          <h3 className="mt-4 text-lg font-semibold text-[var(--ink)]">{model.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{model.summary}</p>
+        <h3
+          className={`font-display mt-4 text-2xl font-normal tracking-[-0.02em] ${
+            isFeatured ? "text-[var(--dark-ink)]" : "text-[var(--ink)]"
+          }`}
+        >
+          {model.title}
+        </h3>
+        <p
+          className={`mt-2.5 text-xs leading-[1.85] ${
+            isFeatured ? "text-[var(--dark-copy)]" : "text-[var(--quiet)]"
+          }`}
+        >
+          {model.summary}
+        </p>
 
-          <p className="mt-4 border-t border-[var(--border)] pt-4 text-xs text-[var(--ink-muted)]">
-            {model.idealFor}
-          </p>
+        <p
+          className={`mt-5 border-t pt-4 text-[11px] ${
+            isFeatured
+              ? "border-white/15 text-[var(--dark-muted)]"
+              : "border-[var(--line)] text-[var(--quiet)]"
+          }`}
+        >
+          {model.idealFor}
+        </p>
 
-          <ul className="mt-5 space-y-2.5">
-            {model.points.map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-5 space-y-2.5">
+          {model.points.map((point) => (
+            <li
+              key={point}
+              className={`flex items-start gap-2.5 text-xs leading-relaxed ${
+                isFeatured ? "text-[var(--dark-ink)]" : "text-[var(--ink)]"
+              }`}
+            >
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="mt-8">
-          <ActionButton
-            to={`/contact?model=${encodeURIComponent(model.title)}`}
-            variant={isFeatured ? "primary" : "secondary"}
-            className="w-full"
-          >
-            Choose {model.title}
-          </ActionButton>
-        </div>
+      <div className="mt-8">
+        <ActionButton
+          to={`/contact?model=${encodeURIComponent(model.title)}`}
+          variant={isFeatured ? "inverted" : "primary"}
+          className="w-full"
+        >
+          Choose {model.title}
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </ActionButton>
       </div>
     </div>
   );

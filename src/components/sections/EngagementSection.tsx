@@ -12,7 +12,7 @@ export function EngagementSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Working Models"
-            title="Structured to match your scope and velocity"
+            title="Structured to match your scope and velocity."
             description="Three clear commercial models — with transparent deliverables, full source ownership, and zero lock-in."
           />
         </Reveal>

@@ -3,6 +3,7 @@ import { Eyebrow } from "./Eyebrow";
 
 interface SectionHeaderProps {
   eyebrow?: string;
+  dot?: boolean;
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -12,6 +13,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({
   eyebrow,
+  dot = false,
   title,
   description,
   align = "left",
@@ -21,18 +23,18 @@ export function SectionHeader({
   if (align === "center") {
     return (
       <div className="mx-auto max-w-2xl text-center">
-        {eyebrow && <Eyebrow label={eyebrow} inverted={inverted} />}
+        {eyebrow && <Eyebrow label={eyebrow} dot={dot} inverted={inverted} />}
         <h2
-          className={`mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${
-            inverted ? "text-[var(--inverted-ink)]" : "text-[var(--ink)]"
+          className={`font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] sm:text-4xl lg:text-[44px] ${
+            inverted ? "text-[var(--dark-ink)]" : "text-[var(--ink)]"
           }`}
         >
           {title}
         </h2>
         {description && (
           <p
-            className={`mt-3 text-sm leading-relaxed sm:text-base ${
-              inverted ? "opacity-75" : "text-[var(--ink-muted)]"
+            className={`mt-4 text-[13px] leading-[1.85] sm:text-sm ${
+              inverted ? "text-[var(--dark-copy)]" : "text-[var(--quiet)]"
             }`}
           >
             {description}
@@ -44,27 +46,31 @@ export function SectionHeader({
   }
 
   return (
-    <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-      <div className="max-w-2xl">
-        {eyebrow && <Eyebrow label={eyebrow} inverted={inverted} />}
+    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="max-w-xl">
+        {eyebrow && <Eyebrow label={eyebrow} dot={dot} inverted={inverted} />}
         <h2
-          className={`mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl ${
-            inverted ? "text-[var(--inverted-ink)]" : "text-[var(--ink)]"
+          className={`font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] sm:text-4xl lg:text-[44px] ${
+            inverted ? "text-[var(--dark-ink)]" : "text-[var(--ink)]"
           }`}
         >
           {title}
         </h2>
-        {description && (
-          <p
-            className={`mt-2.5 text-sm leading-relaxed sm:text-base ${
-              inverted ? "opacity-75" : "text-[var(--ink-muted)]"
-            }`}
-          >
-            {description}
-          </p>
-        )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {(description || action) && (
+        <div className="max-w-sm space-y-4">
+          {description && (
+            <p
+              className={`text-[13px] leading-[1.85] ${
+                inverted ? "text-[var(--dark-copy)]" : "text-[var(--quiet)]"
+              }`}
+            >
+              {description}
+            </p>
+          )}
+          {action && <div>{action}</div>}
+        </div>
+      )}
     </div>
   );
 }

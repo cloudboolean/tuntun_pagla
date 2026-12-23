@@ -37,9 +37,9 @@ export function ServicesExplorer({
       : SERVICE_PILLARS.filter((p) => p.id === selectedPillar);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {showFilterBar && (
-        <div className="border-b border-[var(--border)] pb-5">
+        <div className="border-b border-[var(--line)] pb-5">
           <SlidingTabs
             options={SERVICE_FILTER_TABS}
             value={selectedPillar}
@@ -50,24 +50,30 @@ export function ServicesExplorer({
         </div>
       )}
 
-      <div className="space-y-12">
+      <div className="space-y-14">
         {filteredPillars.map((pillar) => {
           const pillarServices = SERVICES.filter((s) => s.pillar === pillar.id);
           return (
             <div key={pillar.id}>
-              <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div className="mb-6 flex flex-col justify-between gap-2 border-b border-[var(--line)] pb-4 sm:flex-row sm:items-end">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--signal)]">
                     {pillar.id}
                   </span>
-                  <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
+                  <h2 className="font-display mt-1.5 text-2xl font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-3xl">
                     {pillar.title}
                   </h2>
                 </div>
-                <p className="max-w-md text-sm text-[var(--ink-muted)]">{pillar.description}</p>
+                <p className="max-w-md text-xs leading-relaxed text-[var(--quiet)]">
+                  {pillar.description}
+                </p>
               </div>
 
-              <RevealGroup immediate key={`${pillar.id}-${selectedPillar}`} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <RevealGroup
+                immediate
+                key={`${pillar.id}-${selectedPillar}`}
+                className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+              >
                 {pillarServices.map((service) => (
                   <RevealItem key={service.slug}>
                     <ServiceCard service={service} />

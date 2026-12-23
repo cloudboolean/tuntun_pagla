@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FOOTER_QUICK_LINKS, SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
-import { BrandMark } from "@/components/ui/BrandMark";
-import { Container } from "@/components/ui/Container";
 import { assetUrl } from "@/utils/assetUrl";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -19,26 +18,27 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)]">
-      <Container className="py-16">
+    <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-5 pb-7 pt-12 text-[var(--ink)] sm:px-9">
+      <div className="mx-auto max-w-[1340px]">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
-            <BrandMark showSubLabel />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
-              Custom software engineering, cloud infrastructure, applied AI, and measurable digital
-              marketing for growing organizations since {SITE_CONFIG.foundedYear}.
+            <BrandMark size="lg" showSubLabel />
+            <p className="mt-4 max-w-xs text-xs leading-[1.85] text-[var(--quiet)]">
+              A little clarity goes a long way. Custom software, cloud infrastructure, and digital
+              growth systems since {SITE_CONFIG.foundedYear}.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-3 text-xs font-medium text-[var(--ink)]">
               {SITE_CONFIG.socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                  className="inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
                 >
                   {social.label}
+                  <ArrowUpRight className="h-3 w-3 text-[var(--quiet)]" />
                 </a>
               ))}
             </div>
@@ -46,13 +46,15 @@ export function Footer() {
 
           {/* Navigation column */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold text-[var(--ink)]">Company</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--quiet)]">
+              Pages
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs">
               {FOOTER_QUICK_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                    className="text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -63,13 +65,15 @@ export function Footer() {
 
           {/* Services column */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-[var(--ink)]">Services</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--quiet)]">
+              Capabilities
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs">
               {SERVICES.map((srv) => (
                 <li key={srv.slug}>
                   <Link
                     to={`/services/${srv.slug}`}
-                    className="text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                    className="text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     {srv.shortTitle}
                   </Link>
@@ -78,13 +82,36 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter & Contact column */}
+          {/* Contact & Newsletter */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-[var(--ink)]">Newsletter &amp; Office</h3>
-            <p className="mt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
-              Monthly engineering notes on cloud, software architecture, and growth.
-            </p>
-            <form onSubmit={handleSubscribe} className="mt-3 flex flex-col gap-2 min-[380px]:flex-row">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--quiet)]">
+              Let’s Talk
+            </h3>
+            <div className="mt-4 space-y-2 text-xs">
+              <div>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex items-center gap-1 font-medium text-[var(--ink)] underline-offset-4 hover:underline"
+                >
+                  {SITE_CONFIG.email}
+                  <ArrowUpRight className="h-3 w-3 text-[var(--quiet)]" />
+                </a>
+              </div>
+              <div>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="inline-flex items-center gap-1 font-medium text-[var(--ink)] underline-offset-4 hover:underline"
+                >
+                  {SITE_CONFIG.phone}
+                  <ArrowUpRight className="h-3 w-3 text-[var(--quiet)]" />
+                </a>
+              </div>
+              <p className="pt-1 text-[11px] leading-relaxed text-[var(--quiet)]">
+                {SITE_CONFIG.address.full}
+              </p>
+            </div>
+
+            <form onSubmit={handleSubscribe} className="mt-5 flex flex-col gap-2 min-[380px]:flex-row">
               <input
                 type="email"
                 required
@@ -92,40 +119,24 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
                 aria-label="Newsletter email"
-                className="min-w-0 flex-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink)] focus:outline-none sm:py-2"
+                className="min-w-0 flex-1 rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={subscribed}
-                className="cursor-pointer rounded-full bg-[var(--inverted-bg)] px-4 py-2.5 text-xs font-medium text-[var(--inverted-ink)] transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-70 sm:py-2"
+                className="aura-btn aura-btn-dark px-4 py-2 text-xs disabled:cursor-default disabled:opacity-70"
               >
                 {subscribed ? "Joined" : "Join"}
               </button>
             </form>
-
-            <div className="mt-6 space-y-2.5 text-xs text-[var(--ink-secondary)]">
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
-                <span>{SITE_CONFIG.address.full}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:underline">
-                  {SITE_CONFIG.email}
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
-                <a href={SITE_CONFIG.phoneHref} className="hover:underline">
-                  {SITE_CONFIG.phone}
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.</p>
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--line)] pt-5 text-[11px] text-[var(--quiet)] sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-4">
+            <span>© {new Date().getFullYear()} {SITE_CONFIG.brandName}</span>
+            <span>Thoughtfully engineered. Built to last.</span>
+          </div>
           <div className="flex items-center gap-5">
             <Link to="/privacy" className="hover:text-[var(--ink)]">
               Privacy Policy
@@ -138,7 +149,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

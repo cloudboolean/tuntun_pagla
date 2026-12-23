@@ -19,7 +19,7 @@ export function LegalPage({ kind }: LegalPageProps) {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-12">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
           <Breadcrumbs
             items={[
@@ -27,11 +27,11 @@ export function LegalPage({ kind }: LegalPageProps) {
               { label: isPrivacy ? "Privacy Policy" : "Terms of Service" },
             ]}
           />
-          <Eyebrow label={isPrivacy ? "Data & Privacy" : "Terms"} />
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
+          <Eyebrow label={isPrivacy ? "Data & Privacy" : "Terms"} dot />
+          <h1 className="font-display mt-3 text-3xl font-normal tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
             {isPrivacy ? "Privacy Policy" : "Terms of Service"}
           </h1>
-          <p className="mt-2 text-xs font-medium text-[var(--ink-muted)]">
+          <p className="mt-2 text-xs text-[var(--quiet)]">
             {SITE_CONFIG.brandName} · Effective 2026
           </p>
         </Container>
@@ -39,7 +39,7 @@ export function LegalPage({ kind }: LegalPageProps) {
 
       <SectionWrapper bordered={false}>
         <Container>
-          <div className="max-w-3xl space-y-6 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          <div className="max-w-3xl space-y-6 text-xs leading-[1.9] text-[var(--quiet)] sm:text-sm">
             {isPrivacy ? (
               <>
                 <p>
@@ -55,7 +55,7 @@ export function LegalPage({ kind }: LegalPageProps) {
                 </p>
                 <p>
                   For data deletion or privacy requests, contact{" "}
-                  <a href={`mailto:${SITE_CONFIG.email}`} className="text-[var(--ink)] underline">
+                  <a href={`mailto:${SITE_CONFIG.email}`} className="font-medium text-[var(--ink)] underline">
                     {SITE_CONFIG.email}
                   </a>
                   .
@@ -76,7 +76,7 @@ export function LegalPage({ kind }: LegalPageProps) {
                 </p>
                 <p>
                   For contractual inquiries, email{" "}
-                  <a href={`mailto:${SITE_CONFIG.email}`} className="text-[var(--ink)] underline">
+                  <a href={`mailto:${SITE_CONFIG.email}`} className="font-medium text-[var(--ink)] underline">
                     {SITE_CONFIG.email}
                   </a>
                   .

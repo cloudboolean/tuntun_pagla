@@ -8,12 +8,12 @@ interface VideoTestimonialCardProps {
 
 export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps) {
   return (
-    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:border-[var(--border-strong)] hover:shadow-md">
+    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] transition-colors hover:border-[var(--ink)]">
       <div>
         <button
           type="button"
           onClick={() => onPlay(item)}
-          className="relative block aspect-video w-full cursor-pointer overflow-hidden bg-[var(--surface-subtle)] text-left"
+          className="relative block aspect-video w-full cursor-pointer overflow-hidden border-b border-[var(--line)] bg-[var(--plane)] text-left"
           aria-label={`Play video testimonial from ${item.name}`}
         >
           {item.posterImage ? (
@@ -21,35 +21,37 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
               src={item.posterImage}
               alt={`${item.company} video testimonial preview`}
               loading="lazy"
-              className="media-editorial h-full w-full object-cover group-hover:scale-[1.03]"
+              className="media-warm h-full w-full object-cover group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="h-full w-full bg-[var(--surface-subtle)]" />
+            <div className="h-full w-full bg-[var(--plane)]" />
           )}
-          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/15" />
+          <div className="absolute inset-0 bg-[#302b27]/25 transition-colors group-hover:bg-[#302b27]/15" />
 
-          <div className="absolute bottom-3 right-3 rounded-full bg-black/75 px-2.5 py-1 text-xs font-medium text-white">
+          <div className="absolute bottom-3 right-3 rounded-[3px] bg-[var(--ink)] px-2.5 py-1 text-[11px] font-semibold text-[var(--paper)]">
             {item.duration}
           </div>
 
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)] shadow-xl transition-transform group-hover:scale-105">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] shadow-[4px_4px_0_var(--signal)] transition-transform group-hover:scale-105">
               <Play className="ml-0.5 h-5 w-5 fill-current" />
             </span>
           </div>
         </button>
 
         <div className="p-6">
-          <div className="text-xs font-medium text-[var(--ink-muted)]">{item.sector}</div>
-          <h3 className="mt-1.5 text-lg font-semibold text-[var(--ink)]">{item.topic}</h3>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+            {item.sector}
+          </div>
+          <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">{item.topic}</h3>
 
           <div className="mt-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink)]">
+            <div className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-xs font-medium text-[var(--ink)]">
               {item.initials}
             </div>
             <div>
-              <div className="text-sm font-semibold text-[var(--ink)]">{item.name}</div>
-              <div className="text-xs text-[var(--ink-muted)]">
+              <div className="text-xs font-semibold text-[var(--ink)]">{item.name}</div>
+              <div className="text-[11px] text-[var(--quiet)]">
                 {item.role}, {item.company}
               </div>
             </div>
@@ -57,12 +59,12 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[var(--border)] px-6 py-3.5">
-        <span className="text-xs text-[var(--ink-muted)]">{item.chapters.join(" · ")}</span>
+      <div className="flex items-center justify-between border-t border-[var(--line)] px-6 py-3.5">
+        <span className="text-[11px] text-[var(--quiet)]">{item.chapters.join(" · ")}</span>
         <button
           type="button"
           onClick={() => onPlay(item)}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:underline"
+          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
         >
           <Play className="h-3 w-3" />
           Watch

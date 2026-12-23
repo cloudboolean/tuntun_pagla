@@ -27,7 +27,7 @@ export function SlidingTabs<T extends string>({
 }: SlidingTabsProps<T>) {
   const containerClass =
     variant === "segmented"
-      ? "inline-flex w-full flex-wrap rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-1 sm:w-auto sm:rounded-full"
+      ? "inline-flex w-full flex-wrap rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] p-1 sm:w-auto"
       : "flex flex-wrap gap-2";
 
   return (
@@ -41,23 +41,23 @@ export function SlidingTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.value)}
-            className={`relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors sm:px-4 ${
+            className={`relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[3px] px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
               variant === "segmented" ? "flex-1 sm:flex-initial" : ""
             } ${
               variant === "wrap" && !active
-                ? "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
+                ? "border border-[var(--line-strong)] bg-[var(--paper-card)] text-[var(--ink)] hover:border-[var(--ink)]"
                 : variant === "wrap" && active
-                ? "border border-transparent text-[var(--inverted-ink)]"
+                ? "border border-transparent text-[var(--paper)]"
                 : active
-                ? "text-[var(--inverted-ink)]"
-                : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                ? "text-[var(--paper)]"
+                : "text-[var(--quiet)] hover:text-[var(--ink)]"
             }`}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-[var(--inverted-bg)]"
+                className="absolute inset-0 rounded-[3px] bg-[var(--ink)]"
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap">

@@ -11,14 +11,14 @@ export function NotFoundPage() {
   });
 
   return (
-    <section className="flex min-h-[70vh] items-center bg-[var(--bg)] py-20">
+    <section className="flex min-h-[65vh] items-center bg-[var(--paper)] py-16">
       <Container>
-        <div className="max-w-xl rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-8 sm:p-12">
-          <Eyebrow label="404 — Page Not Found" />
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
-            We could not find that page
+        <div className="max-w-xl rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] p-8 sm:p-12">
+          <Eyebrow label="404 — Page Not Found" dot />
+          <h1 className="font-display mt-3 text-3xl font-normal tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+            We could not find that page.
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-3 text-xs leading-[1.85] text-[var(--quiet)] sm:text-sm">
             The route you requested does not exist or has moved in our restructured multi-page
             application.
           </p>

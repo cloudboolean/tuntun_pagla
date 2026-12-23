@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
 import type { ServiceItem } from "@/types";
@@ -7,32 +7,61 @@ interface ServiceCardProps {
   service: ServiceItem;
 }
 
+function formatTimelineMetric(raw: string): { primary: string; unit: string } {
+  const rangeMatch = raw.match(/(\d+\s*[–-]\s*\d+)\s*(weeks?|months?)/i);
+  if (rangeMatch) {
+    return {
+      primary: rangeMatch[1].replace(/\s+/g, ""),
+      unit: rangeMatch[2].toLowerCase(),
+    };
+  }
+  if (/ongoing/i.test(raw)) {
+    return { primary: "Ongoing", unit: "retainer" };
+  }
+  return { primary: raw.split(" ")[0], unit: "" };
+}
+
 export function ServiceCard({ service }: ServiceCardProps) {
+  const timeline = formatTimelineMetric(service.timelineEstimate);
+
   return (
-    <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-md">
-      <Link to={`/services/${service.slug}`} className="group flex h-full flex-col justify-between p-7">
-        <div>
-          <div className="flex items-center justify-between gap-3">
-            <AppIcon
-              name={service.icon}
-              className="h-5 w-5 text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]"
-            />
-            <span className="text-xs font-medium text-[var(--ink-muted)]">{service.pillar}</span>
+    <Link
+      to={`/services/${service.slug}`}
+      className="group flex h-full flex-col justify-between rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-7 transition-colors hover:border-[var(--ink)]"
+    >
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <AppIcon name={service.icon} className="h-5 w-5 text-[var(--ink)]" strokeWidth={1.5} />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+            {service.pillar}
+          </span>
+        </div>
+
+        <h3 className="font-display mt-7 text-[26px] font-normal leading-tight tracking-[-0.025em] text-[var(--ink)]">
+          {service.shortTitle}
+        </h3>
+        <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{service.tagline}</p>
+        <p className="mt-2.5 text-xs leading-[1.85] text-[var(--quiet)]">{service.summary}</p>
+      </div>
+
+      <div className="mt-8 border-t border-[var(--line)] pt-5">
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <div className="font-display text-2xl font-normal tracking-[-0.03em] text-[var(--ink)]">
+              {timeline.primary}
+              {timeline.unit && (
+                <span className="ml-1.5 text-xs font-normal tracking-normal text-[var(--quiet)]">
+                  {timeline.unit}
+                </span>
+              )}
+            </div>
+            <div className="mt-1 text-[11px] text-[var(--quiet)]">
+              {service.highlights.slice(0, 2).join(" · ")}
+            </div>
           </div>
-
-          <h3 className="mt-5 text-lg font-semibold text-[var(--ink)]">{service.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{service.tagline}</p>
-
-          <p className="mt-4 text-xs font-medium text-[var(--ink-secondary)]">
-            {service.highlights.join(" · ")}
-          </p>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </div>
-
-        <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
-          <span>Learn more</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-        </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   );
 }

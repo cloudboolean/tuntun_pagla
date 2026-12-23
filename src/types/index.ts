@@ -28,7 +28,6 @@ export type IconName =
 export interface NavLinkItem {
   label: string;
   to: string;
-  description?: string;
 }
 
 export type ServicePillar = "Engineering" | "Cloud & AI" | "Design & Growth";
@@ -95,7 +94,6 @@ export interface NormalTestimonialAuthor {
   company: string;
   sector: string;
   engagement: string;
-  verified: boolean;
 }
 
 export interface VideoTestimonial {
@@ -107,7 +105,6 @@ export interface VideoTestimonial {
   sector: string;
   topic: string;
   duration: string;
-  recordedYear: string;
   videoUrl?: string;
   posterImage?: string;
   chapters: string[];
@@ -154,24 +151,9 @@ export interface EngagementModel {
   points: string[];
 }
 
-export interface TechCategory {
-  id: string;
-  title: string;
-  subtitle: string;
-  items: string[];
-}
-
 export interface IndustryItem {
   id: string;
   name: string;
   icon: IconName;
   focus: string;
-}
-
-export interface StatMetric {
-  id: string;
-  value: number;
-  suffix: string;
-  label: string;
-  detail: string;
 }

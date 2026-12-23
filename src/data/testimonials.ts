@@ -14,7 +14,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "Rhythm OO Ratri",
     sector: "Media & Digital Platform",
     engagement: "Custom Web & Digital Solution",
-    verified: true,
   },
   {
     id: "nt-2",
@@ -24,7 +23,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "Audio Pulse",
     sector: "Audio & Consumer Brand",
     engagement: "Software & Digital Strategy",
-    verified: true,
   },
   {
     id: "nt-3",
@@ -34,7 +32,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "Sirshti Green Energy Solutions",
     sector: "Clean Energy",
     engagement: "Web Redevelopment & Lead Funnel",
-    verified: true,
   },
   {
     id: "nt-4",
@@ -44,7 +41,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "MedAxis",
     sector: "Healthcare",
     engagement: "Healthcare Management System",
-    verified: true,
   },
   {
     id: "nt-5",
@@ -54,7 +50,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "Bently Spices",
     sector: "Retail & Distribution",
     engagement: "Customized Retail ERP Platform",
-    verified: true,
   },
   {
     id: "nt-6",
@@ -64,7 +59,6 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
     company: "Prime Safety & Compliance",
     sector: "Compliance & Consulting",
     engagement: "Brand Identity & Digital Marketing",
-    verified: true,
   },
 ];
 
@@ -82,7 +76,6 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     sector: "Clean Energy",
     topic: "Web Platform Modernization & Lead Generation Setup",
     duration: "02:14",
-    recordedYear: "2026",
     posterImage: assetUrl("assets/images/case-marketing.jpg"),
     chapters: ["Website Architecture", "Lead Funnel Setup", "Ad Profile Launch"],
   },
@@ -95,7 +88,6 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     sector: "Retail & Distribution",
     topic: "Scaling Multi-Store Retail Operations with Custom ERP",
     duration: "02:48",
-    recordedYear: "2026",
     posterImage: assetUrl("assets/images/case-retail.jpg"),
     chapters: ["Inventory Consolidation", "Sales & Purchase Flows", "Daily Reporting"],
   },
@@ -108,7 +100,6 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     sector: "Healthcare",
     topic: "Unifying Clinic Appointments, Billing & Patient Records",
     duration: "01:56",
-    recordedYear: "2026",
     posterImage: assetUrl("assets/images/case-healthcare.jpg"),
     chapters: ["Clinic Onboarding", "Doctor Scheduling", "Consolidated Reporting"],
   },
@@ -121,7 +112,6 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     sector: "Compliance & Consulting",
     topic: "Building Digital Presence & Strategic Client Acquisition",
     duration: "02:05",
-    recordedYear: "2026",
     posterImage: assetUrl("assets/images/case-crm.jpg"),
     chapters: ["Brand Positioning", "Digital Visibility", "Audience Reach"],
   },

@@ -12,7 +12,7 @@ export function IndustriesSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Industries Served"
-            title="Domain fluency from day one"
+            title="Domain fluency from day one."
             description="Operational edge cases vary across sectors. We bring production experience across eight industries."
           />
         </Reveal>

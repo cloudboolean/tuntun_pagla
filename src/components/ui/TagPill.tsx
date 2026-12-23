@@ -6,13 +6,11 @@ interface TagPillProps {
 export function TagPill({ label, variant = "default" }: TagPillProps) {
   const styles =
     variant === "default"
-      ? "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)]"
-      : "border-transparent bg-[var(--surface-subtle)] text-[var(--ink-muted)]";
+      ? "border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]"
+      : "border-[var(--line)] bg-[var(--paper-card)] text-[var(--quiet)]";
 
   return (
-    <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${styles}`}
-    >
+    <span className={`inline-flex items-center rounded-[3px] border px-2.5 py-1 text-[11px] font-medium ${styles}`}>
       {label}
     </span>
   );

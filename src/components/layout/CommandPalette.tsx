@@ -144,34 +144,34 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-20 backdrop-blur-xs sm:pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#302b27]/55 px-4 pt-20 backdrop-blur-xs sm:pt-28"
           role="dialog"
           aria-modal="true"
           aria-label="Quick navigation search"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: -10 }}
+            initial={{ opacity: 0, scale: 0.98, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -8 }}
+            exit={{ opacity: 0, scale: 0.98, y: -6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] shadow-[8px_8px_0_rgba(48,43,39,0.22)]"
           >
-            <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3.5">
-              <Search className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            <div className="flex items-center gap-3 border-b border-[var(--line)] bg-[var(--paper-card)] px-4 py-3.5">
+              <Search className="h-4 w-4 shrink-0 text-[var(--quiet)]" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a service, case study, page, or FAQ..."
-                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--quiet)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--quiet)] hover:text-[var(--ink)]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -179,7 +179,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
             <div className="max-h-[360px] overflow-y-auto p-2">
               {results.length === 0 ? (
-                <div className="px-4 py-10 text-center text-sm text-[var(--ink-muted)]">
+                <div className="px-4 py-10 text-center text-sm text-[var(--quiet)]">
                   No matches found for "{query}".
                 </div>
               ) : (
@@ -192,26 +192,26 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => handleSelect(item)}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
+                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[3px] px-3.5 py-2.5 text-left transition-colors ${
                             active
-                              ? "bg-[var(--surface-subtle)] text-[var(--ink)]"
-                              : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]"
+                              ? "bg-[var(--paper-card)] text-[var(--ink)]"
+                              : "text-[var(--ink)] hover:bg-[var(--paper-card)]"
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--bg)] text-[var(--accent)]">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper)] text-[var(--signal)]">
                               {groupIcon(item.group)}
                             </span>
                             <div className="min-w-0">
                               <div className="truncate text-sm font-medium text-[var(--ink)]">
                                 {item.title}
                               </div>
-                              <div className="truncate text-xs text-[var(--ink-muted)]">
+                              <div className="truncate text-xs text-[var(--quiet)]">
                                 {item.subtitle}
                               </div>
                             </div>
                           </div>
-                          <span className="shrink-0 rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                          <span className="shrink-0 rounded-[3px] border border-[var(--line)] bg-[var(--paper)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--quiet)]">
                             {item.group}
                           </span>
                         </button>
@@ -220,12 +220,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   })}
                 </ul>
               )}
-            </div>
-
-            <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2 text-xs text-[var(--ink-muted)]">
-              <span className="hidden sm:inline">Use ↑↓ arrows to move · Enter to open</span>
-              <span className="sm:hidden">Tap any result to open</span>
-              <span>ESC to close</span>
             </div>
           </motion.div>
         </motion.div>

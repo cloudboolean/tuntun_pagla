@@ -7,12 +7,12 @@ interface IndustryTileProps {
 
 export function IndustryTile({ item }: IndustryTileProps) {
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--border-strong)]">
+    <div className="flex h-full flex-col justify-between rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-5 transition-colors hover:border-[var(--ink)]">
       <div className="flex items-center gap-2.5">
-        <AppIcon name={item.icon} className="h-4.5 w-4.5 shrink-0 text-[var(--ink)]" />
+        <AppIcon name={item.icon} className="h-4 w-4 shrink-0 text-[var(--ink)]" strokeWidth={1.6} />
         <h3 className="text-sm font-semibold text-[var(--ink)]">{item.name}</h3>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-[var(--ink-muted)]">{item.focus}</p>
+      <p className="mt-3 text-xs leading-[1.8] text-[var(--quiet)]">{item.focus}</p>
     </div>
   );
 }

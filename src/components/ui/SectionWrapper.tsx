@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 
+type SectionTone = "default" | "specs";
+
 interface SectionWrapperProps {
   children: ReactNode;
   id?: string;
-  tone?: "default" | "subtle" | "inverted";
+  tone?: SectionTone;
   bordered?: boolean;
   className?: string;
 }
@@ -15,16 +17,15 @@ export function SectionWrapper({
   bordered = true,
   className = "",
 }: SectionWrapperProps) {
-  const toneStyles = {
-    default: "bg-[var(--bg)] text-[var(--ink)]",
-    subtle: "bg-[var(--surface-subtle)] text-[var(--ink)]",
-    inverted: "bg-[var(--inverted-bg)] text-[var(--inverted-ink)]",
-  }[tone];
+  const toneStyles: Record<SectionTone, string> = {
+    default: "bg-[var(--paper)] text-[var(--ink)]",
+    specs: "bg-[var(--paper-specs)] text-[var(--ink)]",
+  };
 
-  const borderStyle = bordered ? "border-b border-[var(--border)]" : "";
+  const borderStyle = bordered ? "border-b border-[var(--line)]" : "";
 
   return (
-    <section id={id} className={`py-12 sm:py-16 ${toneStyles} ${borderStyle} ${className}`}>
+    <section id={id} className={`py-14 sm:py-20 lg:py-24 ${toneStyles[tone]} ${borderStyle} ${className}`}>
       {children}
     </section>
   );

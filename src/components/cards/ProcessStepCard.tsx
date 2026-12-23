@@ -6,14 +6,16 @@ interface ProcessStepCardProps {
 
 export function ProcessStepCard({ step }: ProcessStepCardProps) {
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+    <div className="flex h-full flex-col justify-between rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6">
       <div>
-        <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-          <span className="font-semibold text-[var(--ink)]">Step {Number(step.number)}</span>
-          <span>{step.artifact}</span>
+        <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
+          <span className="text-[var(--signal)]">{step.number}</span>
+          <span className="text-[var(--quiet)]">{step.artifact}</span>
         </div>
-        <h3 className="mt-4 text-base font-semibold text-[var(--ink)]">{step.title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">{step.summary}</p>
+        <h3 className="font-display mt-4 text-xl font-normal tracking-[-0.02em] text-[var(--ink)]">
+          {step.title}
+        </h3>
+        <p className="mt-2 text-xs leading-[1.85] text-[var(--quiet)]">{step.summary}</p>
       </div>
     </div>
   );

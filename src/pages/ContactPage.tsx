@@ -1,6 +1,7 @@
-import { Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -21,17 +22,17 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-[var(--border)] bg-[var(--bg)] py-8 sm:py-10">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-xl">
-              <Eyebrow label="Contact" />
-              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl lg:leading-[1.15]">
-                Tell us what you are building
+              <Eyebrow label="Contact" dot />
+              <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
+                Tell us what you are building.
               </h1>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+            <p className="max-w-md text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
               Share your operational goals or technical scope. We review every inquiry with a senior
               lead and reply within one business day.
             </p>
@@ -39,35 +40,39 @@ export function ContactPage() {
         </Container>
       </section>
 
-      <SectionWrapper bordered={false} className="pt-8 sm:pt-10">
+      <SectionWrapper bordered={false} className="pt-8 sm:pt-12">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
-                <span className="text-xs font-medium text-[var(--ink-muted)]">Direct Channels</span>
-                <h2 className="mt-1 text-lg font-semibold text-[var(--ink)]">
+              <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 sm:p-7">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                  Direct Channels
+                </span>
+                <h2 className="font-display mt-1.5 text-2xl font-normal text-[var(--ink)]">
                   {SITE_CONFIG.brandName}
                 </h2>
 
-                <dl className="mt-6 space-y-4 text-sm">
+                <dl className="mt-6 space-y-4 text-xs">
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
                     <div>
-                      <dt className="text-xs font-medium text-[var(--ink-muted)]">Office Address</dt>
-                      <dd className="mt-0.5 text-[var(--ink-secondary)]">
-                        {SITE_CONFIG.address.full}
-                      </dd>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                        Office Address
+                      </dt>
+                      <dd className="mt-0.5 text-[var(--ink)]">{SITE_CONFIG.address.full}</dd>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
                     <div>
-                      <dt className="text-xs font-medium text-[var(--ink-muted)]">Email</dt>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                        Email
+                      </dt>
                       <dd className="mt-0.5">
                         <a
                           href={`mailto:${SITE_CONFIG.email}`}
-                          className="font-medium text-[var(--ink)] hover:underline"
+                          className="font-semibold text-[var(--ink)] hover:underline"
                         >
                           {SITE_CONFIG.email}
                         </a>
@@ -76,13 +81,15 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
                     <div>
-                      <dt className="text-xs font-medium text-[var(--ink-muted)]">Phone</dt>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                        Phone
+                      </dt>
                       <dd className="mt-0.5">
                         <a
                           href={SITE_CONFIG.phoneHref}
-                          className="font-medium text-[var(--ink)] hover:underline"
+                          className="font-semibold text-[var(--ink)] hover:underline"
                         >
                           {SITE_CONFIG.phone}
                         </a>
@@ -91,13 +98,15 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                    <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
                     <div>
-                      <dt className="text-xs font-medium text-[var(--ink-muted)]">Website</dt>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                        Website
+                      </dt>
                       <dd className="mt-0.5">
                         <a
                           href={SITE_CONFIG.domain}
-                          className="font-medium text-[var(--ink)] hover:underline"
+                          className="font-semibold text-[var(--ink)] hover:underline"
                         >
                           cloudboolean.com
                         </a>
@@ -106,30 +115,46 @@ export function ContactPage() {
                   </div>
                 </dl>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-5 text-xs font-medium text-[var(--ink-secondary)]">
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-5 text-xs font-medium text-[var(--ink)]">
                   <div className="flex items-center gap-2">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                     <span>24h reply SLA</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--ink)]" />
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                     <span>NDA available</span>
                   </div>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-                <div className="border-b border-[var(--border)] px-4 py-3 text-xs font-medium text-[var(--ink-muted)]">
-                  {SITE_CONFIG.address.short}
+              <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                      Studio Location
+                    </span>
+                    <div className="mt-1.5 text-sm font-semibold text-[var(--ink)]">
+                      {SITE_CONFIG.address.short}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--quiet)]">
+                      {SITE_CONFIG.address.full}
+                    </p>
+                  </div>
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
                 </div>
-                <iframe
-                  title="CloudBoolean Technology office location"
-                  src={SITE_CONFIG.address.mapEmbedUrl}
-                  className="h-56 w-full border-0 sm:h-64"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <div className="mt-5 border-t border-[var(--line)] pt-4">
+                  <ActionButton
+                    href={SITE_CONFIG.address.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    variant="secondary"
+                    size="sm"
+                    className="w-full sm:w-auto"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </ActionButton>
+                </div>
               </div>
             </div>
 

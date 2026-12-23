@@ -1,16 +1,23 @@
 interface EyebrowProps {
   label: string;
+  dot?: boolean;
   inverted?: boolean;
 }
 
-export function Eyebrow({ label, inverted = false }: EyebrowProps) {
+export function Eyebrow({ label, dot = false, inverted = false }: EyebrowProps) {
   return (
     <p
-      className={`text-xs font-semibold uppercase tracking-[0.08em] ${
-        inverted ? "text-[var(--inverted-ink)] opacity-75" : "text-[var(--accent)]"
+      className={`inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${
+        inverted ? "text-[var(--dark-muted)]" : "text-[var(--quiet)]"
       }`}
     >
-      {label}
+      {dot && (
+        <span
+          aria-hidden="true"
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--signal)]"
+        />
+      )}
+      <span>{label}</span>
     </p>
   );
 }

@@ -1,57 +1,159 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3efe7;
-  --surface: #faf8f4;
-  --surface-subtle: #eae3d5;
-  --surface-hover: #e1d9c8;
-  --ink: #1f1f1e;
-  --ink-secondary: #3b3a37;
-  --ink-muted: #6b675f;
-  --border: #dfd8ca;
-  --border-strong: #c8bfae;
-  --inverted-bg: #232321;
-  --inverted-ink: #f5f2eb;
-  --accent: #2b425b;
-  --accent-soft: rgba(43, 66, 91, 0.08);
-  --accent-border: rgba(43, 66, 91, 0.22);
-  --nav-bg: rgba(243, 239, 231, 0.92);
+  --paper: #f7f6f2;
+  --paper-card: #efede7;
+  --paper-split: #eae7e0;
+  --paper-specs: #eeece6;
+  --plane: #e8e5de;
+  --ink: #302b27;
+  --ink-soft: #8b8277;
+  --quiet: #767069;
+  --line: #d9d5ce;
+  --line-strong: #d0cbc2;
+  --signal: #a98555;
+  --dark-plane: #332e29;
+  --dark-ink: #f7f6f2;
+  --dark-muted: #c0b6a8;
+  --dark-copy: #b6aca0;
+  --selection-bg: #c6b398;
+  --phone-frame: #3e3830;
+  --phone-screen: #f6f4ee;
+  --phone-shadow: #d7d1c5;
+  --phone-metric: #ede9e1;
+  --phone-score: #e7e2d8;
+  --phone-toggle: #e0d9cc;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg);
+    scroll-padding-top: 96px;
+    background-color: var(--paper);
     color: var(--ink);
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bg);
+    background-color: var(--paper);
     color: var(--ink);
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  h1, h2, h3, .font-display {
+    font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
     color: var(--ink);
   }
 
-  h1, h2 {
-    letter-spacing: -0.025em;
-  }
-
-  h3, h4, h5, h6 {
-    letter-spacing: -0.015em;
+  h4, h5, h6 {
+    font-family: "Manrope", system-ui, sans-serif;
+    color: var(--ink);
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: #ffffff;
+    background-color: var(--selection-bg);
+    color: var(--ink);
   }
+}
+
+/* Outer framed canvas mimicking architectural print border */
+.site-frame {
+  margin: 10px;
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+}
+
+@media (min-width: 768px) {
+  .site-frame {
+    margin: 18px;
+  }
+}
+
+/* Aura Labs signature sharp button with hard brushed-brass offset shadow on hover */
+.aura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.aura-btn-dark {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.aura-btn-dark:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--signal);
+}
+
+.aura-btn-dark:active:not(:disabled) {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.aura-btn-light {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper);
+}
+
+.aura-btn-light:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--signal);
+}
+
+.aura-btn-light:active:not(:disabled) {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.aura-btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.aura-btn-outline:hover:not(:disabled) {
+  background-color: var(--paper-card);
+  border-color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--signal);
+}
+
+.aura-btn-outline:active:not(:disabled) {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+/* Warm editorial image toning across photography */
+.media-warm {
+  filter: sepia(10%) saturate(82%) contrast(98%);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+}
+
+.group:hover .media-warm {
+  filter: sepia(4%) saturate(92%) contrast(100%);
+}
+
+/* Frosted paper glass (Hero floating card) */
+.paper-glass {
+  background-color: rgba(247, 246, 242, 0.91);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #dad5cc;
+  box-shadow: 7px 7px 0 rgba(201, 192, 178, 0.32);
 }
 
 /* Custom thin scrollbars */
@@ -60,45 +162,11 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
+  background: var(--line-strong);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
-}
-
-/* Natural editorial image presentation */
-.media-editorial {
-  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
-}
-
-/* Smooth infinite marquee that pauses on hover */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-  }
+  background: var(--quiet);
 }

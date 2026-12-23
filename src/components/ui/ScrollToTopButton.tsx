@@ -11,7 +11,7 @@ export function ScrollToTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll back to top"
-      className="fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[var(--inverted-bg)] hover:text-[var(--inverted-ink)]"
+      className="aura-btn aura-btn-outline fixed bottom-6 right-6 z-40 h-10 w-10 bg-[var(--paper)] shadow-[3px_3px_0_var(--line)]"
     >
       <ArrowUp className="h-4 w-4" />
     </button>

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <title>CloudBoolean Technology</title>
   <script>
-    // Set to 1 for project pages (e.g. https://cloudboolean.github.io/tuntun_pagla/).
-    // Change to 0 when serving from a custom root domain (e.g. https://cloudboolean.com/).
-    var pathSegmentsToKeep = 1;
+    // Set to 0 when serving from a custom root domain (e.g. https://cloudboolean.com/).
+    // Change to 1 if serving from a project subpath (e.g. https://cloudboolean.github.io/tuntun_pagla/).
+    var pathSegmentsToKeep = 0;
     var l = window.location;
     l.replace(
       l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +

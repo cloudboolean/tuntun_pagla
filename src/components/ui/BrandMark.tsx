@@ -49,19 +49,19 @@ export function BrandMark({
         }`}
       >
         <span
-          className={`font-display relative inline-flex items-start font-medium tracking-[-0.04em] text-[var(--ink)] ${wordmarkClass}`}
+          className={`font-display relative inline-block font-medium tracking-[-0.04em] text-[var(--ink)] ${wordmarkClass}`}
         >
-          <span>CloudBoolean</span>
-          <sup
+          CloudBoolean
+          <span
             aria-hidden="true"
-            className={`ml-0.5 font-sans font-bold leading-none tracking-normal text-[var(--ink)] ${
+            className={`pointer-events-none absolute right-0 font-sans font-semibold leading-none tracking-[0.04em] text-[var(--ink)] ${
               size === "lg"
-                ? "-mt-1 text-[8px] sm:text-[9px]"
-                : "-mt-1 text-[6.5px] min-[360px]:text-[7px] sm:text-[8px]"
+                ? "-top-2 text-[8px] sm:-top-2.5 sm:text-[9px]"
+                : "-top-1.5 text-[6.5px] min-[360px]:text-[7px] sm:-top-2 sm:text-[7.5px]"
             }`}
           >
             TM
-          </sup>
+          </span>
         </span>
         {showSubLabel && (
           <span

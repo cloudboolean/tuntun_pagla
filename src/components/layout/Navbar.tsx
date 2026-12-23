@@ -45,8 +45,8 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-2 px-3.5 min-[360px]:px-4 sm:gap-4 sm:px-9">
-        <BrandMark showSubLabel hideSubLabelOnMobile />
+      <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-1.5 px-3 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-4 sm:px-9">
+        <BrandMark showSubLabel />
 
         <nav className="hidden items-center gap-5 xl:gap-6 min-[1160px]:flex" aria-label="Main navigation">
           {PRIMARY_NAV_LINKS.map((item) => {
@@ -145,7 +145,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             type="button"
             onClick={onOpenCommand}
             aria-label="Search site"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -154,7 +154,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

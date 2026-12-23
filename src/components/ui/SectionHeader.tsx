@@ -33,7 +33,7 @@ export function SectionHeader({
         </h2>
         {description && (
           <p
-            className={`mt-4 text-[13px] leading-[1.85] sm:text-sm ${
+            className={`mt-4 text-sm leading-[1.85] sm:text-[15px] ${
               inverted ? "text-[var(--dark-copy)]" : "text-[var(--quiet)]"
             }`}
           >
@@ -61,7 +61,7 @@ export function SectionHeader({
         <div className="max-w-sm space-y-4">
           {description && (
             <p
-              className={`text-[13px] leading-[1.85] ${
+              className={`text-sm leading-[1.85] ${
                 inverted ? "text-[var(--dark-copy)]" : "text-[var(--quiet)]"
               }`}
             >

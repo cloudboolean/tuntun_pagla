@@ -13,8 +13,8 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
     <ModalDialog
       open={Boolean(item)}
       onClose={onClose}
-      title={item ? `${item.name} — ${item.company}` : ""}
-      subtitle={item ? `${item.role} · ${item.sector} · ${item.duration}` : ""}
+      title={item ? item.company : ""}
+      subtitle={item ? `${item.sector} · ${item.duration}` : ""}
     >
       {item && (
         <div className="space-y-5">
@@ -27,7 +27,7 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
               ) : (
                 <iframe
                   src={item.videoUrl}
-                  title={`${item.name} video testimonial`}
+                  title={`${item.company} video testimonial`}
                   className="h-full w-full"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
@@ -47,7 +47,7 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
                 <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] text-[var(--ink)]">
                   <Film className="h-5 w-5" />
                 </div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
                   Video Testimonial · {item.duration}
                 </div>
                 <h4 className="font-display text-lg font-normal text-[var(--ink)]">{item.topic}</h4>
@@ -74,8 +74,8 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
                 </span>
               ))}
             </div>
-            <ActionButton to="/contact" size="sm" onClick={onClose}>
-              Book a discovery call
+            <ActionButton to="/contact?call=1#inquiry-form" size="sm" onClick={onClose}>
+              Request a 30-minute call
             </ActionButton>
           </div>
         </div>

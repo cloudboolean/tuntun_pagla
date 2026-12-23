@@ -57,7 +57,7 @@ export function ServicesExplorer({
             <div key={pillar.id}>
               <div className="mb-6 flex flex-col justify-between gap-2 border-b border-[var(--line)] pb-4 sm:flex-row sm:items-end">
                 <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--signal)]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--signal-text)]">
                     {pillar.id}
                   </span>
                   <h2 className="font-display mt-1.5 text-2xl font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-3xl">

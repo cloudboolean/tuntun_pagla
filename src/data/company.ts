@@ -124,7 +124,7 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     id: "dedicated-team",
     tag: "Recommended",
-    title: "Dedicated Engineering Pod",
+    title: "Dedicated team",
     summary: "A senior cross-functional team operating seamlessly as an extension of your org.",
     featured: true,
     idealFor: "Multi-release SaaS products, ongoing platform roadmaps",

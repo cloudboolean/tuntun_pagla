@@ -59,7 +59,7 @@ export function CaseStudyDetailPage() {
               <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
                 {study.title}
               </h1>
-              <p className="mt-3 max-w-2xl text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
+              <p className="mt-3 max-w-2xl text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
                 {study.summary}
               </p>
 
@@ -87,19 +87,19 @@ export function CaseStudyDetailPage() {
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                 Measured Impact
               </span>
-              <div className="font-display mt-2 text-4xl font-normal tracking-[-0.03em] text-[var(--ink)]">
+              <div className="mt-2 inline-flex items-baseline rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-3 py-1 font-display text-3xl font-medium tracking-[-0.03em] text-[var(--signal-text)] sm:text-4xl">
                 {study.outcomeMetric}
               </div>
-              <p className="mt-1 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>
+              <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>
 
               <div className="mt-5 space-y-2.5 border-t border-[var(--line)] pt-4 text-xs text-[var(--quiet)]">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                   <span>{study.timeline}</span>
                 </div>
                 {relatedService && (
                   <div className="flex items-center gap-2">
-                    <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                    <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                     <Link
                       to={`/services/${relatedService.slug}`}
                       className="font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
@@ -188,13 +188,13 @@ export function CaseStudyDetailPage() {
                     {study.solution}
                   </p>
                   <div className="mt-6 border-t border-[var(--line)] pt-5">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
                       After Rollout
                     </div>
                     <ul className="mt-3 space-y-2.5 text-xs text-[var(--ink)]">
                       {study.afterPoints.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -238,7 +238,7 @@ export function CaseStudyDetailPage() {
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {study.deliverables.map((del) => (
                   <li key={del} className="flex items-start gap-2.5 text-xs text-[var(--ink)]">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                     <span>{del}</span>
                   </li>
                 ))}

@@ -14,7 +14,7 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
           type="button"
           onClick={() => onPlay(item)}
           className="relative block aspect-video w-full cursor-pointer overflow-hidden border-b border-[var(--line)] bg-[var(--plane)] text-left"
-          aria-label={`Play video testimonial from ${item.name}`}
+          aria-label={`Play video testimonial from ${item.company}`}
         >
           {item.posterImage ? (
             <img
@@ -26,7 +26,7 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
           ) : (
             <div className="h-full w-full bg-[var(--plane)]" />
           )}
-          <div className="absolute inset-0 bg-[#302b27]/25 transition-colors group-hover:bg-[#302b27]/15" />
+          <div className="absolute inset-0 bg-[#1b1815]/30 transition-colors group-hover:bg-[#1b1815]/15" />
 
           <div className="absolute bottom-3 right-3 rounded-[3px] bg-[var(--ink)] px-2.5 py-1 text-[11px] font-semibold text-[var(--paper)]">
             {item.duration}
@@ -40,20 +40,23 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
         </button>
 
         <div className="p-6">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
             {item.sector}
           </div>
           <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">{item.topic}</h3>
 
           <div className="mt-4 flex items-center gap-3">
-            <div className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-xs font-medium text-[var(--ink)]">
-              {item.initials}
+            <div className="flex h-10 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] p-1">
+              <img
+                src={item.logo}
+                alt={`${item.company} logo`}
+                loading="lazy"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
-              <div className="text-xs font-semibold text-[var(--ink)]">{item.name}</div>
-              <div className="text-[11px] text-[var(--quiet)]">
-                {item.role}, {item.company}
-              </div>
+              <div className="text-xs font-semibold text-[var(--ink)]">{item.company}</div>
+              <div className="text-[11px] text-[var(--quiet)]">{item.sector}</div>
             </div>
           </div>
         </div>

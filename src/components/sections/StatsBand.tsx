@@ -13,8 +13,8 @@ const CORE_PILLAR_CARDS = [
       "Custom ERP, CRM, HRMS, multi-tenant SaaS platforms, web portals, and cross-platform Flutter & React Native apps.",
     metric: "20+",
     unit: "systems",
-    footerLabel: "Custom Software & SaaS",
-    to: "/services/custom-software",
+    footerLabel: "Engineering services (4)",
+    to: "/services?pillar=Engineering",
   },
   {
     icon: Cloud,
@@ -24,8 +24,8 @@ const CORE_PILLAR_CARDS = [
       "Azure and AWS migrations, Docker/Kubernetes CI/CD pipelines, private RAG assistants, and automated BI reporting.",
     metric: "99.9",
     unit: "%",
-    footerLabel: "Cloud DevOps & Applied AI",
-    to: "/services/cloud-devops",
+    footerLabel: "Cloud & AI services (2)",
+    to: `/services?pillar=${encodeURIComponent("Cloud & AI")}`,
   },
   {
     icon: Megaphone,
@@ -34,9 +34,9 @@ const CORE_PILLAR_CARDS = [
     description:
       "Product UI/UX design systems, technical SEO & GEO markup, Google and Meta Ads, and conversion-tracked lead funnels.",
     metric: "+300",
-    unit: "%",
-    footerLabel: "Design & Digital Marketing",
-    to: "/services/digital-marketing",
+    unit: "% qualified leads",
+    footerLabel: "Design & Growth services (2)",
+    to: `/services?pillar=${encodeURIComponent("Design & Growth")}`,
   },
 ];
 
@@ -58,7 +58,7 @@ export function StatsBand() {
               <Link
                 key={card.title}
                 to={card.to}
-                className="group flex flex-col justify-between p-7 transition-colors hover:bg-[#e8e5dd] sm:p-8"
+                className="group flex flex-col justify-between p-7 transition-colors hover:bg-[var(--plane)] sm:p-8"
               >
                 <div>
                   <Icon className="h-5 w-5 text-[var(--ink)]" strokeWidth={1.5} />
@@ -66,22 +66,27 @@ export function StatsBand() {
                   <h3 className="font-display mt-8 text-[28px] font-normal tracking-[-0.025em] text-[var(--ink)]">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{card.subtitle}</p>
-                  <p className="mt-2 text-xs leading-[1.85] text-[var(--quiet)]">
+                  <p className="mt-2 text-[13px] font-semibold text-[var(--ink)]">{card.subtitle}</p>
+                  <p className="mt-2 text-[13px] leading-[1.85] text-[var(--quiet)]">
                     {card.description}
                   </p>
                 </div>
 
                 <div className="mt-10 border-t border-[var(--line)] pt-5">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-display text-[38px] font-normal leading-none tracking-[-0.03em] text-[var(--ink)]">
+                  <div className="inline-flex items-baseline gap-1.5 rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-3 py-1.5">
+                    <span className="font-display text-[34px] font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[38px]">
                       {card.metric}
                     </span>
-                    <span className="text-[11px] text-[var(--quiet)]">{card.unit}</span>
+                    <span className="text-xs font-semibold text-[var(--signal-text)]">
+                      {card.unit}
+                    </span>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--quiet)]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--quiet)]">
                     <span>{card.footerLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--ink)] underline-offset-4 group-hover:text-[var(--signal-text)] group-hover:underline">
+                      <span>Explore</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -89,7 +94,7 @@ export function StatsBand() {
           })}
         </div>
 
-        <p className="mt-4 text-[11px] text-[var(--quiet)]">
+        <p className="mt-4 text-xs text-[var(--quiet)]">
           Full source code, infrastructure accounts, and IP remain 100% owned by your organization.
         </p>
       </Container>

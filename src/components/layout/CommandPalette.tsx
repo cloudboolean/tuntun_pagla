@@ -20,10 +20,22 @@ interface CommandPaletteProps {
   onClose: () => void;
 }
 
+const PAGE_DESCRIPTIONS: Record<string, string> = {
+  "/": "Overview, core capabilities, and selected production work",
+  "/services": "All 8 engineering, cloud, AI, and growth practices",
+  "/work": "6 production case studies with architecture and outcomes",
+  "/about": "Mission, 8-step process, values, and client guarantees",
+  "/testimonials": "Client partners, engagements, and project highlights",
+  "/faq": "Answers on pricing, NDA, timelines, cloud, and support",
+  "/contact": "Request a 30-minute call or 48-hour written proposal",
+};
+
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const navigatedRef = useRef(false);
   const navigate = useNavigate();
 
   const allItems = useMemo<CommandItem[]>(() => {
@@ -31,7 +43,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       id: `page-${p.to}`,
       group: "Pages",
       title: p.label,
-      subtitle: `Navigate to ${p.label}`,
+      subtitle: PAGE_DESCRIPTIONS[p.to] ?? `Open ${p.label} page`,
       to: p.to,
     }));
 
@@ -84,8 +96,16 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   useEffect(() => {
     if (!open) {
       setQuery("");
+      if (!navigatedRef.current && previousFocusRef.current) {
+        const toFocus = previousFocusRef.current;
+        previousFocusRef.current = null;
+        window.requestAnimationFrame(() => toFocus.focus());
+      }
+      navigatedRef.current = false;
       return;
     }
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    navigatedRef.current = false;
     const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -96,7 +116,16 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }, [open]);
 
   const handleSelect = (item: CommandItem) => {
+    navigatedRef.current = true;
+    previousFocusRef.current = null;
     navigate(item.to);
+    onClose();
+  };
+
+  const handleGoContact = () => {
+    navigatedRef.current = true;
+    previousFocusRef.current = null;
+    navigate("/contact#inquiry-form");
     onClose();
   };
 
@@ -179,8 +208,32 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
             <div className="max-h-[360px] overflow-y-auto p-2">
               {results.length === 0 ? (
-                <div className="px-4 py-10 text-center text-sm text-[var(--quiet)]">
-                  No matches found for "{query}".
+                <div className="px-4 py-8 text-center">
+                  <p className="text-sm font-medium text-[var(--ink)]">
+                    No matches found for “{query}”.
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--quiet)]">
+                    Try another keyword or reach out to our team directly.
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        inputRef.current?.focus();
+                      }}
+                      className="aura-btn aura-btn-outline px-3.5 py-2 text-xs"
+                    >
+                      Clear search
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleGoContact}
+                      className="aura-btn aura-btn-dark px-3.5 py-2 text-xs"
+                    >
+                      Contact us
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <ul className="space-y-0.5">
@@ -199,7 +252,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper)] text-[var(--signal)]">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper)] text-[var(--signal-text)]">
                               {groupIcon(item.group)}
                             </span>
                             <div className="min-w-0">

@@ -4,36 +4,28 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 const ARCHITECTURE_SPECS = [
   {
-    label: "Frontend & Mobile",
-    value: "React, Next.js, TypeScript, Angular, Tailwind CSS, Flutter, React Native",
+    label: "Daily operations & ERPs",
+    value: "Custom billing, inventory, HRMS & portals built on .NET, Node.js, Python & SQL/PostgreSQL",
   },
   {
-    label: "Backend & APIs",
-    value: ".NET, ASP.NET Core, Node.js, Python, REST APIs, GraphQL, Webhooks",
+    label: "Customer web & mobile apps",
+    value: "Fast storefronts & cross-platform apps with React, Next.js, TypeScript, Flutter & React Native",
   },
   {
-    label: "Data & Storage",
-    value: "PostgreSQL, Microsoft SQL Server, MongoDB, Redis, pgvector",
+    label: "Cloud uptime & releases",
+    value: "Microsoft Azure, AWS, Docker, Kubernetes & automated CI/CD with zero-downtime cutovers",
   },
   {
-    label: "Cloud & DevOps",
-    value: "Microsoft Azure, AWS, Docker, Kubernetes, GitHub Actions, Azure DevOps",
+    label: "AI copilots & reporting",
+    value: "Private RAG knowledge assistants, document extraction, webhooks & executive BI dashboards",
   },
   {
-    label: "AI & Automation",
-    value: "Private RAG pipelines, Azure OpenAI, document extraction, workflow webhooks",
+    label: "Lead tracking & SEO growth",
+    value: "Technical SEO, structured schema, GA4/GTM conversion tracking & paid acquisition funnels",
   },
   {
-    label: "Growth & Analytics",
-    value: "Technical SEO, GEO schema, Google & Meta Ads, GA4, Google Tag Manager",
-  },
-  {
-    label: "Security & IP",
-    value: "OWASP Top-10 controls, mutual NDA, full source & account ownership",
-  },
-  {
-    label: "Support & Warranty",
-    value: "90-day post-launch defect warranty + optional 24×7 monthly SLA retainers",
+    label: "Security, IP & ongoing care",
+    value: "OWASP controls, mutual NDAs, milestone IP assignment & 90-day post-launch warranty",
   },
 ];
 
@@ -50,17 +42,17 @@ export function TechSpecsSection() {
                 <br />
                 Capable inside.
               </h2>
-              <p className="mt-4 max-w-sm text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
-                We standardize on mature, strongly typed ecosystems your internal engineers can
-                hire for, audit, and maintain smoothly.
+              <p className="mt-4 max-w-sm text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
+                Grouped by business outcome—built on proven technologies your own engineers can
+                audit, hire for, and extend cleanly.
               </p>
             </div>
 
             <div className="mt-10 border-t border-[var(--line)] pt-4 lg:mt-0">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)]">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)]">
                 Engineering Standards
               </div>
-              <div className="mt-0.5 text-[11px] text-[var(--quiet)]">
+              <div className="mt-0.5 text-xs text-[var(--quiet)]">
                 Verified across 20+ production client engagements
               </div>
             </div>
@@ -73,10 +65,10 @@ export function TechSpecsSection() {
                   key={row.label}
                   className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <dt className="text-xs font-semibold text-[var(--ink)] sm:col-span-4">
+                  <dt className="text-[13px] font-semibold text-[var(--ink)] sm:col-span-4">
                     {row.label}
                   </dt>
-                  <dd className="text-xs leading-[1.8] text-[var(--quiet)] sm:col-span-8">
+                  <dd className="text-[13px] leading-[1.8] text-[var(--quiet)] sm:col-span-8">
                     {row.value}
                   </dd>
                 </div>

@@ -5,6 +5,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ClientWordmarkStrip } from "@/components/sections/ClientWordmarkStrip";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { FaqExplorer } from "@/components/sections/FaqExplorer";
+import { HeroClientStrip } from "@/components/sections/HeroClientStrip";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { InteractiveServicesShowcase } from "@/components/sections/InteractiveServicesShowcase";
 import { LivingShowcaseSection } from "@/components/sections/LivingShowcaseSection";
@@ -31,6 +32,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <HeroClientStrip />
       <StatsBand />
       <LivingShowcaseSection />
 
@@ -42,9 +44,6 @@ export function HomePage() {
           </Reveal>
         </Container>
       </SectionWrapper>
-
-      {/* Specs Table (#eeece6) */}
-      <TechSpecsSection />
 
       {/* Selected Case Studies */}
       <SectionWrapper id="work">
@@ -74,6 +73,9 @@ export function HomePage() {
           </RevealGroup>
         </Container>
       </SectionWrapper>
+
+      {/* Specs Table (#f2efe7) */}
+      <TechSpecsSection />
 
       {/* Client Partners (Aura Press Room Pattern) */}
       <ClientWordmarkStrip />

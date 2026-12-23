@@ -53,7 +53,7 @@ export function ServiceDetailPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2.5">
-                <AppIcon name={service.icon} className="h-4 w-4 text-[var(--signal)]" />
+                <AppIcon name={service.icon} className="h-4 w-4 text-[var(--signal-text)]" />
                 <Eyebrow label={service.pillar} />
               </div>
 
@@ -63,7 +63,7 @@ export function ServiceDetailPage() {
               <p className="mt-3 text-sm font-semibold text-[var(--ink)] sm:text-base">
                 {service.tagline}
               </p>
-              <p className="mt-3 max-w-2xl text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
+              <p className="mt-3 max-w-2xl text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
                 {service.summary}
               </p>
 
@@ -89,7 +89,7 @@ export function ServiceDetailPage() {
               </div>
               <dl className="mt-4 space-y-4 text-xs">
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
+                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
                   <div>
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
                       Ideal For
@@ -98,7 +98,7 @@ export function ServiceDetailPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
                   <div>
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
                       Typical Timeline
@@ -107,7 +107,7 @@ export function ServiceDetailPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" />
+                  <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
                   <div>
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
                       Engagement Model
@@ -141,7 +141,7 @@ export function ServiceDetailPage() {
                 key={del.title}
                 className={`p-7 ${idx >= 2 ? "md:border-t md:border-[var(--line)]" : ""}`}
               >
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-display mt-3 text-xl font-normal text-[var(--ink)]">
@@ -159,7 +159,7 @@ export function ServiceDetailPage() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {service.capabilities.map((cap) => (
                 <li key={cap} className="flex items-start gap-2.5 text-xs text-[var(--ink)]">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                   <span>{cap}</span>
                 </li>
               ))}
@@ -177,7 +177,7 @@ export function ServiceDetailPage() {
                 key={phase.step}
                 className="rounded-[3px] border border-[var(--line)] bg-[var(--paper)] p-6"
               >
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
                   Phase {Number(phase.step)}
                 </span>
                 <h3 className="font-display mt-3 text-lg font-normal text-[var(--ink)]">

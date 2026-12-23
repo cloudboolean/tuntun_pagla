@@ -4,7 +4,7 @@ import { ClientWordmarkItem } from "@/components/cards/ClientWordmarkItem";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
+import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
 
 export function ClientWordmarkStrip() {
   return (
@@ -18,7 +18,7 @@ export function ClientWordmarkStrip() {
               <br />
               Built for real teams.
             </h2>
-            <p className="mt-3 max-w-md text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
+            <p className="mt-3 max-w-md text-[13px] leading-[1.9] text-[var(--quiet)] sm:text-sm">
               Organizations running custom ERPs, healthcare platforms, websites, and growth
               systems engineered by CloudBoolean Technology.
             </p>
@@ -26,7 +26,7 @@ export function ClientWordmarkStrip() {
 
           <div className="flex flex-col items-start gap-6 lg:items-end">
             {/* Aura signature tilted box stamp */}
-            <div className="hidden rotate-[-4deg] rounded-[2px] border border-[#a89a87] px-4 py-2.5 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-[#8d7e68] sm:block">
+            <div className="hidden rotate-[-4deg] rounded-[2px] border border-[var(--line-strong)] px-4 py-2.5 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-[var(--quiet)] sm:block">
               CLOUDBOOLEAN
               <br />
               CLIENT ROSTER / 2021–2026
@@ -34,7 +34,7 @@ export function ClientWordmarkStrip() {
 
             <Link
               to="/testimonials"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
             >
               <span>View Testimonials &amp; Videos</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -42,12 +42,20 @@ export function ClientWordmarkStrip() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {NORMAL_TESTIMONIAL_AUTHORS.map((client) => (
-            <Link key={client.id} to="/testimonials" className="block">
-              <ClientWordmarkItem client={client} />
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+            const dest = getClientDestination(client.id);
+            return (
+              <Link
+                key={client.id}
+                to={dest.to}
+                aria-label={`${client.company} — ${dest.hint}`}
+                className="block"
+              >
+                <ClientWordmarkItem client={client} />
+              </Link>
+            );
+          })}
         </div>
       </Container>
     </SectionWrapper>

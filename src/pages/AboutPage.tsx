@@ -29,14 +29,14 @@ export function AboutPage() {
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "About" }]} />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Eyebrow label={`About CloudBoolean · Since ${SITE_CONFIG.foundedYear}`} dot />
+              <Eyebrow label={`About CloudBoolean · ${SITE_CONFIG.motto}`} dot />
               <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
                 A technology partner that thinks like a co-founder.
               </h1>
-              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
-                CloudBoolean Technology is a software engineering, cloud consulting, and digital
-                growth firm helping startups, SMEs, and multi-branch companies ship software that
-                stays maintainable long after launch.
+              <p className="mt-3 text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
+                Founded in {SITE_CONFIG.foundedYear}, CloudBoolean Technology is a software
+                engineering, cloud consulting, and digital growth firm helping startups, SMEs, and
+                multi-branch companies ship software that stays maintainable long after launch.
               </p>
 
               <div className="mt-8 space-y-3">
@@ -60,7 +60,7 @@ export function AboutPage() {
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-5 py-3.5 text-xs">
                   <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
-                    <ShieldCheck className="h-4 w-4 text-[var(--signal)]" />
+                    <ShieldCheck className="h-4 w-4 text-[var(--signal-text)]" />
                     <span>ISO-aligned engineering &amp; security practices</span>
                   </div>
                   <span className="text-[var(--quiet)]">Paschim Medinipur, India</span>
@@ -74,7 +74,7 @@ export function AboutPage() {
                 <ul className="mt-4 space-y-2.5">
                   {TRUST_GUARANTEES.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-xs text-[var(--ink)]">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                       <span>{item}</span>
                     </li>
                   ))}

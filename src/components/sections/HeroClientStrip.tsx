@@ -1,0 +1,87 @@
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Container } from "@/components/ui/Container";
+import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
+
+export function HeroClientStrip() {
+  return (
+    <section
+      aria-label="Trusted client organizations"
+      className="border-b border-[var(--line)] bg-[var(--paper)] py-5"
+    >
+      <Container>
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+            Trusted in production by growing organizations
+          </p>
+          <Link
+            to="/testimonials"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--signal-text)] underline-offset-4 hover:underline"
+          >
+            <span>View all client logos</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="hero-marquee relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[var(--paper)] to-transparent sm:w-12"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[var(--paper)] to-transparent sm:w-12"
+          />
+
+          <div className="hero-marquee-track items-center py-1">
+            {/* Primary track */}
+            <div className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4">
+              {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+                const dest = getClientDestination(client.id);
+                return (
+                  <Link
+                    key={client.id}
+                    to={dest.to}
+                    title={`${client.company} — ${dest.hint}`}
+                    aria-label={`${client.company} — ${dest.hint}`}
+                    className="flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                  >
+                    <img
+                      src={client.logo}
+                      alt={`${client.company} logo`}
+                      className="h-full w-full object-contain"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Duplicate track for seamless loop */}
+            <div
+              aria-hidden="true"
+              className="hero-marquee-duplicate flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
+            >
+              {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+                const dest = getClientDestination(client.id);
+                return (
+                  <Link
+                    key={`${client.id}-dup`}
+                    to={dest.to}
+                    tabIndex={-1}
+                    className="flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                  >
+                    <img
+                      src={client.logo}
+                      alt=""
+                      className="h-full w-full object-contain"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

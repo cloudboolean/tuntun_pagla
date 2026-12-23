@@ -10,7 +10,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { FAQ_CATEGORIES, FAQS } from "@/data/faqs";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import type { FaqItem } from "@/types";
+import type { FaqCategory, FaqItem } from "@/types";
 import { rankMatchingFaqs } from "@/utils/faqSearch";
 
 function highlightQuestionMatch(text: string, rawQuery: string): ReactNode {
@@ -48,6 +48,7 @@ export function FaqPage() {
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(initialQuery);
+  const [activeCategory, setActiveCategory] = useState<"All" | FaqCategory>("All");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [selectedTrigger, setSelectedTrigger] = useState<{ id: string; nonce: number } | null>(null);
@@ -69,11 +70,27 @@ export function FaqPage() {
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
+  const scopedPool = useMemo(
+    () => (activeCategory === "All" ? FAQS : FAQS.filter((f) => f.category === activeCategory)),
+    [activeCategory]
+  );
+
   const suggestions = useMemo(() => {
     const trimmed = query.trim();
-    if (!trimmed) return FAQS.slice(0, 5);
-    return rankMatchingFaqs(FAQS, trimmed).slice(0, 6);
-  }, [query]);
+    if (!trimmed) return scopedPool.slice(0, 5);
+    return rankMatchingFaqs(scopedPool, trimmed).slice(0, 6);
+  }, [query, scopedPool]);
+
+  const allCategoryMatches = useMemo(() => {
+    const trimmed = query.trim();
+    if (!trimmed || activeCategory === "All") return [];
+    return rankMatchingFaqs(FAQS, trimmed);
+  }, [query, activeCategory]);
+
+  const allMatchCategories = useMemo(
+    () => Array.from(new Set(allCategoryMatches.map((m) => m.category))),
+    [allCategoryMatches]
+  );
 
   const handleSelectSuggestion = (faq: FaqItem) => {
     setQuery(faq.question);
@@ -104,7 +121,7 @@ export function FaqPage() {
                 <span className="block">Good questions.</span>
                 <span className="block">Clear answers.</span>
               </h1>
-              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
+              <p className="mt-3 text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
                 Answers on scoping, contracts, delivery, cloud security, AI privacy, SEO, and
                 post-launch support.
               </p>
@@ -154,9 +171,9 @@ export function FaqPage() {
                       handleSelectSuggestion(suggestions[activeIndex]);
                     }
                   }}
-                  placeholder="Search questions (e.g., how does, NDA, ERP, AWS)..."
+                  placeholder="Search FAQs"
                   aria-label="Search frequently asked questions"
-                  className="w-full rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] py-2.5 pl-10 pr-9 text-sm text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] py-2.5 pl-10 pr-10 text-base text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none"
                 />
                 {query.length > 0 && (
                   <button
@@ -178,8 +195,47 @@ export function FaqPage() {
                   className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] shadow-[6px_6px_0_var(--phone-shadow)]"
                 >
                   {suggestions.length === 0 ? (
-                    <div className="px-4 py-3.5 text-xs text-[var(--quiet)]">
-                      No matching questions for “{trimmedQuery}”.
+                    <div className="space-y-2.5 px-4 py-3.5 text-xs text-[var(--quiet)]">
+                      {activeCategory !== "All" && allCategoryMatches.length > 0 ? (
+                        <>
+                          <div>
+                            No matches in <strong className="text-[var(--ink)]">{activeCategory}</strong>.
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const targetCat =
+                                allMatchCategories.length === 1 ? allMatchCategories[0] : "All";
+                              setActiveCategory(targetCat);
+                              setSuggestionsOpen(false);
+                              if (allCategoryMatches[0]) {
+                                setSelectedTrigger((prev) => ({
+                                  id: allCategoryMatches[0].id,
+                                  nonce: (prev?.nonce ?? 0) + 1,
+                                }));
+                              }
+                            }}
+                            className="cursor-pointer font-semibold text-[var(--signal-text)] underline underline-offset-4"
+                          >
+                            {allMatchCategories.length === 1
+                              ? `Show ${allCategoryMatches.length} result${
+                                  allCategoryMatches.length === 1 ? "" : "s"
+                                } in ${allMatchCategories[0]}`
+                              : `Show ${allCategoryMatches.length} results across all topics`}
+                          </button>
+                        </>
+                      ) : (
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span>No matching questions for “{trimmedQuery}”.</span>
+                          <button
+                            type="button"
+                            onClick={handleClearSearch}
+                            className="cursor-pointer font-semibold text-[var(--ink)] underline underline-offset-4"
+                          >
+                            Clear search
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <ul className="max-h-[320px] divide-y divide-[var(--line)] overflow-y-auto">
@@ -196,7 +252,7 @@ export function FaqPage() {
                               }`}
                             >
                               <div className="min-w-0">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--signal)]">
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--signal-text)]">
                                   {faq.category}
                                 </span>
                                 <span className="mt-0.5 block text-xs font-medium leading-snug text-[var(--ink)]">
@@ -224,6 +280,8 @@ export function FaqPage() {
             initialQuery={initialQuery}
             query={query}
             onQueryChange={setQuery}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
             selectedFaqTrigger={selectedTrigger}
             enableSearch={false}
             enableCategoryFilter

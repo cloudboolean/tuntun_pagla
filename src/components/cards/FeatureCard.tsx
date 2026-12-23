@@ -11,7 +11,7 @@ export function FeatureCard({ item }: FeatureCardProps) {
       <div className="flex items-start gap-3">
         <AppIcon
           name={item.icon}
-          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]"
           strokeWidth={1.65}
         />
         <div>

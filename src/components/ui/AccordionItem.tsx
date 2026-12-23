@@ -25,7 +25,7 @@ export function AccordionItem({
       >
         <div className="flex-1">
           {category && (
-            <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+            <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
               {category}
             </span>
           )}

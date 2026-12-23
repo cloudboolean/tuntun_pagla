@@ -1,6 +1,6 @@
 import { MotionConfig, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
@@ -10,9 +10,27 @@ interface PageShellProps {
   children: ReactNode;
 }
 
+const SCROLL_KEY_PREFIX = "cb_scroll_";
+
 export function PageShell({ children }: PageShellProps) {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash, key } = useLocation();
+  const navigationType = useNavigationType();
   const [commandOpen, setCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const saveScroll = () => {
+      try {
+        sessionStorage.setItem(`${SCROLL_KEY_PREFIX}${key}`, String(window.scrollY));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    };
+    window.addEventListener("scroll", saveScroll, { passive: true });
+    return () => {
+      saveScroll();
+      window.removeEventListener("scroll", saveScroll);
+    };
+  }, [key]);
 
   useEffect(() => {
     if (hash) {
@@ -22,8 +40,26 @@ export function PageShell({ children }: PageShellProps) {
         return;
       }
     }
+
+    if (navigationType === "POP") {
+      try {
+        const saved = sessionStorage.getItem(`${SCROLL_KEY_PREFIX}${key}`);
+        if (saved !== null) {
+          const y = Number(saved);
+          if (Number.isFinite(y)) {
+            window.requestAnimationFrame(() => {
+              window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+            });
+            return;
+          }
+        }
+      } catch {
+        // Fall through to top scroll
+      }
+    }
+
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname, hash]);
+  }, [pathname, search, hash, key, navigationType]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

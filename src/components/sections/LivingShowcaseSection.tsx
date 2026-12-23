@@ -17,7 +17,7 @@ const LIVING_POINTS = [
   {
     code: "03",
     title: "NDAs, IP assignment & 90-day warranty",
-    detail: "OWASP security hardening and full ownership from day one.",
+    detail: "OWASP security hardening and full IP assignment upon milestone settlement.",
   },
 ];
 
@@ -34,9 +34,9 @@ export function LivingShowcaseSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#302b27]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1b1815]/45 to-transparent"
         />
-        <div className="absolute bottom-5 left-6 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 sm:left-8">
+        <div className="absolute bottom-5 left-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:left-8">
           ENGINEERED FOR LONGEVITY
         </div>
       </div>
@@ -49,7 +49,7 @@ export function LivingShowcaseSection() {
           <br />
           Built to scale.
         </h2>
-        <p className="mt-4 max-w-sm text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
+        <p className="mt-4 max-w-sm text-[13px] leading-[1.9] text-[var(--quiet)] sm:text-sm">
           Software shouldn’t feel fragile after launch. We replace scattered spreadsheets and rigid
           templates with structured systems your team trusts every day.
         </p>
@@ -58,10 +58,10 @@ export function LivingShowcaseSection() {
           {LIVING_POINTS.map((item) => (
             <div key={item.code} className="border-t border-[var(--line-strong)] pt-4">
               <div className="flex items-baseline gap-3">
-                <span className="text-[11px] font-semibold text-[var(--signal)]">{item.code}</span>
+                <span className="text-xs font-semibold text-[var(--signal-text)]">{item.code}</span>
                 <div>
-                  <h3 className="text-xs font-semibold text-[var(--ink)]">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--quiet)]">{item.detail}</p>
+                  <h3 className="text-[13px] font-semibold text-[var(--ink)]">{item.title}</h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--quiet)]">{item.detail}</p>
                 </div>
               </div>
             </div>
@@ -71,7 +71,7 @@ export function LivingShowcaseSection() {
         <div className="mt-8">
           <Link
             to="/about"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
           >
             <span>Explore our process &amp; values</span>
             <ArrowUpRight className="h-3.5 w-3.5" />

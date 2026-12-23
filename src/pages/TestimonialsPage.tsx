@@ -1,6 +1,7 @@
 import { LayoutGrid, List, Users, Video } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { NormalTestimonialCard } from "@/components/cards/NormalTestimonialCard";
 import { VideoTestimonialCard } from "@/components/cards/VideoTestimonialCard";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -20,14 +21,26 @@ type NormalLayoutMode = "grid" | "table";
 
 export function TestimonialsPage() {
   usePageMeta({
-    title: "Testimonials — CloudBoolean Technology",
+    title: "Client Logos & Testimonials — CloudBoolean Technology",
     description:
-      "Browse CloudBoolean Technology client partners across normal client testimonials and recorded video testimonials.",
+      "Browse CloudBoolean Technology client partners and company logos across industries.",
   });
 
+  const [searchParams] = useSearchParams();
+  const highlightedClient = searchParams.get("client") ?? "";
   const [mode, setMode] = useState<TestimonialViewMode>("normal");
   const [normalLayout, setNormalLayout] = useState<NormalLayoutMode>("grid");
   const [activeVideo, setActiveVideo] = useState<VideoTestimonial | null>(null);
+
+  useEffect(() => {
+    if (!highlightedClient) return;
+    setMode("normal");
+    setNormalLayout("grid");
+    const timer = window.setTimeout(() => {
+      document.getElementById(highlightedClient)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [highlightedClient]);
 
   return (
     <>
@@ -40,8 +53,9 @@ export function TestimonialsPage() {
               <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
                 Clients who work with CloudBoolean.
               </h1>
-              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
-                Switch between our client testimonial directory and recorded video testimonials.
+              <p className="mt-3 text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
+                Organizations partnering with CloudBoolean across engineering, cloud, and digital
+                growth.
               </p>
             </div>
 
@@ -55,7 +69,7 @@ export function TestimonialsPage() {
                 options={[
                   {
                     value: "normal",
-                    label: "Normal Testimonials",
+                    label: "Client Logos",
                     count: NORMAL_TESTIMONIAL_AUTHORS.length,
                     icon: <Users className="h-3.5 w-3.5" />,
                   },
@@ -106,10 +120,13 @@ export function TestimonialsPage() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <RevealGroup immediate className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <RevealGroup immediate className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
                       <RevealItem key={author.id}>
-                        <NormalTestimonialCard author={author} />
+                        <NormalTestimonialCard
+                          author={author}
+                          highlighted={highlightedClient === author.id}
+                        />
                       </RevealItem>
                     ))}
                   </RevealGroup>
@@ -125,13 +142,18 @@ export function TestimonialsPage() {
                   {/* Mobile stacked roster */}
                   <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] md:hidden">
                     {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
-                      <div key={author.id} className="space-y-2 p-5">
-                        <div>
-                          <div className="font-display text-lg text-[var(--ink)]">
-                            {author.name}
+                      <div key={author.id} className="space-y-3 p-5">
+                        <div className="flex items-center gap-3.5">
+                          <div className="flex h-11 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper)] p-1">
+                            <img
+                              src={author.logo}
+                              alt={`${author.company} logo`}
+                              loading="lazy"
+                              className="h-full w-full object-contain"
+                            />
                           </div>
-                          <div className="text-xs text-[var(--quiet)]">
-                            {author.role}, {author.company}
+                          <div className="font-display text-lg text-[var(--ink)]">
+                            {author.company}
                           </div>
                         </div>
                         <div className="flex flex-wrap justify-between gap-2 text-xs text-[var(--quiet)]">
@@ -146,9 +168,8 @@ export function TestimonialsPage() {
                   <div className="hidden overflow-x-auto rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] md:block">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-[var(--line)] bg-[var(--paper-specs)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
-                          <th className="px-5 py-3.5">Client Name</th>
-                          <th className="px-5 py-3.5">Role</th>
+                        <tr className="border-b border-[var(--line)] bg-[var(--paper-specs)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+                          <th className="px-5 py-3.5">Logo</th>
                           <th className="px-5 py-3.5">Organization</th>
                           <th className="px-5 py-3.5">Sector</th>
                           <th className="px-5 py-3.5">Engagement</th>
@@ -160,11 +181,17 @@ export function TestimonialsPage() {
                             key={author.id}
                             className="transition-colors hover:bg-[var(--paper)]"
                           >
-                            <td className="px-5 py-4 text-sm font-semibold text-[var(--ink)]">
-                              {author.name}
+                            <td className="px-5 py-3.5">
+                              <div className="flex h-11 w-20 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper)] p-1">
+                                <img
+                                  src={author.logo}
+                                  alt={`${author.company} logo`}
+                                  loading="lazy"
+                                  className="h-full w-full object-contain"
+                                />
+                              </div>
                             </td>
-                            <td className="px-5 py-4 text-[var(--quiet)]">{author.role}</td>
-                            <td className="px-5 py-4 font-medium text-[var(--ink)]">
+                            <td className="px-5 py-4 text-sm font-semibold text-[var(--ink)]">
                               {author.company}
                             </td>
                             <td className="px-5 py-4 text-[var(--quiet)]">{author.sector}</td>

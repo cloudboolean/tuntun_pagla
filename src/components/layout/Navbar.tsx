@@ -45,10 +45,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-9">
-        <BrandMark showSubLabel />
+      <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-2 px-3.5 min-[360px]:px-4 sm:gap-4 sm:px-9">
+        <BrandMark showSubLabel hideSubLabelOnMobile />
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-5 xl:gap-6 min-[1160px]:flex" aria-label="Main navigation">
           {PRIMARY_NAV_LINKS.map((item) => {
             if (item.to === "/services") {
               const isServicesActive = location.pathname.startsWith("/services");
@@ -56,14 +56,14 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                 <div
                   key={item.to}
                   ref={dropdownWrapperRef}
-                  className="relative"
+                  className="relative shrink-0"
                   onMouseEnter={() => setServicesMenuOpen(true)}
                   onMouseLeave={() => setServicesMenuOpen(false)}
                 >
                   <div className="inline-flex items-center">
                     <NavLink
                       to="/services"
-                      className={`py-2 text-[13px] transition-opacity hover:opacity-55 ${
+                      className={`whitespace-nowrap py-2 text-sm transition-opacity hover:opacity-65 ${
                         isServicesActive
                           ? "font-semibold text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-[8px]"
                           : "font-normal text-[var(--ink)]"
@@ -76,7 +76,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       onClick={() => setServicesMenuOpen((v) => !v)}
                       aria-expanded={servicesMenuOpen}
                       aria-label="Open services directory"
-                      className="ml-0.5 inline-flex h-5 w-5 cursor-pointer items-center justify-center text-[var(--quiet)] hover:text-[var(--ink)]"
+                      className="-mr-2 inline-flex h-11 w-9 cursor-pointer items-center justify-center text-[var(--quiet)] hover:text-[var(--ink)]"
                     >
                       <ChevronDown
                         className={`h-3.5 w-3.5 transition-transform ${
@@ -111,7 +111,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `py-2 text-[13px] transition-opacity hover:opacity-55 ${
+                  `shrink-0 whitespace-nowrap py-2 text-sm transition-opacity hover:opacity-65 ${
                     isActive
                       ? "font-semibold text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-[8px]"
                       : "font-normal text-[var(--ink)]"
@@ -124,28 +124,28 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:gap-4 min-[1160px]:flex">
           <button
             type="button"
             onClick={onOpenCommand}
             aria-label="Search site"
-            className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
+            className="inline-flex h-11 cursor-pointer items-center gap-1.5 px-2 text-sm text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
           >
-            <Search className="h-3.5 w-3.5" />
-            <span>Search</span>
+            <Search className="h-3.5 w-3.5 shrink-0" />
+            <span className="hidden xl:inline">Search</span>
           </button>
-          <ActionButton to="/contact" size="sm">
+          <ActionButton to="/contact" size="sm" className="shrink-0 whitespace-nowrap">
             Start a Project
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </ActionButton>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 min-[1160px]:hidden">
           <button
             type="button"
             onClick={onOpenCommand}
             aria-label="Search site"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -154,7 +154,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

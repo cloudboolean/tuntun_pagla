@@ -20,7 +20,7 @@ export function EngagementCard({ model }: EngagementCardProps) {
       <div>
         <span
           className={`inline-block text-[10px] font-semibold uppercase tracking-[0.16em] ${
-            isFeatured ? "text-[var(--signal)]" : "text-[var(--quiet)]"
+            isFeatured ? "text-[var(--signal-bright)]" : "text-[var(--quiet)]"
           }`}
         >
           {model.tag}
@@ -59,7 +59,11 @@ export function EngagementCard({ model }: EngagementCardProps) {
                 isFeatured ? "text-[var(--dark-ink)]" : "text-[var(--ink)]"
               }`}
             >
-              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
+              <Check
+                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                  isFeatured ? "text-[var(--signal-bright)]" : "text-[var(--signal-text)]"
+                }`}
+              />
               <span>{point}</span>
             </li>
           ))}

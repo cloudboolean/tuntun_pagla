@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   brandShort: "CloudBoolean",
   brandName: "CloudBoolean Technology",
   tagline: "Custom Software, Cloud & Digital Solutions",
+  motto: "Innovate. Integrate. Elevate.",
   foundedYear: 2021,
   domain: "https://cloudboolean.com",
   logoPath: assetUrl("assets/images/logo.png"),
@@ -59,5 +60,5 @@ export const FOOTER_QUICK_LINKS: NavLinkItem[] = [
   { label: "About & Process", to: "/about" },
   { label: "Client Testimonials", to: "/testimonials" },
   { label: "FAQ", to: "/faq" },
-  { label: "Schedule Consultation", to: "/contact" },
+  { label: "Request a 30-minute call", to: "/contact?call=1#inquiry-form" },
 ];

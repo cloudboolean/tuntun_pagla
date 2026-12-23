@@ -32,14 +32,14 @@ export function LegalPage({ kind }: LegalPageProps) {
             {isPrivacy ? "Privacy Policy" : "Terms of Service"}
           </h1>
           <p className="mt-2 text-xs text-[var(--quiet)]">
-            {SITE_CONFIG.brandName} · Effective 2026
+            {SITE_CONFIG.brandName} · Last updated: 23 December 2026
           </p>
         </Container>
       </section>
 
       <SectionWrapper bordered={false}>
         <Container>
-          <div className="max-w-3xl space-y-6 text-xs leading-[1.9] text-[var(--quiet)] sm:text-sm">
+          <div className="max-w-3xl space-y-6 text-sm leading-[1.85] text-[var(--quiet)] sm:text-base">
             {isPrivacy ? (
               <>
                 <p>
@@ -47,6 +47,12 @@ export function LegalPage({ kind }: LegalPageProps) {
                   consultation form (such as your name, company, email address, phone number, and
                   project summary) is used solely to review your request and communicate with you
                   regarding potential or active services.
+                </p>
+                <p>
+                  If you subscribe to our quarterly engineering brief via the footer newsletter form,
+                  we collect only your email address to send occasional case studies and technical
+                  notes. You may unsubscribe or ask us to delete your email at any time, and we
+                  never sell or share subscriber addresses with third parties.
                 </p>
                 <p>
                   We never sell, rent, or distribute inquiry data to third-party brokers. Analytics

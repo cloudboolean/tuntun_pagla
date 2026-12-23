@@ -16,13 +16,13 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   if (!open) return null;
 
   return (
-    <div className="border-t border-[var(--line)] bg-[var(--paper-card)] lg:hidden">
-      <div className="mx-auto max-w-[1340px] space-y-1 px-5 py-4 sm:px-9">
+    <div className="border-t border-[var(--line)] bg-[var(--paper-card)] min-[1160px]:hidden">
+      <div className="mx-auto max-w-[1340px] space-y-1 px-4 py-4 sm:px-9">
         {PRIMARY_NAV_LINKS.map((item) => {
           if (item.to === "/services") {
             return (
               <div key={item.to} className="border-b border-[var(--line)] pb-1">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <NavLink
                     to={item.to}
                     onClick={onClose}
@@ -39,7 +39,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                     onClick={() => setServicesExpanded((v) => !v)}
                     aria-expanded={servicesExpanded}
                     aria-label="Toggle service pages"
-                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
+                    className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)]"
                   >
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${servicesExpanded ? "rotate-180" : ""}`}

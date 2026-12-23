@@ -7,7 +7,7 @@ interface EyebrowProps {
 export function Eyebrow({ label, dot = false, inverted = false }: EyebrowProps) {
   return (
     <p
-      className={`inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${
+      className={`inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
         inverted ? "text-[var(--dark-muted)]" : "text-[var(--quiet)]"
       }`}
     >

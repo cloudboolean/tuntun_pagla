@@ -41,7 +41,7 @@ export function ServicesDropdown({ open, onClose }: ServicesDropdownProps) {
           const items = SERVICES.filter((s) => s.pillar === pillar.id);
           return (
             <div key={pillar.id}>
-              <div className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal)]">
+              <div className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
                 {pillar.id}
               </div>
               <ul className="space-y-1">
@@ -60,7 +60,7 @@ export function ServicesDropdown({ open, onClose }: ServicesDropdownProps) {
                         <span className="block text-xs font-semibold text-[var(--ink)]">
                           {service.shortTitle}
                         </span>
-                        <span className="block truncate text-[11px] text-[var(--quiet)]">
+                        <span className="mt-0.5 block line-clamp-2 text-[11px] leading-snug text-[var(--quiet)]">
                           {service.highlights.slice(0, 2).join(" · ")}
                         </span>
                       </span>

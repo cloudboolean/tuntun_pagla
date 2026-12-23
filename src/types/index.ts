@@ -88,21 +88,17 @@ export interface CaseStudy {
 
 export interface NormalTestimonialAuthor {
   id: string;
-  name: string;
-  initials: string;
-  role: string;
   company: string;
   sector: string;
   engagement: string;
+  logo: string;
 }
 
 export interface VideoTestimonial {
   id: string;
-  name: string;
-  initials: string;
-  role: string;
   company: string;
   sector: string;
+  logo: string;
   topic: string;
   duration: string;
   videoUrl?: string;

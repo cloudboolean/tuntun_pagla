@@ -10,6 +10,7 @@ import { LegalPage } from "@/pages/LegalPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
 import { ServicesPage } from "@/pages/ServicesPage";
+import { SitemapPage } from "@/pages/SitemapPage";
 import { TestimonialsPage } from "@/pages/TestimonialsPage";
 import { WorkPage } from "@/pages/WorkPage";
 
@@ -32,6 +33,7 @@ export function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
+          <Route path="/sitemap" element={<SitemapPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageShell>

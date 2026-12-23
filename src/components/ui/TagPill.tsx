@@ -10,7 +10,7 @@ export function TagPill({ label, variant = "default" }: TagPillProps) {
       : "border-[var(--line)] bg-[var(--paper-card)] text-[var(--quiet)]";
 
   return (
-    <span className={`inline-flex items-center rounded-[3px] border px-2.5 py-1 text-[11px] font-medium ${styles}`}>
+    <span className={`inline-flex items-center rounded-[3px] border px-2.5 py-1 text-xs font-medium ${styles}`}>
       {label}
     </span>
   );

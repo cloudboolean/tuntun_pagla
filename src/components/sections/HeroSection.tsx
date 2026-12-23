@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SITE_CONFIG } from "@/data/site";
 import { assetUrl } from "@/utils/assetUrl";
 
 export function HeroSection() {
@@ -8,26 +8,31 @@ export function HeroSection() {
     <section className="bg-[var(--paper)]">
       {/* Centered Editorial Copy */}
       <div className="mx-auto max-w-4xl px-5 pb-10 pt-10 text-center sm:px-9 sm:pb-12 sm:pt-14">
-        <Eyebrow label="Meet CloudBoolean · Software, Cloud & Growth" dot />
+        <p className="inline-flex items-center gap-2 rounded-[3px] border border-[var(--signal)]/35 bg-[var(--signal)]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--signal-text)] sm:text-[13px]">
+          <span
+            aria-hidden="true"
+            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--signal)]"
+          />
+          <span>{SITE_CONFIG.motto}</span>
+        </p>
 
-        <h1 className="font-display mt-5 text-[46px] font-normal leading-[0.99] tracking-[-0.045em] text-[var(--ink)] sm:text-[68px] lg:text-[86px]">
+        <h1 className="font-display mt-5 text-[40px] font-normal leading-[1.06] tracking-[-0.04em] text-[var(--ink)] sm:text-[62px] lg:text-[76px]">
           <span className="block">Custom software.</span>
           <span className="block text-[var(--ink-soft)]">Better operations.</span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-xl text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-[14px]">
-          Your business, made clearer. We design and engineer custom ERP &amp; CRM platforms, SaaS
-          products, web and mobile apps, cloud DevOps, AI automation, and measurable acquisition
-          systems built to scale.
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
+          We build software that connects orders, stock, and billing across your branches—backed by
+          resilient cloud infrastructure and measurable acquisition systems.
         </p>
 
-        <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+        <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">
           <ActionButton
-            to="/contact"
+            to="/contact#inquiry-form"
             size="lg"
             rightMeta={
               <>
-                <span>48h proposal</span>
+                <span>1-day reply</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </>
             }
@@ -36,13 +41,10 @@ export function HeroSection() {
             Start a Project
           </ActionButton>
 
-          <a
-            href="#pillars"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink)] underline-offset-[5px] hover:underline"
-          >
-            <span>A clearer way to ship</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
+          <ActionButton to="/work" variant="secondary" size="lg" className="w-full sm:w-auto">
+            <span>See our work</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </ActionButton>
         </div>
       </div>
 
@@ -57,44 +59,44 @@ export function HeroSection() {
         {/* Subtle warm gradient legibility edge only at bottom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#302b27]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1815]/55 to-transparent"
         />
 
         {/* Left Hairline Callout (Desktop) */}
         <div className="pointer-events-none absolute left-[4%] top-[44%] hidden items-center gap-3 lg:flex xl:left-[6%]">
-          <div className="h-px w-10 bg-[#8d8171]" />
-          <p className="max-w-[165px] text-xs leading-relaxed text-[#5c5349]">
+          <div className="h-px w-10 bg-[var(--line-strong)]" />
+          <p className="max-w-[165px] text-xs leading-relaxed text-[var(--ink)]">
             Senior architecture. Built for daily operations.
           </p>
         </div>
 
         {/* Right Floating Frosted Paper Card */}
-        <div className="paper-glass absolute bottom-14 right-4 w-[195px] rounded-[2px] p-4 sm:bottom-auto sm:right-[4.5%] sm:top-[28%] sm:w-[215px] sm:p-5">
-          <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[var(--quiet)]">
+        <div className="paper-glass absolute bottom-14 right-4 w-[198px] rounded-[2px] p-4 sm:bottom-auto sm:right-[4.5%] sm:top-[28%] sm:w-[224px] sm:p-5">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
             <span>Your stack, at a glance</span>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-2">
-            <div className="font-display text-[32px] font-normal leading-none tracking-[-0.04em] text-[var(--ink)]">
-              99.9<span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--quiet)]">%</span>
+            <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-2 py-0.5 text-[30px] font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)]">
+              99.9<span className="ml-0.5 font-sans text-xs tracking-normal text-[var(--signal-text)]">%</span>
             </div>
-            <span className="text-[11px] font-medium text-[var(--quiet)]">Uptime</span>
+            <span className="text-xs font-medium text-[var(--quiet)]">Uptime</span>
           </div>
-          <div className="mt-3 border-t border-[var(--line)] pt-2.5 text-[10px] leading-relaxed text-[var(--quiet)]">
-            <div className="font-medium text-[var(--ink)]">20+ production builds shipped.</div>
-            <div className="mt-0.5 opacity-80">90-day warranty included</div>
+          <div className="mt-3 border-t border-[var(--line)] pt-2.5 text-[11px] leading-relaxed text-[var(--quiet)]">
+            <div className="font-semibold text-[var(--ink)]">20+ production builds shipped.</div>
+            <div className="mt-0.5">90-day warranty included</div>
           </div>
         </div>
 
         {/* Bottom Visual Index Bar */}
-        <div className="absolute inset-x-5 bottom-4 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.14em] text-white/90 sm:inset-x-9">
+        <div className="absolute inset-x-5 bottom-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-white sm:inset-x-9">
           <span>CLOUDBOOLEAN STUDIO</span>
-          <span className="hidden sm:inline">DESIGNED FOR CLARITY. BUILT FOR SCALE.</span>
+          <span className="hidden sm:inline">{SITE_CONFIG.motto.toUpperCase()}</span>
         </div>
       </div>
 
       {/* Bottom Hero Spec Strip */}
-      <div className="flex flex-col justify-between gap-3 border-y border-[var(--line)] bg-[var(--paper)] px-5 py-5 text-xs text-[var(--quiet)] sm:flex-row sm:items-center sm:px-9">
+      <div className="flex flex-col justify-between gap-3 border-y border-[var(--line)] bg-[var(--paper)] px-5 py-5 text-[13px] text-[var(--quiet)] sm:flex-row sm:items-center sm:px-9">
         <div className="flex flex-wrap items-center gap-2.5 font-medium text-[var(--ink)]">
           <span>ERP &amp; SaaS</span>
           <span className="h-1 w-1 rounded-full bg-[var(--signal)]" aria-hidden="true" />
@@ -104,7 +106,7 @@ export function HeroSection() {
         </div>
         <a
           href="#pillars"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
         >
           <span>One accountable team from kickoff to support</span>
           <ArrowDown className="h-3 w-3" />

@@ -21,15 +21,15 @@ export function BrandMark({
 
   const wordmarkClass =
     size === "lg"
-      ? "text-[21px] min-[380px]:text-2xl sm:text-[32px]"
+      ? "text-[20px] min-[380px]:text-2xl sm:text-[32px]"
       : size === "sm"
       ? "text-lg"
-      : "text-[15px] min-[360px]:text-[17px] min-[400px]:text-[19px] sm:text-[23px]";
+      : "text-[14.5px] min-[360px]:text-[16.5px] min-[400px]:text-[18.5px] sm:text-[23px]";
 
   const subLabelClass =
     size === "lg"
       ? "text-xs"
-      : "text-[9.5px] min-[360px]:text-[10.5px] sm:text-[11px]";
+      : "text-[9px] min-[360px]:text-[10px] sm:text-[11px]";
 
   return (
     <Link
@@ -49,18 +49,14 @@ export function BrandMark({
         }`}
       >
         <span
-          className={`font-display relative inline-block font-medium tracking-[-0.04em] text-[var(--ink)] ${wordmarkClass}`}
+          className={`font-display font-medium tracking-[-0.04em] text-[var(--ink)] ${wordmarkClass}`}
         >
-          CloudBoolean
+          Cloud Boolean
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute right-0 font-sans font-semibold leading-none tracking-[0.04em] text-[var(--ink)] ${
-              size === "lg"
-                ? "-top-2 text-[8px] sm:-top-2.5 sm:text-[9px]"
-                : "-top-1.5 text-[6.5px] min-[360px]:text-[7px] sm:-top-2 sm:text-[7.5px]"
-            }`}
+            className="ml-[1px] font-sans font-semibold tracking-normal text-[var(--ink)]"
           >
-            TM
+            ™
           </span>
         </span>
         {showSubLabel && (

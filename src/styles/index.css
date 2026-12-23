@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #fdfcf9;
   --paper-card: #f4f1ea;
   --paper-split: #ece8df;
@@ -45,52 +45,6 @@
   --logo-border: #d6d0c4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #14110e;
-    --paper-card: #1d1915;
-    --paper-split: #181411;
-    --paper-specs: #1a1613;
-    --plane: #26211c;
-    --ink: #f5f0e7;
-    --ink-soft: #d5cdc0;
-    --quiet: #c7bfb2;
-    --line: #342d26;
-    --line-strong: #786d5f;
-    --signal: #e59a2e;
-    --signal-text: #f6bc60;
-    --signal-bright: #f8ca77;
-    --focus: #60a5fa;
-    --dark-plane: #0d0b09;
-    --dark-border: #4a4035;
-    --dark-ink: #f7f3eb;
-    --dark-muted: #e5ded2;
-    --dark-copy: #d9d1c4;
-    --selection-bg: #5c4018;
-    --phone-frame: #4a4137;
-    --phone-screen: #1b1814;
-    --phone-shadow: #090806;
-    --phone-metric: #24201b;
-    --phone-score: #2b251f;
-    --phone-toggle: #3d352d;
-    --error: #f87171;
-    --error-text: #fca5a5;
-    --error-bg: rgba(248, 113, 113, 0.14);
-    --error-border: rgba(248, 113, 113, 0.45);
-    --success-text: #6ee7b7;
-    --success-bg: rgba(110, 231, 183, 0.12);
-    --success-border: rgba(110, 231, 183, 0.42);
-    --glass-bg: rgba(24, 20, 17, 0.90);
-    --glass-border: #5e5347;
-    --glass-shadow: rgba(0, 0, 0, 0.55);
-    --scrim: rgba(8, 7, 5, 0.78);
-    --float-shadow: rgba(0, 0, 0, 0.55);
-    --dropdown-shadow: rgba(0, 0, 0, 0.55);
-    --logo-surface: #f4f1ea;
-    --logo-border: #63584b;
-  }
-}
 
 @layer base {
   html {
@@ -234,20 +188,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  .brand-logo-mark {
-    filter: brightness(1.12) contrast(1.06) drop-shadow(0 0 1px rgba(245, 240, 231, 0.72))
-      drop-shadow(0 2px 8px rgba(147, 197, 253, 0.34));
-  }
-
-  .media-warm {
-    filter: brightness(0.94) contrast(1.02);
-  }
-
-  .group:hover .media-warm {
-    filter: brightness(1) contrast(1.02);
-  }
-}
 
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {

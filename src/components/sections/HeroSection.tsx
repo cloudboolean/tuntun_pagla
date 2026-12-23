@@ -22,8 +22,9 @@ export function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
-          We build software that connects orders, stock, and billing across your branches—backed by
-          resilient cloud infrastructure and measurable acquisition systems.
+          We create intelligent software, deliver reliable cloud solutions, and drive meaningful
+          digital growth — helping businesses simplify operations, connect seamlessly, and reach
+          more customers.
         </p>
 
         <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">

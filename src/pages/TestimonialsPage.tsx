@@ -144,12 +144,12 @@ export function TestimonialsPage() {
                     {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
                       <div key={author.id} className="space-y-3 p-5">
                         <div className="flex items-center gap-3.5">
-                          <div className="logo-plate flex h-11 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] p-1">
+                          <div className="logo-plate flex h-11 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
                             <img
                               src={author.logo}
                               alt={`${author.company} logo`}
                               loading="lazy"
-                              className="h-full w-full object-contain"
+                              className="h-full w-full object-cover"
                             />
                           </div>
                           <div className="font-display text-lg text-[var(--ink)]">
@@ -182,12 +182,12 @@ export function TestimonialsPage() {
                             className="transition-colors hover:bg-[var(--paper)]"
                           >
                             <td className="px-5 py-3.5">
-                              <div className="logo-plate flex h-11 w-20 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] p-1">
+                              <div className="logo-plate flex h-11 w-20 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
                                 <img
                                   src={author.logo}
                                   alt={`${author.company} logo`}
                                   loading="lazy"
-                                  className="h-full w-full object-contain"
+                                  className="h-full w-full object-cover"
                                 />
                               </div>
                             </td>

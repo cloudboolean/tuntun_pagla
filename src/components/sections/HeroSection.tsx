@@ -8,7 +8,7 @@ export function HeroSection() {
     <section className="bg-[var(--paper)]">
       {/* Centered Editorial Copy */}
       <div className="mx-auto max-w-4xl px-5 pb-10 pt-10 text-center sm:px-9 sm:pb-12 sm:pt-14">
-        <p className="inline-flex items-center gap-2 rounded-[3px] border border-[var(--signal)]/35 bg-[var(--signal)]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--signal-text)] sm:text-[13px]">
+        <p className="inline-flex items-center gap-2 rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--signal-text)] sm:text-[13px]">
           <span
             aria-hidden="true"
             className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--signal)]"
@@ -78,7 +78,7 @@ export function HeroSection() {
             <span>Your stack, at a glance</span>
           </div>
           <div className="flex items-baseline gap-1.5 min-[360px]:gap-2 sm:mt-3 sm:justify-between">
-            <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-2 py-0.5 text-lg font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)] min-[360px]:text-xl sm:text-[30px]">
+            <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-2 py-0.5 text-lg font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)] min-[360px]:text-xl sm:text-[30px]">
               99.9<span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--signal-text)] sm:text-xs">%</span>
             </div>
             <span className="text-[11px] font-medium text-[var(--quiet)] min-[360px]:text-xs">Uptime</span>

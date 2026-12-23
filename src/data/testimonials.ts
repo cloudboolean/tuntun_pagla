@@ -2,8 +2,8 @@ import type { NormalTestimonialAuthor, VideoTestimonial } from "@/types";
 import { assetUrl } from "@/utils/assetUrl";
 
 /**
- * Client logo directory — uniform transparent PNG logos matched to the website
- * palette, without individual executive names or roles.
+ * Client logo directory — uniform 800x440 PNG logos on warm #F4F1EA backing
+ * matched to the website palette, without individual executive names or roles.
  */
 export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
   {

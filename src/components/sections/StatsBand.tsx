@@ -73,7 +73,7 @@ export function StatsBand() {
                 </div>
 
                 <div className="mt-10 border-t border-[var(--line)] pt-5">
-                  <div className="inline-flex items-baseline gap-1.5 rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-3 py-1.5">
+                  <div className="inline-flex items-baseline gap-1.5 rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3 py-1.5">
                     <span className="font-display text-[34px] font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[38px]">
                       {card.metric}
                     </span>

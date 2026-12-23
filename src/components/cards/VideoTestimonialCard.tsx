@@ -46,12 +46,12 @@ export function VideoTestimonialCard({ item, onPlay }: VideoTestimonialCardProps
           <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">{item.topic}</h3>
 
           <div className="mt-4 flex items-center gap-3">
-            <div className="logo-plate flex h-10 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] p-1">
+            <div className="logo-plate flex h-10 aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
               <img
                 src={item.logo}
                 alt={`${item.company} logo`}
                 loading="lazy"
-                className="h-full w-full object-contain"
+                className="h-full w-full object-cover"
               />
             </div>
             <div>

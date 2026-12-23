@@ -17,15 +17,15 @@ export function NormalTestimonialCard({
     <article
       id={author.id}
       className={`flex h-full flex-col justify-between overflow-hidden scroll-mt-28 rounded-[3px] border bg-[var(--paper-card)] transition-colors hover:border-[var(--ink)] ${
-        highlighted ? "border-[var(--signal)] ring-2 ring-[var(--signal)]/30" : "border-[var(--line)]"
+        highlighted ? "border-[var(--signal)] ring-2 ring-[var(--signal-tint-border)]" : "border-[var(--line)]"
       }`}
     >
-      <div className="logo-plate flex aspect-[20/11] w-full items-center justify-center overflow-hidden border-b border-[var(--logo-border)] p-4">
+      <div className="logo-plate flex aspect-[20/11] w-full items-center justify-center overflow-hidden border-b border-[var(--logo-border)]">
         <img
           src={author.logo}
           alt={`${author.company} logo`}
           loading="lazy"
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       </div>
 

@@ -44,7 +44,7 @@ export function EngagementCard({ model }: EngagementCardProps) {
         <p
           className={`mt-5 border-t pt-4 text-[11px] ${
             isFeatured
-              ? "border-[var(--dark-ink)]/15 text-[var(--dark-muted)]"
+              ? "border-[var(--dark-divider)] text-[var(--dark-muted)]"
               : "border-[var(--line)] text-[var(--quiet)]"
           }`}
         >

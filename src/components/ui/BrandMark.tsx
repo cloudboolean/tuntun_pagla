@@ -54,7 +54,7 @@ export function BrandMark({
           Cloud Boolean
           <span
             aria-hidden="true"
-            className="ml-[1px] font-sans font-semibold tracking-normal text-[var(--ink)]"
+            className="relative -top-[0.16em] ml-[1px] font-sans text-[0.68em] font-semibold leading-none tracking-normal text-[var(--ink)]"
           >
             ™
           </span>

@@ -23,7 +23,7 @@ export function CtaBanner({
       {/* Aura Labs signature decorative squircle outline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rotate-[13deg] rounded-[72px] border border-[var(--signal)]/30 lg:block"
+        className="pointer-events-none absolute -right-10 top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rotate-[13deg] rounded-[72px] border border-[var(--dark-accent-ring)] lg:block"
       />
 
       <Container className="relative z-10">

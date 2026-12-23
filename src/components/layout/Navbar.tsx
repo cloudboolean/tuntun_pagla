@@ -44,7 +44,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-sm">
       <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-1.5 px-3 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-4 sm:px-9">
         <BrandMark showSubLabel />
 

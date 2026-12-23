@@ -28,7 +28,7 @@ function highlightQuestionMatch(text: string, rawQuery: string): ReactNode {
     tokens.some((w) => w.toLowerCase() === part.toLowerCase()) ? (
       <mark
         key={`${part}-${idx}`}
-        className="rounded-[2px] bg-[var(--signal)]/25 px-0.5 font-semibold text-[var(--ink)]"
+        className="rounded-[2px] bg-[var(--signal-mark)] px-0.5 font-semibold text-[var(--ink)]"
       >
         {part}
       </mark>

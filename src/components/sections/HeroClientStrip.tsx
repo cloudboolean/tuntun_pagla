@@ -26,16 +26,16 @@ export function HeroClientStrip() {
         <div className="hero-marquee relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[var(--paper)] to-transparent sm:w-12"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[var(--paper)] to-transparent sm:w-14"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[var(--paper)] to-transparent sm:w-12"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[var(--paper)] to-transparent sm:w-14"
           />
 
           <div className="hero-marquee-track items-center py-1">
             {/* Primary track */}
-            <div className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4">
+            <div className="flex shrink-0 items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5">
               {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
                 const dest = getClientDestination(client.id);
                 return (
@@ -44,12 +44,12 @@ export function HeroClientStrip() {
                     to={dest.to}
                     title={`${client.company} — ${dest.hint}`}
                     aria-label={`${client.company} — ${dest.hint}`}
-                    className="logo-plate flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--logo-border)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                    className="logo-plate flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
                   >
                     <img
                       src={client.logo}
                       alt={`${client.company} logo`}
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-cover"
                     />
                   </Link>
                 );
@@ -59,7 +59,7 @@ export function HeroClientStrip() {
             {/* Duplicate track for seamless loop */}
             <div
               aria-hidden="true"
-              className="hero-marquee-duplicate flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
+              className="hero-marquee-duplicate flex shrink-0 items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5"
             >
               {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
                 const dest = getClientDestination(client.id);
@@ -68,12 +68,12 @@ export function HeroClientStrip() {
                     key={`${client.id}-dup`}
                     to={dest.to}
                     tabIndex={-1}
-                    className="logo-plate flex h-14 w-28 shrink-0 items-center justify-center rounded-[3px] border border-[var(--logo-border)] p-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-16 sm:w-32"
+                    className="logo-plate flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
                   >
                     <img
                       src={client.logo}
                       alt=""
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-cover"
                     />
                   </Link>
                 );

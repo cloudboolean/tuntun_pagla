@@ -58,7 +58,7 @@ export function ActionButton(props: ButtonProps) {
       <span
         aria-hidden="true"
         className={`h-4 w-px ${
-          variant === "primary" ? "bg-[var(--paper)]/25" : "bg-[var(--line-strong)]"
+          variant === "primary" ? "bg-[var(--btn-divider-light)]" : "bg-[var(--line-strong)]"
         }`}
       />
       <span className="inline-flex items-center gap-2 font-medium opacity-90">{rightMeta}</span>

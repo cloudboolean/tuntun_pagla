@@ -36,7 +36,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
 
       <div className="mx-6 mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-[var(--line)] pt-5 sm:mx-7 sm:mb-7">
         <div className="min-w-0">
-          <div className="inline-flex items-baseline rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-2.5 py-1 font-display text-2xl font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[28px]">
+          <div className="inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-2.5 py-1 font-display text-2xl font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[28px]">
             {study.outcomeMetric}
           </div>
           <div className="mt-1.5 text-xs font-medium text-[var(--quiet)]">{study.outcomeLabel}</div>

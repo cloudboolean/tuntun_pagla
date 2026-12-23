@@ -87,7 +87,7 @@ export function CaseStudyDetailPage() {
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                 Measured Impact
               </span>
-              <div className="mt-2 inline-flex items-baseline rounded-[3px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-3 py-1 font-display text-3xl font-medium tracking-[-0.03em] text-[var(--signal-text)] sm:text-4xl">
+              <div className="mt-2 inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3 py-1 font-display text-3xl font-medium tracking-[-0.03em] text-[var(--signal-text)] sm:text-4xl">
                 {study.outcomeMetric}
               </div>
               <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>

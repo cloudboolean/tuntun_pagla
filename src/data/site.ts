@@ -41,6 +41,11 @@ export const SITE_CONFIG = {
     serviceId: "service_w73ik9j",
     templateId: "template_1ftircf",
   },
+  // Public write-only Google Apps Script Web App URL for logging ContactForm inquiries to Google Sheets.
+  // Paste the deployed Apps Script URL here (or set VITE_INQUIRY_SHEET_URL during build).
+  inquirySheetUrl:
+    (import.meta.env.VITE_INQUIRY_SHEET_URL as string | undefined)?.trim() ||
+    "https://script.google.com/macros/s/AKfycbxwZfNTOunzOHyKAhErYgaACqllBRafUKzXpoh4TpFV7vRe-jloU4WjOzmBuZ6Y7WII/exec",
 } as const;
 
 export const PRIMARY_NAV_LINKS: NavLinkItem[] = [

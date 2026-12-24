@@ -186,6 +186,42 @@ export function ContactForm({
         message: composedMessage,
       });
 
+      if (SITE_CONFIG.inquirySheetUrl) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+        try {
+          await fetch(SITE_CONFIG.inquirySheetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create",
+              service,
+              name: name.trim(),
+              company: company.trim() || "—",
+              email: email.trim(),
+              phone: phone.trim(),
+              wantCall,
+              preferredTime: wantCall ? preferredTime.trim() : "",
+              startTimeframe: startTimeframe || "",
+              projectDuration: projectDuration || "",
+              requestNda,
+              engagementModel: engagementModel || "Not specified",
+              consentConfirmed: true,
+              message: message.trim(),
+              sourceUrl:
+                typeof window !== "undefined"
+                  ? window.location.href
+                  : `${SITE_CONFIG.domain}/contact`,
+            }),
+            signal: controller.signal,
+          });
+        } catch {
+          // Keep inquiry confirmation intact when EmailJS already succeeded
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
+      }
+
       setStatus("success");
       setName("");
       setCompany("");

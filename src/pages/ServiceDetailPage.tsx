@@ -26,6 +26,7 @@ export function ServiceDetailPage() {
       ? `${service.title} — CloudBoolean Technology`
       : "Service Not Found — CloudBoolean Technology",
     description: service?.summary ?? "Explore CloudBoolean Technology service details.",
+    noindex: !service,
   });
 
   if (!service) {

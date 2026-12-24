@@ -30,6 +30,7 @@ export function CaseStudyDetailPage() {
       ? `${study.title} — Case Study | CloudBoolean Technology`
       : "Case Study Not Found — CloudBoolean Technology",
     description: study?.summary ?? "Explore CloudBoolean Technology client case studies.",
+    noindex: !study,
   });
 
   if (!study) {

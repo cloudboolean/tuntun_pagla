@@ -7,3 +7,6 @@ dist-ssr
 admin-dashboard
 google-apps-script
 emailjs-templates
+
+# Local Netlify folder
+.netlify

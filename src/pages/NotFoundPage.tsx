@@ -8,6 +8,7 @@ export function NotFoundPage() {
   usePageMeta({
     title: "Page Not Found — CloudBoolean Technology",
     description: "The requested page could not be found.",
+    noindex: true,
   });
 
   return (

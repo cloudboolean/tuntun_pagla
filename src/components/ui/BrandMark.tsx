@@ -51,7 +51,7 @@ export function BrandMark({
         <span
           className={`font-display font-medium tracking-[-0.04em] text-[var(--ink)] ${wordmarkClass}`}
         >
-          Cloud Boolean
+          CloudBoolean
           <span
             aria-hidden="true"
             className="relative -top-[0.16em] ml-[1px] font-sans text-[0.68em] font-semibold leading-none tracking-normal text-[var(--ink)]"

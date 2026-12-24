@@ -228,6 +228,7 @@
   animation: hero-marquee-scroll 22s linear infinite;
 }
 
+.hero-marquee:hover .hero-marquee-track,
 .hero-marquee:focus-within .hero-marquee-track {
   animation-play-state: paused;
 }

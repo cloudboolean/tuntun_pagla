@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { SITE_CONFIG } from "@/data/site";
 import { assetUrl } from "@/utils/assetUrl";
 
@@ -79,7 +80,8 @@ export function HeroSection() {
           </div>
           <div className="flex items-baseline gap-1.5 min-[360px]:gap-2 sm:mt-3 sm:justify-between">
             <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-2 py-0.5 text-lg font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)] min-[360px]:text-xl sm:text-[30px]">
-              99.9<span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--signal-text)] sm:text-xs">%</span>
+              <AnimatedMetric value="99.9" duration={0.85} />
+              <span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--signal-text)] sm:text-xs">%</span>
             </div>
             <span className="text-[11px] font-medium text-[var(--quiet)] min-[360px]:text-xs">Uptime</span>
           </div>

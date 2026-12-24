@@ -6,6 +6,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs } from "@/components/motion/SlidingTabs";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -88,7 +89,7 @@ export function CaseStudyDetailPage() {
                 Measured Impact
               </span>
               <div className="mt-2 inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3 py-1 font-display text-3xl font-medium tracking-[-0.03em] text-[var(--signal-text)] sm:text-4xl">
-                {study.outcomeMetric}
+                <AnimatedMetric value={study.outcomeMetric} />
               </div>
               <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>
 

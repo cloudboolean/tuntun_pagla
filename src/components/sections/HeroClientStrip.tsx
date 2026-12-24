@@ -13,6 +13,10 @@ export function HeroClientStrip() {
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
             Trusted in production by growing organizations
+            <span className="hidden font-normal normal-case tracking-normal text-[var(--quiet)] sm:inline">
+              {" "}
+              · Hover to pause &amp; inspect
+            </span>
           </p>
           <Link
             to="/testimonials"
@@ -44,13 +48,17 @@ export function HeroClientStrip() {
                     to={dest.to}
                     title={`${client.company} — ${dest.hint}`}
                     aria-label={`${client.company} — ${dest.hint}`}
-                    className="logo-plate flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
+                    className="logo-plate group relative flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
                   >
                     <img
                       src={client.logo}
                       alt={`${client.company} logo`}
                       className="h-full w-full object-cover"
                     />
+                    <span className="pointer-events-none absolute inset-x-1.5 bottom-1.5 hidden items-center justify-between gap-1 truncate rounded-[2px] bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold text-[var(--paper)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:inline-flex">
+                      <span className="truncate">{client.company}</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </span>
                   </Link>
                 );
               })}
@@ -68,13 +76,20 @@ export function HeroClientStrip() {
                     key={`${client.id}-dup`}
                     to={dest.to}
                     tabIndex={-1}
-                    className="logo-plate flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
+                    className="logo-plate group relative flex h-[74px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[2px_2px_0_var(--signal)] sm:h-24"
                   >
                     <img
                       src={client.logo}
                       alt=""
                       className="h-full w-full object-cover"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-1.5 bottom-1.5 hidden items-center justify-between gap-1 truncate rounded-[2px] bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold text-[var(--paper)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 lg:inline-flex"
+                    >
+                      <span className="truncate">{client.company}</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0" />
+                    </span>
                   </Link>
                 );
               })}

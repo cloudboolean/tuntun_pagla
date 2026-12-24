@@ -5,10 +5,11 @@ import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SERVICES } from "@/data/services";
+import { ServiceLivePreview } from "./ServiceLivePreview";
 
 export function InteractiveServicesShowcase() {
   const [activeSlug, setActiveSlug] = useState(SERVICES[0].slug);
-  const [previewTab, setPreviewTab] = useState<"overview" | "workflow">("overview");
+  const [previewTab, setPreviewTab] = useState<"live" | "overview" | "workflow">("live");
   const active = SERVICES.find((s) => s.slug === activeSlug) ?? SERVICES[0];
 
   return (
@@ -81,6 +82,10 @@ export function InteractiveServicesShowcase() {
                         <p className="mt-2 text-[13px] leading-relaxed text-[var(--quiet)]">
                           {srv.tagline}
                         </p>
+
+                        <div className="mt-3">
+                          <ServiceLivePreview service={srv} compact />
+                        </div>
 
                         <ul className="mt-3 space-y-1.5">
                           {srv.deliverables.slice(0, 3).map((del) => (
@@ -185,16 +190,31 @@ export function InteractiveServicesShowcase() {
                   </div>
                 </div>
 
-                {/* Toggle: Overview vs Workflow (mirrors Aura Today vs Week) */}
-                <div className="mt-4 flex items-center justify-between">
+                {/* Toggle: Live UI vs Scope vs Phases */}
+                <div className="mt-4 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-[var(--ink)]">
-                    {previewTab === "overview" ? "Key Deliverables" : "Delivery Phases"}
+                    {previewTab === "live"
+                      ? "Live Preview"
+                      : previewTab === "overview"
+                      ? "Key Deliverables"
+                      : "Delivery Phases"}
                   </span>
                   <div className="inline-flex rounded-[6px] bg-[var(--phone-metric)] p-0.5 text-[10px] font-semibold">
                     <button
                       type="button"
+                      onClick={() => setPreviewTab("live")}
+                      className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
+                        previewTab === "live"
+                          ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
+                          : "text-[var(--quiet)]"
+                      }`}
+                    >
+                      Live UI
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setPreviewTab("overview")}
-                      className={`cursor-pointer rounded-[5px] px-2.5 py-1 transition-colors ${
+                      className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "overview"
                           ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
                           : "text-[var(--quiet)]"
@@ -205,7 +225,7 @@ export function InteractiveServicesShowcase() {
                     <button
                       type="button"
                       onClick={() => setPreviewTab("workflow")}
-                      className={`cursor-pointer rounded-[5px] px-2.5 py-1 transition-colors ${
+                      className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "workflow"
                           ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
                           : "text-[var(--quiet)]"
@@ -218,8 +238,10 @@ export function InteractiveServicesShowcase() {
 
                 {/* Content inside screen */}
                 <div className="mt-3 space-y-2">
-                  {previewTab === "overview"
-                    ? active.deliverables.map((del) => (
+                  {previewTab === "live" ? (
+                    <ServiceLivePreview service={active} />
+                  ) : previewTab === "overview" ? (
+                    active.deliverables.map((del) => (
                         <div
                           key={del.title}
                           className="flex items-start gap-2 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
@@ -235,7 +257,8 @@ export function InteractiveServicesShowcase() {
                           </div>
                         </div>
                       ))
-                    : active.workflow.map((w) => (
+                  ) : (
+                    active.workflow.map((w) => (
                         <div
                           key={w.step}
                           className="flex items-start gap-2.5 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
@@ -252,7 +275,8 @@ export function InteractiveServicesShowcase() {
                             </div>
                           </div>
                         </div>
-                      ))}
+                      ))
+                  )}
                 </div>
 
                 {/* Bottom inside-screen link */}

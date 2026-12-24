@@ -1,5 +1,6 @@
 import { ArrowUpRight, Cloud, Code2, Megaphone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
@@ -74,9 +75,10 @@ export function StatsBand() {
 
                 <div className="mt-10 border-t border-[var(--line)] pt-5">
                   <div className="inline-flex items-baseline gap-1.5 rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3 py-1.5">
-                    <span className="font-display text-[34px] font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[38px]">
-                      {card.metric}
-                    </span>
+                    <AnimatedMetric
+                      value={card.metric}
+                      className="font-display text-[34px] font-medium leading-none tracking-[-0.03em] text-[var(--signal-text)] sm:text-[38px]"
+                    />
                     <span className="text-xs font-semibold text-[var(--signal-text)]">
                       {card.unit}
                     </span>

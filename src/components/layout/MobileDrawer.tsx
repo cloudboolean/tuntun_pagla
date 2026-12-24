@@ -16,10 +16,10 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   if (!open) return null;
 
   return (
-    <div className="border-t border-[var(--line)] bg-[var(--paper-card)] min-[1160px]:hidden">
+    <nav aria-label="Mobile navigation" className="border-t border-[var(--line)] bg-[var(--paper-card)] min-[1160px]:hidden">
       <div className="mx-auto max-w-[1340px] space-y-1 px-4 py-4 sm:px-9">
         {PRIMARY_NAV_LINKS.map((item) => {
-          if (item.to === "/services") {
+          if (item.to === "/services/") {
             return (
               <div key={item.to} className="border-b border-[var(--line)] pb-1">
                 <div className="flex items-center justify-between gap-2">
@@ -51,7 +51,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                     {SERVICES.map((srv) => (
                       <Link
                         key={srv.slug}
-                        to={`/services/${srv.slug}`}
+                        to={`/services/${srv.slug}/`}
                         onClick={onClose}
                         className="py-1.5 text-xs text-[var(--quiet)] hover:text-[var(--ink)]"
                       >
@@ -82,11 +82,11 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         })}
 
         <div className="pt-4">
-          <ActionButton to="/contact" onClick={onClose} className="w-full">
+          <ActionButton to="/contact/" onClick={onClose} className="w-full">
             Start a Project
           </ActionButton>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

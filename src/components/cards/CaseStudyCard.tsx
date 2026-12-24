@@ -5,20 +5,25 @@ import type { CaseStudy } from "@/types";
 
 interface CaseStudyCardProps {
   study: CaseStudy;
+  heading?: "h2" | "h3";
+  priority?: boolean;
 }
 
-export function CaseStudyCard({ study }: CaseStudyCardProps) {
+export function CaseStudyCard({ study, heading: Heading = "h3", priority = false }: CaseStudyCardProps) {
   return (
     <Link
-      to={`/work/${study.slug}`}
+      to={`/work/${study.slug}/`}
       className="group flex h-full flex-col justify-between overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[4px_4px_0_var(--signal)]"
     >
       <div>
         <div className="aspect-[16/10] overflow-hidden border-b border-[var(--line)] bg-[var(--plane)]">
           <img
             src={study.image}
+            width={1024}
+            height={704}
             alt={study.imageAlt}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
             className="media-warm h-full w-full object-cover group-hover:scale-[1.03]"
           />
         </div>
@@ -28,9 +33,9 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
             <span>{study.category}</span>
             <span>{study.timeline.split("·")[0].trim()}</span>
           </div>
-          <h3 className="font-display mt-3 text-2xl font-normal tracking-[-0.02em] text-[var(--ink)]">
+          <Heading className="font-display mt-3 text-2xl font-normal tracking-[-0.02em] text-[var(--ink)]">
             {study.title}
-          </h3>
+          </Heading>
           <p className="mt-2.5 text-[13px] leading-[1.85] text-[var(--quiet)]">{study.summary}</p>
         </div>
       </div>

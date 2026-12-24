@@ -79,22 +79,22 @@ export const NORMAL_TESTIMONIAL_AUTHORS: NormalTestimonialAuthor[] = [
 ];
 
 export const CLIENT_DESTINATIONS: Record<string, { to: string; hint: string }> = {
-  "nt-1": { to: "/testimonials?client=nt-1", hint: "Client logo" },
-  "nt-2": { to: "/testimonials?client=nt-2", hint: "Client logo" },
-  "nt-3": { to: "/testimonials?client=nt-3", hint: "Client logo" },
-  "nt-4": { to: "/work/healthcare-management-system", hint: "Read case study" },
-  "nt-5": { to: "/work/retail-erp-platform", hint: "Read case study" },
-  "nt-6": { to: "/work/digital-marketing-campaign", hint: "Read case study" },
-  "nt-7": { to: "/testimonials?client=nt-7", hint: "Client logo" },
-  "nt-8": { to: "/testimonials?client=nt-8", hint: "Client logo" },
-  "nt-9": { to: "/testimonials?client=nt-9", hint: "Client logo" },
-  "nt-10": { to: "/testimonials?client=nt-10", hint: "Client logo" },
+  "nt-1": { to: "/testimonials/?client=nt-1", hint: "Client logo" },
+  "nt-2": { to: "/testimonials/?client=nt-2", hint: "Client logo" },
+  "nt-3": { to: "/testimonials/?client=nt-3", hint: "Client logo" },
+  "nt-4": { to: "/work/healthcare-management-system/", hint: "Read case study" },
+  "nt-5": { to: "/work/retail-erp-platform/", hint: "Read case study" },
+  "nt-6": { to: "/work/digital-marketing-campaign/", hint: "Read case study" },
+  "nt-7": { to: "/testimonials/?client=nt-7", hint: "Client logo" },
+  "nt-8": { to: "/testimonials/?client=nt-8", hint: "Client logo" },
+  "nt-9": { to: "/testimonials/?client=nt-9", hint: "Client logo" },
+  "nt-10": { to: "/testimonials/?client=nt-10", hint: "Client logo" },
 };
 
 export function getClientDestination(clientId: string): { to: string; hint: string } {
   return (
     CLIENT_DESTINATIONS[clientId] ?? {
-      to: `/testimonials?client=${clientId}`,
+      to: `/testimonials/?client=${clientId}`,
       hint: "Client logo",
     }
   );

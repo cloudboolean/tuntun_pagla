@@ -1,7 +1,8 @@
+import { logoSources } from "@/utils/responsiveImages";
 import { LayoutGrid, List, Users, Video } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useHydrated, useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { NormalTestimonialCard } from "@/components/cards/NormalTestimonialCard";
 import { VideoTestimonialCard } from "@/components/cards/VideoTestimonialCard";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -13,31 +14,26 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { NORMAL_TESTIMONIAL_AUTHORS, VIDEO_TESTIMONIALS } from "@/data/testimonials";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import type { VideoTestimonial } from "@/types";
 
 type TestimonialViewMode = "normal" | "video";
 type NormalLayoutMode = "grid" | "table";
 
 export function TestimonialsPage() {
-  usePageMeta({
-    title: "Client Logos & Testimonials — CloudBoolean Technology",
-    description:
-      "Browse CloudBoolean Technology client partners and company logos across industries.",
-  });
-
-  const [searchParams] = useSearchParams();
+  const hydrated = useHydrated();
+  const [searchParams] = useHydratedSearchParams();
   const highlightedClient = searchParams.get("client") ?? "";
   const [mode, setMode] = useState<TestimonialViewMode>("normal");
   const [normalLayout, setNormalLayout] = useState<NormalLayoutMode>("grid");
   const [activeVideo, setActiveVideo] = useState<VideoTestimonial | null>(null);
+  const panel = mode === "video" ? "video" : normalLayout;
 
   useEffect(() => {
     if (!highlightedClient) return;
     setMode("normal");
     setNormalLayout("grid");
     const timer = window.setTimeout(() => {
-      document.getElementById(highlightedClient)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById(highlightedClient)?.scrollIntoView({ block: "center" });
     }, 120);
     return () => window.clearTimeout(timer);
   }, [highlightedClient]);
@@ -46,7 +42,7 @@ export function TestimonialsPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Testimonials" }]} />
+          <Breadcrumbs />
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <Eyebrow label="Testimonials" dot />
@@ -110,35 +106,30 @@ export function TestimonialsPage() {
 
       <SectionWrapper bordered={false} className="pt-8 sm:pt-12">
         <Container>
-          <AnimatePresence mode="wait">
-            {mode === "normal" ? (
-              normalLayout === "grid" ? (
-                <motion.div
-                  key="normal-grid"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <RevealGroup immediate className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
-                      <RevealItem key={author.id}>
-                        <NormalTestimonialCard
-                          author={author}
-                          highlighted={highlightedClient === author.id}
-                        />
-                      </RevealItem>
-                    ))}
-                  </RevealGroup>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="normal-table"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                >
+          <AnimatePresence mode="wait" initial={hydrated}>
+            <motion.div
+              key={panel}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
+              {/* Keep both collections available in the document. The roster
+                  is an alternate presentation of the same client records. */}
+              <div hidden={panel !== "grid"}>
+                <RevealGroup immediate className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
+                    <RevealItem key={author.id}>
+                      <NormalTestimonialCard
+                        author={author}
+                        highlighted={highlightedClient === author.id}
+                      />
+                    </RevealItem>
+                  ))}
+                </RevealGroup>
+              </div>
+              {panel === "table" && (
+                <>
                   {/* Mobile stacked roster */}
                   <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] md:hidden">
                     {NORMAL_TESTIMONIAL_AUTHORS.map((author) => (
@@ -147,6 +138,10 @@ export function TestimonialsPage() {
                           <div className="logo-plate flex h-11 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
                             <img
                               src={author.logo}
+                              srcSet={logoSources(author.logo)}
+                              sizes="80px"
+                              width={800}
+                              height={440}
                               alt={`${author.company} logo`}
                               loading="lazy"
                               className="h-full w-full object-cover"
@@ -185,6 +180,10 @@ export function TestimonialsPage() {
                               <div className="logo-plate flex h-11 w-20 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
                                 <img
                                   src={author.logo}
+                                  srcSet={logoSources(author.logo)}
+                                  sizes="80px"
+                                  width={800}
+                                  height={440}
                                   alt={`${author.company} logo`}
                                   loading="lazy"
                                   className="h-full w-full object-cover"
@@ -201,16 +200,9 @@ export function TestimonialsPage() {
                       </tbody>
                     </table>
                   </div>
-                </motion.div>
-              )
-            ) : (
-              <motion.div
-                key="video-grid"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-              >
+                </>
+              )}
+              <div hidden={panel !== "video"}>
                 <RevealGroup immediate className="grid gap-6 md:grid-cols-2">
                   {VIDEO_TESTIMONIALS.map((item) => (
                     <RevealItem key={item.id}>
@@ -218,8 +210,8 @@ export function TestimonialsPage() {
                     </RevealItem>
                   ))}
                 </RevealGroup>
-              </motion.div>
-            )}
+              </div>
+            </motion.div>
           </AnimatePresence>
         </Container>
       </SectionWrapper>

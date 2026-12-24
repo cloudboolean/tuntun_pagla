@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
-import { useNavigationType, useSearchParams } from "react-router-dom";
+import { useNavigationType } from "react-router-dom";
+import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { CaseStudyCard } from "@/components/cards/CaseStudyCard";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs, type TabOption } from "@/components/motion/SlidingTabs";
@@ -11,19 +12,12 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { CASE_CATEGORIES, CASE_STUDIES } from "@/data/portfolio";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 type CaseCategory = (typeof CASE_CATEGORIES)[number];
 const LAST_CASE_FOCUS_KEY = "cb_last_work_slug";
 
 export function WorkPage() {
-  usePageMeta({
-    title: "Case Studies & Work — CloudBoolean Technology",
-    description:
-      "Selected production outcomes across Retail ERP, Healthcare Systems, School ERP, Sales CRM, D2C E-Commerce, and B2B Digital Marketing.",
-  });
-
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useHydratedSearchParams();
   const navigationType = useNavigationType();
   const rawCategory = searchParams.get("category") ?? "All";
   const category: CaseCategory = (CASE_CATEGORIES as readonly string[]).includes(rawCategory)
@@ -79,7 +73,7 @@ export function WorkPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Work" }]} />
+          <Breadcrumbs />
           <div className="max-w-3xl">
             <Eyebrow label="Work & Case Studies" dot />
             <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[52px]">
@@ -122,7 +116,7 @@ export function WorkPage() {
       <SectionWrapper className="pt-8 sm:pt-12">
         <Container>
           <RevealGroup immediate key={category} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleStudies.map((study) => (
+            {visibleStudies.map((study, index) => (
               <RevealItem key={study.slug}>
                 <div
                   data-case-slug={study.slug}
@@ -135,7 +129,7 @@ export function WorkPage() {
                     }
                   }}
                 >
-                  <CaseStudyCard study={study} />
+                  <CaseStudyCard study={study} heading="h2" priority={index === 0} />
                 </div>
               </RevealItem>
             ))}

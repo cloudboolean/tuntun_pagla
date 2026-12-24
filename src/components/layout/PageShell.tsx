@@ -1,8 +1,9 @@
 import { MotionConfig, motion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
-import { CommandPalette } from "./CommandPalette";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 
@@ -10,25 +11,35 @@ interface PageShellProps {
   children: ReactNode;
 }
 
+const CommandPalette = lazy(() => import("./CommandPalette").then((m) => ({ default: m.CommandPalette })));
+
 const SCROLL_KEY_PREFIX = "cb_scroll_";
 
 export function PageShell({ children }: PageShellProps) {
   const { pathname, search, hash, key } = useLocation();
+  usePageMeta();
+  const hydrated = useHydrated();
+  const [searchLoaded, setSearchLoaded] = useState(false);
   const navigationType = useNavigationType();
   const [commandOpen, setCommandOpen] = useState(false);
+  const closeCommand = useCallback(() => setCommandOpen(false), []);
 
   useEffect(() => {
+    let y = window.scrollY;
+    const rememberPosition = () => { y = window.scrollY; };
     const saveScroll = () => {
       try {
-        sessionStorage.setItem(`${SCROLL_KEY_PREFIX}${key}`, String(window.scrollY));
+        sessionStorage.setItem(`${SCROLL_KEY_PREFIX}${key}`, String(y));
       } catch {
         // Ignore storage quota / privacy mode errors
       }
     };
-    window.addEventListener("scroll", saveScroll, { passive: true });
+    window.addEventListener("scroll", rememberPosition, { passive: true });
+    window.addEventListener("pagehide", saveScroll);
     return () => {
       saveScroll();
-      window.removeEventListener("scroll", saveScroll);
+      window.removeEventListener("scroll", rememberPosition);
+      window.removeEventListener("pagehide", saveScroll);
     };
   }, [key]);
 
@@ -36,7 +47,7 @@ export function PageShell({ children }: PageShellProps) {
     if (hash) {
       const target = document.getElementById(hash.replace("#", ""));
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        target.scrollIntoView();
         return;
       }
     }
@@ -65,6 +76,7 @@ export function PageShell({ children }: PageShellProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setSearchLoaded(true);
         setCommandOpen((prev) => !prev);
       }
     };
@@ -82,12 +94,13 @@ export function PageShell({ children }: PageShellProps) {
           >
             Skip to content
           </a>
-          <Navbar onOpenCommand={() => setCommandOpen(true)} />
+          <Navbar onOpenCommand={() => { setSearchLoaded(true); setCommandOpen(true); }} />
           <motion.main
             key={pathname}
             id="main-content"
+            tabIndex={-1}
             className="flex-1"
-            initial={{ opacity: 0, y: 6 }}
+            initial={hydrated ? { opacity: 0, y: 6 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -96,7 +109,11 @@ export function PageShell({ children }: PageShellProps) {
           <Footer />
         </div>
         <ScrollToTopButton />
-        <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+        {searchLoaded && (
+          <Suspense fallback={null}>
+            <CommandPalette open={commandOpen} onClose={closeCommand} />
+          </Suspense>
+        )}
       </div>
     </MotionConfig>
   );

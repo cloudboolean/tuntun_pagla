@@ -14,20 +14,11 @@ import { TagList } from "@/components/ui/TagList";
 import { FAQS } from "@/data/faqs";
 import { getCaseStudyBySlug } from "@/data/portfolio";
 import { getServiceBySlug, SERVICES } from "@/data/services";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const service = slug ? getServiceBySlug(slug) : undefined;
-
-  usePageMeta({
-    title: service
-      ? `${service.title} — CloudBoolean Technology`
-      : "Service Not Found — CloudBoolean Technology",
-    description: service?.summary ?? "Explore CloudBoolean Technology service details.",
-    noindex: !service,
-  });
 
   if (!service) {
     return <NotFoundPage />;
@@ -43,13 +34,7 @@ export function ServiceDetailPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-14">
         <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", to: "/" },
-              { label: "Services", to: "/services" },
-              { label: service.shortTitle },
-            ]}
-          />
+          <Breadcrumbs />
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
@@ -70,14 +55,14 @@ export function ServiceDetailPage() {
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <ActionButton
-                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  to={`/contact/?service=${encodeURIComponent(service.title)}`}
                   size="lg"
                   className="w-full sm:w-auto"
                 >
                   Request {service.shortTitle} Proposal
                   <ArrowUpRight className="h-4 w-4" />
                 </ActionButton>
-                <ActionButton to="/services" variant="secondary" size="lg" className="w-full sm:w-auto">
+                <ActionButton to="/services/" variant="secondary" size="lg" className="w-full sm:w-auto">
                   <ArrowLeft className="h-4 w-4" />
                   All Services
                 </ActionButton>
@@ -89,32 +74,26 @@ export function ServiceDetailPage() {
                 Quick Overview
               </div>
               <dl className="mt-4 space-y-4 text-xs">
-                <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                  <div>
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                      Ideal For
-                    </dt>
-                    <dd className="mt-0.5 text-[var(--ink)]">{service.idealFor}</dd>
-                  </div>
+                <div className="relative pl-7">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                    <Users aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                    Ideal For
+                  </dt>
+                  <dd className="mt-0.5 text-[var(--ink)]">{service.idealFor}</dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                  <div>
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                      Typical Timeline
-                    </dt>
-                    <dd className="mt-0.5 text-[var(--ink)]">{service.timelineEstimate}</dd>
-                  </div>
+                <div className="relative pl-7">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                    <Clock aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                    Typical Timeline
+                  </dt>
+                  <dd className="mt-0.5 text-[var(--ink)]">{service.timelineEstimate}</dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                  <div>
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                      Engagement Model
-                    </dt>
-                    <dd className="mt-0.5 text-[var(--ink)]">{service.engagementFit}</dd>
-                  </div>
+                <div className="relative pl-7">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                    <Layers aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                    Engagement Model
+                  </dt>
+                  <dd className="mt-0.5 text-[var(--ink)]">{service.engagementFit}</dd>
                 </div>
               </dl>
               <div className="mt-6 border-t border-[var(--line)] pt-4">
@@ -199,7 +178,7 @@ export function ServiceDetailPage() {
               title="Related client delivery."
               action={
                 <Link
-                  to="/work"
+                  to="/work/"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                 >
                   All case studies
@@ -222,7 +201,7 @@ export function ServiceDetailPage() {
               title={`Frequently asked about ${service.shortTitle}.`}
               action={
                 <Link
-                  to="/faq"
+                  to="/faq/"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                 >
                   Browse all FAQs
@@ -246,7 +225,7 @@ export function ServiceDetailPage() {
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
             <h2 className="font-display text-2xl font-normal text-[var(--ink)]">Other Services</h2>
             <Link
-              to="/services"
+              to="/services/"
               className="text-xs font-semibold text-[var(--quiet)] hover:text-[var(--ink)]"
             >
               View full catalog →
@@ -256,7 +235,7 @@ export function ServiceDetailPage() {
             {siblingServices.map((item) => (
               <Link
                 key={item.slug}
-                to={`/services/${item.slug}`}
+                to={`/services/${item.slug}/`}
                 className="flex items-center justify-between rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] px-4 py-3 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
               >
                 <span>{item.shortTitle}</span>

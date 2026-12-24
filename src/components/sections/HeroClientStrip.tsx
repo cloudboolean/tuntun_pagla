@@ -1,3 +1,4 @@
+import { logoSources } from "@/utils/responsiveImages";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
@@ -19,7 +20,7 @@ export function HeroClientStrip() {
             </span>
           </p>
           <Link
-            to="/testimonials"
+            to="/testimonials/"
             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--signal-text)] underline-offset-4 hover:underline"
           >
             <span>View all client logos</span>
@@ -52,6 +53,11 @@ export function HeroClientStrip() {
                   >
                     <img
                       src={client.logo}
+                      srcSet={logoSources(client.logo)}
+                      sizes="(min-width: 640px) 175px, 135px"
+                      width={800}
+                      height={440}
+                      loading="lazy"
                       alt={`${client.company} logo`}
                       className="h-full w-full object-cover"
                     />
@@ -80,6 +86,11 @@ export function HeroClientStrip() {
                   >
                     <img
                       src={client.logo}
+                      srcSet={logoSources(client.logo)}
+                      sizes="(min-width: 640px) 175px, 135px"
+                      width={800}
+                      height={440}
+                      loading="lazy"
                       alt=""
                       className="h-full w-full object-cover"
                     />

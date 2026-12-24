@@ -33,7 +33,7 @@ export function ClientWordmarkStrip() {
             </div>
 
             <Link
-              to="/testimonials"
+              to="/testimonials/"
               className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
             >
               <span>View Testimonials &amp; Videos</span>
@@ -42,7 +42,7 @@ export function ClientWordmarkStrip() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
             const dest = getClientDestination(client.id);
             return (

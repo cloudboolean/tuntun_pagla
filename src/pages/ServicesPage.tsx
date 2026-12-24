@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { SlidingTabs } from "@/components/motion/SlidingTabs";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { EngagementSection } from "@/components/sections/EngagementSection";
@@ -13,7 +13,6 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SERVICES } from "@/data/services";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 const VALID_PILLARS: ServicePillarFilter[] = [
   "All",
@@ -23,13 +22,7 @@ const VALID_PILLARS: ServicePillarFilter[] = [
 ];
 
 export function ServicesPage() {
-  usePageMeta({
-    title: "Services — CloudBoolean Technology",
-    description:
-      "Explore CloudBoolean Technology services across custom software, SaaS, web development, mobile apps, Azure/AWS DevOps, AI automation, UI/UX design, and digital marketing.",
-  });
-
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useHydratedSearchParams();
   const rawPillar = searchParams.get("pillar") ?? "All";
   const selectedPillar: ServicePillarFilter = VALID_PILLARS.includes(
     rawPillar as ServicePillarFilter
@@ -58,7 +51,7 @@ export function ServicesPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Services" }]} />
+          <Breadcrumbs />
           <div className="max-w-3xl">
             <Eyebrow label="Services" dot />
             <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[52px]">

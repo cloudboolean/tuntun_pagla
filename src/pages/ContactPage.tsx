@@ -1,21 +1,14 @@
 import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
+import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SITE_CONFIG } from "@/data/site";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 export function ContactPage() {
-  usePageMeta({
-    title: "Contact & Consultation — CloudBoolean Technology",
-    description:
-      "Schedule a consultation with CloudBoolean Technology. Share your software, cloud, AI, or digital marketing requirements for a 48-hour proposal.",
-  });
-
-  const [searchParams] = useSearchParams();
+  const [searchParams] = useHydratedSearchParams();
   const preselectedService = searchParams.get("service") ?? "";
   const preselectedModel = searchParams.get("model") ?? "";
   const preselectedCall = searchParams.get("call") === "1";
@@ -24,7 +17,7 @@ export function ContactPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-7 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
+          <Breadcrumbs />
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <h1 className="font-display text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
@@ -52,65 +45,57 @@ export function ContactPage() {
                 </h2>
 
                 <dl className="mt-6 space-y-4 text-xs">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                    <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                        Office Address
-                      </dt>
-                      <dd className="mt-0.5 text-[var(--ink)]">{SITE_CONFIG.address.full}</dd>
-                    </div>
+                  <div className="relative pl-7">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                      <MapPin aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                      Office Address
+                    </dt>
+                    <dd className="mt-0.5 text-[var(--ink)]">{SITE_CONFIG.address.full}</dd>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                    <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                        Email
-                      </dt>
-                      <dd className="mt-0.5">
-                        <a
-                          href={`mailto:${SITE_CONFIG.email}`}
-                          className="font-semibold text-[var(--ink)] hover:underline"
-                        >
-                          {SITE_CONFIG.email}
-                        </a>
-                      </dd>
-                    </div>
+                  <div className="relative pl-7">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                      <Mail aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                      Email
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="font-semibold text-[var(--ink)] hover:underline"
+                      >
+                        {SITE_CONFIG.email}
+                      </a>
+                    </dd>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                    <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                        Phone
-                      </dt>
-                      <dd className="mt-0.5">
-                        <a
-                          href={SITE_CONFIG.phoneHref}
-                          className="font-semibold text-[var(--ink)] hover:underline"
-                        >
-                          {SITE_CONFIG.phone}
-                        </a>
-                      </dd>
-                    </div>
+                  <div className="relative pl-7">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                      <Phone aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                      Phone
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={SITE_CONFIG.phoneHref}
+                        className="font-semibold text-[var(--ink)] hover:underline"
+                      >
+                        {SITE_CONFIG.phone}
+                      </a>
+                    </dd>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                    <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                        Website
-                      </dt>
-                      <dd className="mt-0.5">
-                        <a
-                          href={SITE_CONFIG.domain}
-                          className="font-semibold text-[var(--ink)] hover:underline"
-                        >
-                          cloudboolean.com
-                        </a>
-                      </dd>
-                    </div>
+                  <div className="relative pl-7">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+                      <Globe aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
+                      Website
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={import.meta.env.BASE_URL}
+                        className="font-semibold text-[var(--ink)] hover:underline"
+                      >
+                        cloudboolean.com
+                      </a>
+                    </dd>
                   </div>
                 </dl>
 
@@ -178,6 +163,7 @@ export function ContactPage() {
                 </div>
               </div>
 
+              <noscript>Enable JavaScript to send the form, or use our phone or email details on this page.</noscript>
               <ContactForm
                 defaultService={preselectedService}
                 defaultModel={preselectedModel}

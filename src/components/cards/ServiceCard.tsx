@@ -26,7 +26,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
   return (
     <Link
-      to={`/services/${service.slug}`}
+      to={`/services/${service.slug}/`}
       className="group flex h-full flex-col justify-between rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-7 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[4px_4px_0_var(--signal)]"
     >
       <div>

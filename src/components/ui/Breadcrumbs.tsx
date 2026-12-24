@@ -1,16 +1,10 @@
 import { ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { getRoute } from "@/seo/routes";
+import { Link, useLocation } from "react-router-dom";
 
-export interface BreadcrumbSegment {
-  label: string;
-  to?: string;
-}
-
-interface BreadcrumbsProps {
-  items: BreadcrumbSegment[];
-}
-
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
+export function Breadcrumbs() {
+  const { pathname } = useLocation();
+  const items = getRoute(pathname).breadcrumbs;
   return (
     <nav
       aria-label="Breadcrumb"
@@ -26,7 +20,9 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 {item.label}
               </Link>
             ) : (
-              <span className={isLast ? "text-[var(--ink)]" : ""}>{item.label}</span>
+              <span aria-current={isLast ? "page" : undefined} className={isLast ? "text-[var(--ink)]" : ""}>
+                {item.label}
+              </span>
             )}
           </span>
         );

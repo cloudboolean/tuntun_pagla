@@ -27,7 +27,7 @@ export function ServicesDropdown({ open, onClose }: ServicesDropdownProps) {
           </p>
         </div>
         <Link
-          to="/services"
+          to="/services/"
           onClick={onClose}
           className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper-card)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
         >
@@ -48,7 +48,7 @@ export function ServicesDropdown({ open, onClose }: ServicesDropdownProps) {
                 {items.map((service) => (
                   <li key={service.slug}>
                     <Link
-                      to={`/services/${service.slug}`}
+                      to={`/services/${service.slug}/`}
                       onClick={onClose}
                       className="flex items-start gap-2.5 rounded-[3px] border border-transparent p-2 transition-colors hover:border-[var(--line)] hover:bg-[var(--paper-card)]"
                     >

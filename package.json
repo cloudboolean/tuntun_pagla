@@ -5,9 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/generate.mjs && npm run validate:seo",
+    "preview": "node scripts/serve.mjs",
+    "preview:static": "node scripts/serve.mjs",
+    "validate:seo": "node scripts/validate-seo.mjs",
+    "test:routes": "node scripts/test-routes.mjs",
+    "test:production": "node scripts/test-routes.mjs --production",
+    "test:browser": "node scripts/browser-tests.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -23,6 +28,8 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
     "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite": "^7.3.8",
+    "parse5": "^8.1.1"
   }
 }

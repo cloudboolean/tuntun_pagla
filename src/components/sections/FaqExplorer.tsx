@@ -44,7 +44,7 @@ export function FaqExplorer({
   const appliedInitialQueryRef = useRef("");
 
   useEffect(() => {
-    if (!initialQuery || appliedInitialQueryRef.current === initialQuery) return;
+    if (appliedInitialQueryRef.current === initialQuery) return;
     appliedInitialQueryRef.current = initialQuery;
     setActiveCategory("All");
     const firstMatch = rankMatchingFaqs(items, initialQuery)[0];
@@ -195,7 +195,7 @@ export function FaqExplorer({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--quiet)]">
-            <span>
+            <span role="status">
               Showing <strong className="text-[var(--ink)]">{filtered.length}</strong> of{" "}
               {items.length} questions
               {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
@@ -241,7 +241,7 @@ export function FaqExplorer({
                       } in ${crossMatchCategories[0]}`
                     : `Show ${crossCategoryMatches.length} results across all topics`}
                 </button>
-                <Link to="/contact#inquiry-form" className="aura-btn aura-btn-outline px-4 py-2.5 text-xs">
+                <Link to="/contact/#inquiry-form" className="aura-btn aura-btn-outline px-4 py-2.5 text-xs">
                   Ask our team
                 </Link>
               </div>
@@ -264,7 +264,7 @@ export function FaqExplorer({
                     Clear search
                   </button>
                 )}
-                <Link to="/contact#inquiry-form" className="aura-btn aura-btn-dark px-4 py-2.5 text-xs">
+                <Link to="/contact/#inquiry-form" className="aura-btn aura-btn-dark px-4 py-2.5 text-xs">
                   Ask our team
                 </Link>
               </div>

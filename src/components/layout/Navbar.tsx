@@ -33,7 +33,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setServicesMenuOpen(false);
+      if (e.key === "Escape") {
+        setServicesMenuOpen(false);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("keydown", handleEscape);
@@ -50,8 +53,8 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
         <nav className="hidden items-center gap-5 xl:gap-6 min-[1160px]:flex" aria-label="Main navigation">
           {PRIMARY_NAV_LINKS.map((item) => {
-            if (item.to === "/services") {
-              const isServicesActive = location.pathname.startsWith("/services");
+            if (item.to === "/services/") {
+              const isServicesActive = location.pathname === "/services" || location.pathname.startsWith("/services/");
               return (
                 <div
                   key={item.to}
@@ -62,7 +65,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                 >
                   <div className="inline-flex items-center">
                     <NavLink
-                      to="/services"
+                      to="/services/"
                       className={`whitespace-nowrap py-2 text-sm transition-opacity hover:opacity-65 ${
                         isServicesActive
                           ? "font-semibold text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-[8px]"
@@ -134,7 +137,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden xl:inline">Search</span>
           </button>
-          <ActionButton to="/contact" size="sm" className="shrink-0 whitespace-nowrap">
+          <ActionButton to="/contact/" size="sm" className="shrink-0 whitespace-nowrap">
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </ActionButton>

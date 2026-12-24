@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface ModalDialogProps {
   open: boolean;
@@ -11,10 +11,24 @@ interface ModalDialogProps {
 }
 
 export function ModalDialog({ open, onClose, title, subtitle, children }: ModalDialogProps) {
+  const dialog = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
+    const previousFocus = document.activeElement;
+    closeButton.current?.focus({ preventScroll: true });
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !dialog.current) return;
+      const targets = dialog.current.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), a[href], iframe, video[controls], [tabindex="0"]'
+      );
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -22,6 +36,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
@@ -29,6 +44,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={dialog}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -55,6 +71,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
                 {subtitle && <p className="mt-0.5 text-xs text-[var(--quiet)]">{subtitle}</p>}
               </div>
               <button
+                ref={closeButton}
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"

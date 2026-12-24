@@ -40,6 +40,8 @@ export function BrandMark({
     >
       <img
         src={SITE_CONFIG.logoPath}
+        width={310}
+        height={360}
         alt="CloudBoolean logo"
         className={`${imgClass} brand-logo-mark shrink-0 object-contain`}
       />

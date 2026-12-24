@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
@@ -8,6 +9,7 @@ import { SERVICES } from "@/data/services";
 import { ServiceLivePreview } from "./ServiceLivePreview";
 
 export function InteractiveServicesShowcase() {
+  const hydrated = useHydrated();
   const [activeSlug, setActiveSlug] = useState(SERVICES[0].slug);
   const [previewTab, setPreviewTab] = useState<"live" | "overview" | "workflow">("live");
   const active = SERVICES.find((s) => s.slug === activeSlug) ?? SERVICES[0];
@@ -101,14 +103,14 @@ export function InteractiveServicesShowcase() {
 
                         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
                           <Link
-                            to={`/services/${srv.slug}`}
+                            to={`/services/${srv.slug}/`}
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:text-[var(--signal-text)] hover:underline"
                           >
                             <span>Open {srv.shortTitle} page</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
                           <Link
-                            to={`/contact?service=${encodeURIComponent(srv.title)}`}
+                            to={`/contact/?service=${encodeURIComponent(srv.title)}`}
                             className="text-xs font-semibold text-[var(--signal-text)] underline-offset-4 hover:underline"
                           >
                             Request proposal
@@ -126,7 +128,7 @@ export function InteractiveServicesShowcase() {
         {/* Aura-style bordered platform strip */}
         <div className="mt-7 border-y border-[var(--line)] py-3.5">
           <Link
-            to="/services"
+            to="/services/"
             className="flex items-center justify-between text-[13px] font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
           >
             <span>Explore all {SERVICES.length} dedicated service pages</span>
@@ -146,7 +148,7 @@ export function InteractiveServicesShowcase() {
               <span>{active.pillar.split(" ")[0]}</span>
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={hydrated}>
               <motion.div
                 key={active.slug}
                 initial={{ opacity: 0, y: 6 }}
@@ -202,6 +204,7 @@ export function InteractiveServicesShowcase() {
                   <div className="inline-flex rounded-[6px] bg-[var(--phone-metric)] p-0.5 text-[10px] font-semibold">
                     <button
                       type="button"
+                      aria-pressed={previewTab === "live"}
                       onClick={() => setPreviewTab("live")}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "live"
@@ -213,6 +216,7 @@ export function InteractiveServicesShowcase() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={previewTab === "overview"}
                       onClick={() => setPreviewTab("overview")}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "overview"
@@ -224,6 +228,7 @@ export function InteractiveServicesShowcase() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={previewTab === "workflow"}
                       onClick={() => setPreviewTab("workflow")}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "workflow"
@@ -288,7 +293,7 @@ export function InteractiveServicesShowcase() {
                     {active.techStack.join(" · ")}
                   </div>
                   <Link
-                    to={`/services/${active.slug}`}
+                    to={`/services/${active.slug}/`}
                     className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     <span>Open {active.shortTitle} page</span>

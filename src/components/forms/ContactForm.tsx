@@ -1,4 +1,5 @@
-import emailjs from "@emailjs/browser";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { trackEvent } from "@/utils/analytics";
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronDown, Loader2, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -57,6 +58,7 @@ export function ContactForm({
   defaultModel = "",
   defaultCall = false,
 }: ContactFormProps) {
+  const hydrated = useHydrated();
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
@@ -162,6 +164,7 @@ export function ContactForm({
     setSubmitting(true);
     try {
       const { publicKey, serviceId, templateId } = SITE_CONFIG.emailjs;
+      const { default: emailjs } = await import("@emailjs/browser");
       emailjs.init({ publicKey });
 
       const metaLines = [
@@ -211,7 +214,7 @@ export function ContactForm({
               sourceUrl:
                 typeof window !== "undefined"
                   ? window.location.href
-                  : `${SITE_CONFIG.domain}/contact`,
+                  : `${SITE_CONFIG.domain}/contact/`,
             }),
             signal: controller.signal,
           });
@@ -223,6 +226,7 @@ export function ContactForm({
       }
 
       setStatus("success");
+      trackEvent("generate_lead");
       setName("");
       setCompany("");
       setEmail("");
@@ -258,6 +262,8 @@ export function ContactForm({
 
   return (
     <form
+      method="post"
+      inert={!hydrated}
       onSubmit={handleSubmit}
       noValidate
       className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-5 sm:p-8"
@@ -774,7 +780,7 @@ export function ContactForm({
           )}
         </ActionButton>
         <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--quiet)]">
-          <Link to="/privacy" className="font-semibold text-[var(--ink)] underline underline-offset-4">
+          <Link to="/privacy/" className="font-semibold text-[var(--ink)] underline underline-offset-4">
             Privacy policy
           </Link>
           <span>·</span>

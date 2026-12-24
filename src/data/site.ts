@@ -1,6 +1,14 @@
 import type { NavLinkItem } from "@/types";
 import { assetUrl } from "@/utils/assetUrl";
 
+const postal = {
+  streetAddress: "Basantapur, Sultanpur",
+  addressLocality: "Paschim Medinipur",
+  addressRegion: "West Bengal",
+  postalCode: "721149",
+  addressCountry: "IN",
+} as const;
+
 export const SITE_CONFIG = {
   brandShort: "CloudBoolean",
   brandName: "CloudBoolean Technology",
@@ -14,7 +22,8 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+919674134655",
   address: {
     short: "9FWG+J7H, Sultanpur, West Bengal 721149",
-    full: "Basantapur, Sultanpur, Paschim Medinipur, West Bengal 721149, India",
+    postal,
+    full: `${postal.streetAddress}, ${postal.addressLocality}, ${postal.addressRegion} ${postal.postalCode}, India`,
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=22.396378,87.475520",
   },
@@ -50,20 +59,20 @@ export const SITE_CONFIG = {
 
 export const PRIMARY_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
-  { label: "Work", to: "/work" },
-  { label: "About", to: "/about" },
-  { label: "Testimonials", to: "/testimonials" },
-  { label: "FAQ", to: "/faq" },
-  { label: "Contact", to: "/contact" },
+  { label: "Services", to: "/services/" },
+  { label: "Work", to: "/work/" },
+  { label: "About", to: "/about/" },
+  { label: "Testimonials", to: "/testimonials/" },
+  { label: "FAQ", to: "/faq/" },
+  { label: "Contact", to: "/contact/" },
 ];
 
 export const FOOTER_QUICK_LINKS: NavLinkItem[] = [
   { label: "Home", to: "/" },
-  { label: "All Services", to: "/services" },
-  { label: "Case Studies", to: "/work" },
-  { label: "About & Process", to: "/about" },
-  { label: "Client Testimonials", to: "/testimonials" },
-  { label: "FAQ", to: "/faq" },
-  { label: "Request a 30-minute call", to: "/contact?call=1#inquiry-form" },
+  { label: "All Services", to: "/services/" },
+  { label: "Case Studies", to: "/work/" },
+  { label: "About & Process", to: "/about/" },
+  { label: "Client Testimonials", to: "/testimonials/" },
+  { label: "FAQ", to: "/faq/" },
+  { label: "Request a 30-minute call", to: "/contact/?call=1#inquiry-form" },
 ];

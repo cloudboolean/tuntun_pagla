@@ -7,20 +7,14 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { SERVICES } from "@/data/services";
 import { FOOTER_QUICK_LINKS, SITE_CONFIG } from "@/data/site";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import { assetUrl } from "@/utils/assetUrl";
 
 export function SitemapPage() {
-  usePageMeta({
-    title: `Sitemap — ${SITE_CONFIG.brandName}`,
-    description: `Browse all pages, engineering services, case studies, and policies on ${SITE_CONFIG.brandName}.`,
-  });
-
   return (
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Sitemap" }]} />
+          <Breadcrumbs />
           <Eyebrow label="Site directory" dot />
           <h1 className="font-display mt-3 text-3xl font-normal tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
             Website directory
@@ -61,7 +55,7 @@ export function SitemapPage() {
                 {SERVICES.map((srv) => (
                   <li key={srv.slug}>
                     <Link
-                      to={`/services/${srv.slug}`}
+                      to={`/services/${srv.slug}/`}
                       className="text-[var(--ink)] underline-offset-4 hover:underline"
                     >
                       {srv.shortTitle}
@@ -79,7 +73,7 @@ export function SitemapPage() {
                 {CASE_STUDIES.map((study) => (
                   <li key={study.slug}>
                     <Link
-                      to={`/work/${study.slug}`}
+                      to={`/work/${study.slug}/`}
                       className="text-[var(--ink)] underline-offset-4 hover:underline"
                     >
                       {study.title}
@@ -96,7 +90,7 @@ export function SitemapPage() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <Link
-                    to="/privacy"
+                    to="/privacy/"
                     className="text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     Privacy Policy
@@ -104,7 +98,7 @@ export function SitemapPage() {
                 </li>
                 <li>
                   <Link
-                    to="/terms"
+                    to="/terms/"
                     className="text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     Terms of Service

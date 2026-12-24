@@ -39,6 +39,8 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
               {item.posterImage && (
                 <img
                   src={item.posterImage}
+                  width={1024}
+                  height={704}
                   alt={`${item.company} preview`}
                   className="media-warm absolute inset-0 h-full w-full object-cover opacity-15"
                 />
@@ -74,7 +76,7 @@ export function VideoTestimonialModal({ item, onClose }: VideoTestimonialModalPr
                 </span>
               ))}
             </div>
-            <ActionButton to="/contact?call=1#inquiry-form" size="sm" onClick={onClose}>
+            <ActionButton to="/contact/?call=1#inquiry-form" size="sm" onClick={onClose}>
               Request a 30-minute call
             </ActionButton>
           </div>

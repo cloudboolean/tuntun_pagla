@@ -1,3 +1,4 @@
+import { studioPhoto } from "@/utils/responsiveImages";
 import { Check, ShieldCheck } from "lucide-react";
 import { FeatureCard } from "@/components/cards/FeatureCard";
 import { ValueCard } from "@/components/cards/ValueCard";
@@ -12,21 +13,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { COMPANY_VALUES, TRUST_GUARANTEES, WHY_PILLARS } from "@/data/company";
 import { SITE_CONFIG } from "@/data/site";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import { assetUrl } from "@/utils/assetUrl";
 
 export function AboutPage() {
-  usePageMeta({
-    title: "About & Process — CloudBoolean Technology",
-    description:
-      "Learn about CloudBoolean Technology, our engineering team since 2021, mission, delivery process, and IP ownership commitments.",
-  });
-
   return (
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-14">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "About" }]} />
+          <Breadcrumbs />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <Eyebrow label={`About CloudBoolean · ${SITE_CONFIG.motto}`} dot />
@@ -55,6 +49,11 @@ export function AboutPage() {
               <div className="overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)]">
                 <img
                   src={assetUrl("assets/images/aura-studio.jpg")}
+                  srcSet={studioPhoto("aura-studio")}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  width={1152}
+                  height={864}
+                  fetchPriority="high"
                   alt="CloudBoolean Technology architectural workspace"
                   className="aspect-[4/3] w-full object-cover"
                 />

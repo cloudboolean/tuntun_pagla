@@ -17,15 +17,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { FAQS } from "@/data/faqs";
 import { CASE_STUDIES } from "@/data/portfolio";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 export function HomePage() {
-  usePageMeta({
-    title: "CloudBoolean Technology — Custom Software, Cloud & Digital Solutions",
-    description:
-      "CloudBoolean Technology builds custom ERP/CRM software, SaaS platforms, cloud DevOps infrastructure, AI automation, and measurable digital growth systems.",
-  });
-
   const featuredCases = CASE_STUDIES.slice(0, 3);
   const previewFaqs = FAQS.slice(0, 6);
 
@@ -55,7 +48,7 @@ export function HomePage() {
               description="Explore full breakdowns of operational challenges, architecture, and measured business outcomes."
               action={
                 <Link
-                  to="/work"
+                  to="/work/"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
                 >
                   <span>View all case studies</span>
@@ -97,14 +90,14 @@ export function HomePage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-5 text-xs font-semibold text-[var(--ink)]">
                 <Link
-                  to="/faq"
+                  to="/faq/"
                   className="inline-flex items-center gap-1 underline-offset-[5px] hover:underline"
                 >
                   <span>Browse all {FAQS.length} FAQs</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   className="inline-flex items-center gap-1 text-[var(--quiet)] underline-offset-[5px] hover:text-[var(--ink)] hover:underline"
                 >
                   <span>Still curious? Let’s talk</span>

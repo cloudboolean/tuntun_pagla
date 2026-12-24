@@ -1,5 +1,6 @@
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { inView, motion, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
 
 interface RevealProps {
   children: ReactNode;
@@ -10,26 +11,40 @@ interface RevealProps {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Reveal({ children, delay = 0, immediate = false, className = "" }: RevealProps) {
-  if (immediate) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.36, delay, ease: EASE }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
+// Server output and the first render are visible. Only prepare offscreen
+// sections for a scroll reveal. Never hide content already painted by the browser.
+function useEntrance(immediate: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  const reduced = useReducedMotion();
+  const [waiting, setWaiting] = useState(false);
 
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (immediate || reduced || !node || !window.IntersectionObserver) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+
+    setWaiting(true);
+    return inView(node, () => setWaiting(false));
+  }, [immediate, reduced]);
+
+  return {
+    ref,
+    initial: hydrated && !reduced ? "hidden" : "visible",
+    animate: waiting && !reduced ? "hidden" : "visible",
+  };
+}
+
+export function Reveal({ children, delay = 0, immediate = false, className = "" }: RevealProps) {
+  const entrance = useEntrance(immediate);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.42, delay, ease: EASE }}
+      {...entrance}
+      variants={{
+        hidden: { opacity: 0, y: immediate ? 12 : 14, transition: { duration: 0 } },
+        visible: { opacity: 1, y: 0 },
+      }}
+      transition={{ duration: immediate ? 0.36 : 0.42, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -37,41 +52,12 @@ export function Reveal({ children, delay = 0, immediate = false, className = "" 
   );
 }
 
-interface RevealGroupProps {
-  children: ReactNode;
-  immediate?: boolean;
-  className?: string;
-}
-
-export function RevealGroup({ children, immediate = false, className = "" }: RevealGroupProps) {
-  const variants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.045,
-      },
-    },
-  };
-
-  if (immediate) {
-    return (
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={variants}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
+export function RevealGroup({ children, immediate = false, className = "" }: Omit<RevealProps, "delay">) {
+  const entrance = useEntrance(immediate);
   return (
     <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
-      variants={variants}
+      {...entrance}
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.045 } } }}
       className={className}
     >
       {children}
@@ -83,7 +69,7 @@ export function RevealItem({ children, className = "" }: { children: ReactNode; 
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12 },
+        hidden: { opacity: 0, y: 12, transition: { duration: 0 } },
         visible: {
           opacity: 1,
           y: 0,

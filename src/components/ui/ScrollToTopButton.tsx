@@ -9,7 +9,7 @@ export function ScrollToTopButton() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0 })}
       aria-label="Scroll back to top"
       className="aura-btn aura-btn-outline fixed bottom-6 right-6 z-40 h-10 w-10 !bg-[var(--paper-card)] shadow-[3px_3px_0_var(--line)] hover:!bg-[var(--plane)]"
     >

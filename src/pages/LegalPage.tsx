@@ -3,7 +3,6 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SITE_CONFIG } from "@/data/site";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 interface LegalPageProps {
   kind: "privacy" | "terms";
@@ -12,21 +11,11 @@ interface LegalPageProps {
 export function LegalPage({ kind }: LegalPageProps) {
   const isPrivacy = kind === "privacy";
 
-  usePageMeta({
-    title: `${isPrivacy ? "Privacy Policy" : "Terms of Service"} — ${SITE_CONFIG.brandName}`,
-    description: `${isPrivacy ? "Privacy Policy" : "Terms of Service"} for ${SITE_CONFIG.brandName}.`,
-  });
-
   return (
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", to: "/" },
-              { label: isPrivacy ? "Privacy Policy" : "Terms of Service" },
-            ]}
-          />
+          <Breadcrumbs />
           <Eyebrow label={isPrivacy ? "Data & Privacy" : "Terms"} dot />
           <h1 className="font-display mt-3 text-3xl font-normal tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
             {isPrivacy ? "Privacy Policy" : "Terms of Service"}

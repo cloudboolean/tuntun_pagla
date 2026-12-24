@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -15,23 +16,15 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { TagList } from "@/components/ui/TagList";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/data/portfolio";
 import { getServiceBySlug } from "@/data/services";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import { NotFoundPage } from "./NotFoundPage";
 
 type CompareView = "both" | "before" | "after";
 
 export function CaseStudyDetailPage() {
+  const hydrated = useHydrated();
   const { slug } = useParams<{ slug: string }>();
   const study = slug ? getCaseStudyBySlug(slug) : undefined;
   const [compareView, setCompareView] = useState<CompareView>("both");
-
-  usePageMeta({
-    title: study
-      ? `${study.title} — Case Study | CloudBoolean Technology`
-      : "Case Study Not Found — CloudBoolean Technology",
-    description: study?.summary ?? "Explore CloudBoolean Technology client case studies.",
-    noindex: !study,
-  });
 
   if (!study) {
     return <NotFoundPage />;
@@ -44,16 +37,10 @@ export function CaseStudyDetailPage() {
   const relatedService = getServiceBySlug(study.serviceSlug);
 
   return (
-    <>
+    <article>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-14">
         <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", to: "/" },
-              { label: "Work", to: "/work" },
-              { label: study.title },
-            ]}
-          />
+          <Breadcrumbs />
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
@@ -69,8 +56,8 @@ export function CaseStudyDetailPage() {
                 <ActionButton
                   to={
                     relatedService
-                      ? `/contact?service=${encodeURIComponent(relatedService.title)}`
-                      : "/contact"
+                      ? `/contact/?service=${encodeURIComponent(relatedService.title)}`
+                      : "/contact/"
                   }
                   size="lg"
                   className="w-full sm:w-auto"
@@ -78,7 +65,7 @@ export function CaseStudyDetailPage() {
                   Build something similar
                   <ArrowUpRight className="h-4 w-4" />
                 </ActionButton>
-                <ActionButton to="/work" variant="secondary" size="lg" className="w-full sm:w-auto">
+                <ActionButton to="/work/" variant="secondary" size="lg" className="w-full sm:w-auto">
                   <ArrowLeft className="h-4 w-4" />
                   All case studies
                 </ActionButton>
@@ -103,7 +90,7 @@ export function CaseStudyDetailPage() {
                   <div className="flex items-center gap-2">
                     <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
                     <Link
-                      to={`/services/${relatedService.slug}`}
+                      to={`/services/${relatedService.slug}/`}
                       className="font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                     >
                       {relatedService.title} →
@@ -117,6 +104,9 @@ export function CaseStudyDetailPage() {
           <Reveal className="mt-10 overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--plane)]">
             <img
               src={study.image}
+              width={1024}
+              height={704}
+              fetchPriority="high"
               alt={study.imageAlt}
               className="media-warm aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
             />
@@ -148,7 +138,7 @@ export function CaseStudyDetailPage() {
             />
           </div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={hydrated}>
             <motion.div
               key={compareView}
               initial={{ opacity: 0, y: 10 }}
@@ -255,7 +245,7 @@ export function CaseStudyDetailPage() {
               </div>
               {relatedService && (
                 <Link
-                  to={`/services/${relatedService.slug}`}
+                  to={`/services/${relatedService.slug}/`}
                   className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
                 >
                   Explore {relatedService.title}
@@ -272,16 +262,16 @@ export function CaseStudyDetailPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {prevStudy ? (
               <Link
-                to={`/work/${prevStudy.slug}`}
+                to={`/work/${prevStudy.slug}/`}
                 className="group rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 transition-colors hover:border-[var(--ink)]"
               >
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   Previous case study
                 </span>
-                <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
+                <h2 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
                   {prevStudy.title}
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-[var(--quiet)]">
                   {prevStudy.category} · {prevStudy.outcomeMetric} {prevStudy.outcomeLabel}
                 </p>
@@ -292,16 +282,16 @@ export function CaseStudyDetailPage() {
 
             {nextStudy ? (
               <Link
-                to={`/work/${nextStudy.slug}`}
+                to={`/work/${nextStudy.slug}/`}
                 className="group rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 text-left transition-colors hover:border-[var(--ink)] sm:text-right"
               >
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                   Next case study
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <h3 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
+                <h2 className="font-display mt-2 text-xl font-normal text-[var(--ink)]">
                   {nextStudy.title}
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-[var(--quiet)]">
                   {nextStudy.category} · {nextStudy.outcomeMetric} {nextStudy.outcomeLabel}
                 </p>
@@ -315,6 +305,6 @@ export function CaseStudyDetailPage() {
         title={`Need a similar ${study.category} outcome?`}
         servicePreselect={relatedService?.title}
       />
-    </>
+    </article>
   );
 }

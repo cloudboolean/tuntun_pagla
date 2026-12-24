@@ -15,8 +15,8 @@ export function CtaBanner({
   servicePreselect,
 }: CtaBannerProps) {
   const target = servicePreselect
-    ? `/contact?service=${encodeURIComponent(servicePreselect)}&call=1#inquiry-form`
-    : "/contact?call=1#inquiry-form";
+    ? `/contact/?service=${encodeURIComponent(servicePreselect)}&call=1#inquiry-form`
+    : "/contact/?call=1#inquiry-form";
 
   return (
     <section className="relative overflow-hidden border-t border-[var(--line)] bg-[var(--dark-plane)] py-16 text-[var(--dark-ink)] sm:py-20">

@@ -1,3 +1,4 @@
+import { logoSources } from "@/utils/responsiveImages";
 import type { NormalTestimonialAuthor } from "@/types";
 
 interface ClientWordmarkItemProps {
@@ -10,6 +11,10 @@ export function ClientWordmarkItem({ client }: ClientWordmarkItemProps) {
       <div className="logo-plate flex h-14 aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
         <img
           src={client.logo}
+          srcSet={logoSources(client.logo)}
+          sizes="102px"
+          width={800}
+          height={440}
           alt={`${client.company} logo`}
           loading="lazy"
           className="h-full w-full object-cover"

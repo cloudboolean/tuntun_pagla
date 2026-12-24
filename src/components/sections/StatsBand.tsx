@@ -15,7 +15,7 @@ const CORE_PILLAR_CARDS = [
     metric: "20+",
     unit: "systems",
     footerLabel: "Engineering services (4)",
-    to: "/services?pillar=Engineering",
+    to: "/services/?pillar=Engineering",
   },
   {
     icon: Cloud,
@@ -26,7 +26,7 @@ const CORE_PILLAR_CARDS = [
     metric: "99.9",
     unit: "%",
     footerLabel: "Cloud & AI services (2)",
-    to: `/services?pillar=${encodeURIComponent("Cloud & AI")}`,
+    to: `/services/?pillar=${encodeURIComponent("Cloud & AI")}`,
   },
   {
     icon: Megaphone,
@@ -37,7 +37,7 @@ const CORE_PILLAR_CARDS = [
     metric: "+300",
     unit: "% qualified leads",
     footerLabel: "Design & Growth services (2)",
-    to: `/services?pillar=${encodeURIComponent("Design & Growth")}`,
+    to: `/services/?pillar=${encodeURIComponent("Design & Growth")}`,
   },
 ];
 

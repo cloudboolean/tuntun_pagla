@@ -72,7 +72,7 @@ export function EngagementCard({ model }: EngagementCardProps) {
 
       <div className="mt-8">
         <ActionButton
-          to={`/contact?model=${encodeURIComponent(model.title)}`}
+          to={`/contact/?model=${encodeURIComponent(model.title)}`}
           variant={isFeatured ? "inverted" : "primary"}
           className="w-full"
         >

@@ -1,8 +1,4 @@
-# CloudBoolean Technology - Search & Crawler Policy
-# Canonical host: https://cloudboolean.com
-
 User-agent: *
 Allow: /
-Disallow: /404.html
 
 Sitemap: https://cloudboolean.com/sitemap.xml

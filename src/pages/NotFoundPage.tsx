@@ -2,15 +2,8 @@ import { ArrowLeft } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { usePageMeta } from "@/hooks/usePageMeta";
 
 export function NotFoundPage() {
-  usePageMeta({
-    title: "Page Not Found — CloudBoolean Technology",
-    description: "The requested page could not be found.",
-    noindex: true,
-  });
-
   return (
     <section className="flex min-h-[65vh] items-center bg-[var(--paper)] py-16">
       <Container>
@@ -28,10 +21,10 @@ export function NotFoundPage() {
               <ArrowLeft className="h-4 w-4" />
               Return Home
             </ActionButton>
-            <ActionButton to="/services" variant="secondary" className="w-full sm:w-auto">
+            <ActionButton to="/services/" variant="secondary" className="w-full sm:w-auto">
               Browse Services
             </ActionButton>
-            <ActionButton to="/contact" variant="secondary" className="w-full sm:w-auto">
+            <ActionButton to="/contact/" variant="secondary" className="w-full sm:w-auto">
               Contact Us
             </ActionButton>
           </div>

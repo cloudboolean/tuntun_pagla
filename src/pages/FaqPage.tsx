@@ -1,6 +1,6 @@
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { FaqExplorer } from "@/components/sections/FaqExplorer";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -9,7 +9,6 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { FAQ_CATEGORIES, FAQS } from "@/data/faqs";
-import { usePageMeta } from "@/hooks/usePageMeta";
 import type { FaqCategory, FaqItem } from "@/types";
 import { rankMatchingFaqs } from "@/utils/faqSearch";
 
@@ -39,13 +38,7 @@ function highlightQuestionMatch(text: string, rawQuery: string): ReactNode {
 }
 
 export function FaqPage() {
-  usePageMeta({
-    title: "Frequently Asked Questions — CloudBoolean Technology",
-    description:
-      "Comprehensive answers on custom software pricing, timelines, NDA & IP ownership, cloud migrations, security, applied AI, digital marketing, and SLAs.",
-  });
-
-  const [searchParams] = useSearchParams();
+  const [searchParams] = useHydratedSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(initialQuery);
   const [activeCategory, setActiveCategory] = useState<"All" | FaqCategory>("All");
@@ -57,7 +50,7 @@ export function FaqPage() {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (initialQuery) setQuery(initialQuery);
+    setQuery(initialQuery);
   }, [initialQuery]);
 
   useEffect(() => {
@@ -113,12 +106,12 @@ export function FaqPage() {
     <>
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-9 sm:py-12">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
+          <Breadcrumbs />
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <Eyebrow label={`${FAQS.length} Questions Across ${FAQ_CATEGORIES.length} Topics`} dot />
               <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
-                <span className="block">Good questions.</span>
+                <span className="block">Good questions.</span>{" "}
                 <span className="block">Clear answers.</span>
               </h1>
               <p className="mt-3 text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
@@ -127,7 +120,16 @@ export function FaqPage() {
               </p>
             </div>
 
-            <div ref={searchWrapperRef} className="relative w-full lg:w-[440px] lg:shrink-0">
+            <div
+              ref={searchWrapperRef}
+              className="relative w-full lg:w-[440px] lg:shrink-0"
+              onBlur={(event) => {
+                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                  setSuggestionsOpen(false);
+                  setActiveIndex(-1);
+                }
+              }}
+            >
               <div className="relative flex items-center">
                 <button
                   type="button"
@@ -146,7 +148,10 @@ export function FaqPage() {
                   role="combobox"
                   aria-expanded={suggestionsOpen}
                   aria-autocomplete="list"
-                  aria-controls="faq-search-suggestions"
+                  aria-controls={suggestionsOpen ? "faq-search-suggestions" : undefined}
+                  aria-activedescendant={
+                    suggestionsOpen && suggestions[activeIndex] ? `faq-option-${activeIndex}` : undefined
+                  }
                   value={query}
                   onFocus={() => setSuggestionsOpen(true)}
                   onChange={(e) => {
@@ -238,27 +243,32 @@ export function FaqPage() {
                       )}
                     </div>
                   ) : (
-                    <ul className="max-h-[320px] divide-y divide-[var(--line)] overflow-y-auto">
+                    <ul role="presentation" className="max-h-[320px] divide-y divide-[var(--line)] overflow-y-auto">
                       {suggestions.map((faq, idx) => {
                         const isActive = idx === activeIndex;
                         return (
-                          <li key={faq.id} role="option" aria-selected={isActive}>
+                          <li key={faq.id} role="presentation">
                             <button
                               type="button"
+                              id={`faq-option-${idx}`}
+                              role="option"
+                              aria-selected={isActive}
+                              tabIndex={-1}
+                              onMouseDown={(event) => event.preventDefault()}
                               onMouseEnter={() => setActiveIndex(idx)}
                               onClick={() => handleSelectSuggestion(faq)}
                               className={`flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-3 text-left transition-colors ${
                                 isActive ? "bg-[var(--paper-card)]" : "hover:bg-[var(--paper-card)]"
                               }`}
                             >
-                              <div className="min-w-0">
+                              <span className="min-w-0">
                                 <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--signal-text)]">
                                   {faq.category}
                                 </span>
                                 <span className="mt-0.5 block text-xs font-medium leading-snug text-[var(--ink)]">
                                   {highlightQuestionMatch(faq.question, trimmedQuery)}
                                 </span>
-                              </div>
+                              </span>
                               <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--quiet)]" />
                             </button>
                           </li>
@@ -296,7 +306,7 @@ export function FaqPage() {
                 Send your technical or commercial question and we will reply within one business day.
               </p>
             </div>
-            <ActionButton to="/contact" className="w-full shrink-0 sm:w-auto">
+            <ActionButton to="/contact/" className="w-full shrink-0 sm:w-auto">
               Ask our team
               <ArrowUpRight className="h-4 w-4" />
             </ActionButton>

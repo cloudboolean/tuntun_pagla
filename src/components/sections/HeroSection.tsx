@@ -1,3 +1,4 @@
+import { studioPhoto } from "@/utils/responsiveImages";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
@@ -18,7 +19,7 @@ export function HeroSection() {
         </p>
 
         <h1 className="font-display mt-5 text-[40px] font-normal leading-[1.06] tracking-[-0.04em] text-[var(--ink)] sm:text-[62px] lg:text-[76px]">
-          <span className="block">Custom software.</span>
+          <span className="block">Custom software.</span>{" "}
           <span className="block text-[var(--ink-soft)]">Better operations.</span>
         </h1>
 
@@ -30,7 +31,7 @@ export function HeroSection() {
 
         <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">
           <ActionButton
-            to="/contact#inquiry-form"
+            to="/contact/#inquiry-form"
             size="lg"
             rightMeta={
               <>
@@ -43,7 +44,7 @@ export function HeroSection() {
             Start a Project
           </ActionButton>
 
-          <ActionButton to="/work" variant="secondary" size="lg" className="w-full sm:w-auto">
+          <ActionButton to="/work/" variant="secondary" size="lg" className="w-full sm:w-auto">
             <span>See our work</span>
             <ArrowUpRight className="h-4 w-4" />
           </ActionButton>
@@ -54,6 +55,11 @@ export function HeroSection() {
       <div className="relative h-[320px] w-full overflow-hidden border-t border-[var(--line)] bg-[var(--plane)] sm:h-[440px] lg:h-[520px]">
         <img
           src={assetUrl("assets/images/aura-hero.jpg")}
+          srcSet={studioPhoto("aura-hero")}
+          sizes="(max-width: 570px) 570px, 100vw"
+          width={1344}
+          height={756}
+          fetchPriority="high"
           alt="Anodized laptop displaying software code and a cloud analytics dashboard beside a companion mobile app on travertine stone"
           className="h-full w-full object-cover object-[center_52%]"
         />

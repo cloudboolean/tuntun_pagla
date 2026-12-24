@@ -1,3 +1,4 @@
+import { studioPhoto } from "@/utils/responsiveImages";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -28,6 +29,10 @@ export function LivingShowcaseSection() {
       <div className="relative min-h-[340px] overflow-hidden border-b border-[var(--line)] bg-[var(--plane)] lg:min-h-[540px] lg:border-b-0 lg:border-r">
         <img
           src={assetUrl("assets/images/aura-studio.jpg")}
+          srcSet={studioPhoto("aura-studio")}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          width={1152}
+          height={864}
           alt="Minimal architectural studio workspace in warm oak and linen"
           loading="lazy"
           className="h-full w-full object-cover"
@@ -70,7 +75,7 @@ export function LivingShowcaseSection() {
 
         <div className="mt-8">
           <Link
-            to="/about"
+            to="/about/"
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
           >
             <span>Explore our process &amp; values</span>

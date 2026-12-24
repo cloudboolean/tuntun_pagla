@@ -22,17 +22,18 @@ interface CommandPaletteProps {
 
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   "/": "Overview, core capabilities, and selected production work",
-  "/services": "All 8 engineering, cloud, AI, and growth practices",
-  "/work": "6 production case studies with architecture and outcomes",
-  "/about": "Mission, 8-step process, values, and client guarantees",
-  "/testimonials": "Client partners, engagements, and project highlights",
-  "/faq": "Answers on pricing, NDA, timelines, cloud, and support",
-  "/contact": "Request a 30-minute call or 48-hour written proposal",
+  "/services/": "All 8 engineering, cloud, AI, and growth practices",
+  "/work/": "6 production case studies with architecture and outcomes",
+  "/about/": "Mission, 8-step process, values, and client guarantees",
+  "/testimonials/": "Client partners, engagements, and project highlights",
+  "/faq/": "Answers on pricing, NDA, timelines, cloud, and support",
+  "/contact/": "Request a 30-minute call or 48-hour written proposal",
 };
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const navigatedRef = useRef(false);
@@ -52,7 +53,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       group: "Services",
       title: s.title,
       subtitle: `${s.pillar} · ${s.timelineEstimate}`,
-      to: `/services/${s.slug}`,
+      to: `/services/${s.slug}/`,
     }));
 
     const studies: CommandItem[] = CASE_STUDIES.map((c) => ({
@@ -60,7 +61,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       group: "Case Studies",
       title: c.title,
       subtitle: `${c.category} · ${c.outcomeMetric} ${c.outcomeLabel}`,
-      to: `/work/${c.slug}`,
+      to: `/work/${c.slug}/`,
     }));
 
     const faqs: CommandItem[] = FAQS.map((f) => ({
@@ -68,7 +69,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       group: "FAQ",
       title: f.question,
       subtitle: f.category,
-      to: `/faq?q=${encodeURIComponent(f.question.slice(0, 36))}`,
+      to: `/faq/?q=${encodeURIComponent(f.question.slice(0, 36))}`,
     }));
 
     return [...pages, ...services, ...studies, ...faqs];
@@ -92,6 +93,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   useEffect(() => {
     setActiveIndex(0);
   }, [query, open]);
+
+  useEffect(() => {
+    if (open) document.getElementById("command-option-" + activeIndex)?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, open]);
 
   useEffect(() => {
     if (!open) {
@@ -125,7 +130,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const handleGoContact = () => {
     navigatedRef.current = true;
     previousFocusRef.current = null;
-    navigate("/contact#inquiry-form");
+    navigate("/contact/#inquiry-form");
     onClose();
   };
 
@@ -134,6 +139,16 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const elements = dialogRef.current.querySelectorAll<HTMLElement>("input, button:not(:disabled)");
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first)?.focus();
+        }
+      } else if (e.target !== inputRef.current) {
+        return;
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
         setActiveIndex((prev) => (results.length > 0 ? (prev + 1) % results.length : 0));
@@ -174,6 +189,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           transition={{ duration: 0.16 }}
           onClick={onClose}
           className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-20 backdrop-blur-xs sm:pt-28"
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Quick navigation search"
@@ -193,6 +209,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search pages, services and FAQs"
+                aria-describedby={results[activeIndex] ? "command-option-" + activeIndex : undefined}
                 placeholder="Jump to a service, case study, page, or FAQ..."
                 className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--quiet)] focus:outline-none"
               />
@@ -243,6 +261,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       <li key={item.id}>
                         <button
                           type="button"
+                          id={"command-option-" + idx}
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => handleSelect(item)}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[3px] px-3.5 py-2.5 text-left transition-colors ${
@@ -251,19 +270,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                               : "text-[var(--ink)] hover:bg-[var(--paper-card)]"
                           }`}
                         >
-                          <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex min-w-0 items-center gap-3">
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[var(--line)] bg-[var(--paper)] text-[var(--signal-text)]">
                               {groupIcon(item.group)}
                             </span>
-                            <div className="min-w-0">
-                              <div className="truncate text-sm font-medium text-[var(--ink)]">
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-medium text-[var(--ink)]">
                                 {item.title}
-                              </div>
-                              <div className="truncate text-xs text-[var(--quiet)]">
+                              </span>
+                              <span className="block truncate text-xs text-[var(--quiet)]">
                                 {item.subtitle}
-                              </div>
-                            </div>
-                          </div>
+                              </span>
+                            </span>
+                          </span>
                           <span className="shrink-0 rounded-[3px] border border-[var(--line)] bg-[var(--paper)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--quiet)]">
                             {item.group}
                           </span>

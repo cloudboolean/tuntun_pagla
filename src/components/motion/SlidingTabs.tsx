@@ -32,7 +32,7 @@ export function SlidingTabs<T extends string>({
 
   return (
     <div className={containerClass} role="tablist" aria-label={ariaLabel}>
-      {options.map((opt) => {
+      {options.map((opt, index) => {
         const active = opt.value === value;
         return (
           <button
@@ -40,6 +40,20 @@ export function SlidingTabs<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onKeyDown={(event) => {
+              const next = {
+                ArrowRight: (index + 1) % options.length,
+                ArrowLeft: (index + options.length - 1) % options.length,
+                Home: 0,
+                End: options.length - 1,
+              }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+              tabs?.[next]?.focus();
+              onChange(options[next].value);
+            }}
             onClick={() => onChange(opt.value)}
             className={`relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[3px] px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
               variant === "segmented" ? "flex-1 sm:flex-initial" : ""

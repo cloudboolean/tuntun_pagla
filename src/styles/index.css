@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 :root {
   color-scheme: light;
@@ -234,7 +234,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+  }
+
+  .hero-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
   .hero-marquee-track {
-    animation-duration: 45s;
+    animation: none;
+    will-change: auto;
+  }
+
+  .hero-marquee-duplicate {
+    display: none;
   }
 }

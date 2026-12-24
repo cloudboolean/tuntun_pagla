@@ -1,3 +1,5 @@
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { trackEvent } from "@/utils/analytics";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -49,6 +51,7 @@ function SocialIcon({ label }: { label: string }): ReactNode {
 }
 
 export function Footer() {
+  const hydrated = useHydrated();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
   const [subscribed, setSubscribed] = useState(false);
@@ -64,6 +67,7 @@ export function Footer() {
     }
     setEmailError(undefined);
     setSubscribed(true);
+    trackEvent("newsletter_submit");
     setEmail("");
   };
 
@@ -119,9 +123,9 @@ export function Footer() {
                 }`}
               />
             </button>
-            <h3 className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] md:block">
+            <h2 className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] md:block">
               Pages
-            </h3>
+            </h2>
             <ul
               id="footer-pages-list"
               className={`mt-3 space-y-2.5 text-sm md:mt-4 md:block ${pagesOpen ? "block" : "hidden"}`}
@@ -157,9 +161,9 @@ export function Footer() {
                 }`}
               />
             </button>
-            <h3 className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] md:block">
+            <h2 className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] md:block">
               Capabilities
-            </h3>
+            </h2>
             <ul
               id="footer-capabilities-list"
               className={`mt-3 space-y-2.5 text-sm md:mt-4 md:block ${
@@ -169,7 +173,7 @@ export function Footer() {
               {SERVICES.map((srv) => (
                 <li key={srv.slug}>
                   <Link
-                    to={`/services/${srv.slug}`}
+                    to={`/services/${srv.slug}/`}
                     className="text-[var(--ink)] underline-offset-4 hover:underline"
                   >
                     {srv.shortTitle}
@@ -181,9 +185,9 @@ export function Footer() {
 
           {/* Contact & Newsletter (always visible) */}
           <div className="border-t border-[var(--line)] pt-6 md:border-t-0 md:pt-0 lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
               Let’s talk
-            </h3>
+            </h2>
             <div className="mt-4 space-y-2 text-sm">
               <div>
                 <a
@@ -220,17 +224,18 @@ export function Footer() {
             </div>
 
             <div className="mt-6 border-t border-[var(--line)] pt-5">
-              <h4 className="text-sm font-semibold text-[var(--ink)]">
+              <h3 className="[font-family:Manrope,system-ui,sans-serif] text-sm font-semibold text-[var(--ink)]">
                 Quarterly engineering brief
-              </h4>
+              </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--quiet)]">
                 Occasional case studies and engineering notes—sent quarterly. See our{" "}
-                <Link to="/privacy" className="font-semibold text-[var(--ink)] underline">
+                <Link to="/privacy/" className="font-semibold text-[var(--ink)] underline">
                   Privacy Policy
                 </Link>
                 .
               </p>
               <form
+                inert={!hydrated}
                 onSubmit={handleSubscribe}
                 noValidate
                 className="mt-3 flex flex-col gap-2 min-[380px]:flex-row"
@@ -275,17 +280,17 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--line)] pr-12 pt-5 text-sm text-[var(--quiet)] sm:flex-row sm:items-center sm:pr-14">
           <div className="flex flex-wrap items-center gap-4">
-            <span>© {new Date().getFullYear()} {SITE_CONFIG.brandName}</span>
+            <span>© {__BUILD_YEAR__} {SITE_CONFIG.brandName}</span>
             <span>Thoughtfully engineered. Built to last.</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/privacy" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
+            <Link to="/privacy/" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
+            <Link to="/terms/" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
               Terms of Service
             </Link>
-            <Link to="/sitemap" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
+            <Link to="/site-map/" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">
               Sitemap
             </Link>
           </div>

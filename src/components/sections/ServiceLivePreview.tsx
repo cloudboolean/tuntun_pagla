@@ -45,6 +45,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
                 <button
                   type="button"
+                  aria-pressed={!toggleA}
                   onClick={() => setToggleA(false)}
                   className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                     !mainOnly ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -54,6 +55,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
                 </button>
                 <button
                   type="button"
+                  aria-pressed={toggleA}
                   onClick={() => setToggleA(true)}
                   className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                     mainOnly ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -119,6 +121,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
                 <button
                   type="button"
+                  aria-pressed={!toggleA}
                   onClick={() => setToggleA(false)}
                   className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                     !showBilling ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -128,6 +131,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
                 </button>
                 <button
                   type="button"
+                  aria-pressed={toggleA}
                   onClick={() => setToggleA(true)}
                   className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                     showBilling ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -188,6 +192,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
             <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
               <button
                 type="button"
+                aria-pressed={!toggleA}
                 onClick={() => setToggleA(false)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   !checkoutView ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -197,6 +202,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               </button>
               <button
                 type="button"
+                aria-pressed={toggleA}
                 onClick={() => setToggleA(true)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   checkoutView ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -296,6 +302,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
             <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
               <button
                 type="button"
+                aria-pressed={!toggleA}
                 onClick={() => setToggleA(false)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   !staging ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -305,6 +312,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               </button>
               <button
                 type="button"
+                aria-pressed={toggleA}
                 onClick={() => setToggleA(true)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   staging ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -351,6 +359,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
             <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
               <button
                 type="button"
+                aria-pressed={!toggleA}
                 onClick={() => setToggleA(false)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   !altPrompt ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -360,6 +369,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               </button>
               <button
                 type="button"
+                aria-pressed={toggleA}
                 onClick={() => setToggleA(true)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   altPrompt ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -416,6 +426,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
             <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
               <button
                 type="button"
+                aria-pressed={!toggleA}
                 onClick={() => setToggleA(false)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   !seoOnly ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -425,6 +436,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               </button>
               <button
                 type="button"
+                aria-pressed={toggleA}
                 onClick={() => setToggleA(true)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   seoOnly ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -469,6 +481,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
             <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--paper)] p-0.5 text-[10px] font-semibold">
               <button
                 type="button"
+                aria-pressed={!toggleA}
                 onClick={() => setToggleA(false)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   !beforeMode ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"
@@ -478,6 +491,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               </button>
               <button
                 type="button"
+                aria-pressed={toggleA}
                 onClick={() => setToggleA(true)}
                 className={`cursor-pointer rounded-[3px] px-1.5 py-0.5 ${
                   beforeMode ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--quiet)]"

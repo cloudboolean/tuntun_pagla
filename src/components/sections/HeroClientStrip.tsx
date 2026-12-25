@@ -14,10 +14,6 @@ export function HeroClientStrip() {
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
             Trusted in production by growing organizations
-            <span className="hidden font-normal normal-case tracking-normal text-[var(--quiet)] sm:inline">
-              {" "}
-              · Hover to pause &amp; inspect
-            </span>
           </p>
           <Link
             to="/testimonials/"

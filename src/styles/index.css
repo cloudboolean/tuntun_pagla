@@ -242,17 +242,7 @@
     transition-duration: 0s !important;
   }
 
-  .hero-marquee {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
   .hero-marquee-track {
-    animation: none;
-    will-change: auto;
-  }
-
-  .hero-marquee-duplicate {
-    display: none;
+    animation-duration: 45s;
   }
 }

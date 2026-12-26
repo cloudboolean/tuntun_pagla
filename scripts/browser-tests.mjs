@@ -215,7 +215,10 @@ async function checkRoutes(javaScriptEnabled) {
 async function homeAndHistory(page) {
   await visit(page, "/?utm_source=fixture");
   assert.match((await events(page, "page_view"))[0].page_location, /utm_source=fixture/);
-  assert(await page.locator("main img[src*=aura-hero]").evaluate(img => img.naturalWidth > 0));
+  assert(await page.locator('main [data-hero-architecture="true"] svg').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 200 && r.height > 200;
+  }));
   assert(await page.locator(".hero-marquee-track a[aria-label]").count() > 0);
   assert.equal(await page.locator(".hero-marquee-track").evaluate(el => getComputedStyle(el).animationName), "hero-marquee-scroll");
   await page.locator('a[href="#pillars"]').click();

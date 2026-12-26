@@ -1,9 +1,8 @@
-import { studioPhoto } from "@/utils/responsiveImages";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
+import { HeroArchitectureStage } from "@/components/sections/HeroArchitectureStage";
 import { SITE_CONFIG } from "@/data/site";
-import { assetUrl } from "@/utils/assetUrl";
 
 export function HeroSection() {
   return (
@@ -51,56 +50,65 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Full-bleed Studio Visual Stage with Frosted Paper Card */}
-      <div className="relative h-[320px] w-full overflow-hidden border-t border-[var(--line)] bg-[var(--plane)] sm:h-[440px] lg:h-[520px]">
-        <img
-          src={assetUrl("assets/images/aura-hero.jpg")}
-          srcSet={studioPhoto("aura-hero")}
-          sizes="(max-width: 570px) 570px, 100vw"
-          width={1344}
-          height={756}
-          fetchPriority="high"
-          alt="Anodized laptop displaying software code and a cloud analytics dashboard beside a companion mobile app on travertine stone"
-          className="h-full w-full object-cover object-[center_52%]"
-        />
+      {/* Full-bleed Architectural Line Stage with Outer-Flank Desktop Overlay Cards */}
+      <div className="relative h-[300px] w-full overflow-hidden border-t border-[var(--line)] bg-[var(--plane)] sm:h-[440px] lg:h-[520px]">
+        <HeroArchitectureStage />
 
-        {/* Subtle warm gradient legibility edge only at bottom */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1815]/65 to-transparent"
-        />
-
-        {/* Left Hairline Callout (Desktop) */}
-        <div className="pointer-events-none absolute left-[4%] top-[44%] hidden items-center gap-3 lg:flex xl:left-[6%]">
-          <div className="h-px w-8 bg-[#4d453d]" />
-          <p className="paper-glass max-w-[175px] rounded-[2px] px-3 py-2 text-xs leading-relaxed text-[var(--ink)]">
+        {/* Left Hairline Callout (Wide Desktop xl+ only, stays in empty outer flank) */}
+        <div className="pointer-events-none absolute left-[3.5%] top-[46%] hidden items-center gap-2.5 xl:flex 2xl:left-[5%]">
+          <div className="h-px w-6 bg-[var(--line-strong)]" />
+          <p className="paper-glass max-w-[154px] rounded-[2px] px-2.5 py-1.5 text-[11px] leading-snug text-[var(--ink)]">
             Senior architecture. Built for daily operations.
           </p>
         </div>
 
-        {/* Right Floating Frosted Paper Card (compact bottom strip on mobile, floating card on sm+) */}
-        <div className="paper-glass absolute inset-x-3 bottom-10 flex items-center justify-between gap-2.5 rounded-[2px] px-3 py-2 min-[360px]:px-3.5 min-[360px]:py-2.5 sm:inset-x-auto sm:bottom-auto sm:right-[4.5%] sm:top-[28%] sm:block sm:w-[224px] sm:p-5">
-          <div className="hidden items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
-            <span>Your stack, at a glance</span>
+        {/* Right Floating Frosted Paper Card (Wide Desktop xl+ only, stays clear of 3D design) */}
+        <div className="paper-glass pointer-events-none absolute right-[3.5%] top-[30%] hidden w-[202px] rounded-[2px] p-3.5 xl:block 2xl:right-[4.5%]">
+          <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.11em] text-[var(--quiet)]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--signal)]" />
+            <span className="whitespace-nowrap">Your stack, at a glance</span>
           </div>
-          <div className="flex items-baseline gap-1.5 min-[360px]:gap-2 sm:mt-3 sm:justify-between">
-            <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-2 py-0.5 text-lg font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)] min-[360px]:text-xl sm:text-[30px]">
+          <div className="mt-2 flex items-baseline justify-between gap-1.5">
+            <div className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-1.5 py-0.5 text-[23px] font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)]">
               <AnimatedMetric value="99.9" duration={0.85} />
-              <span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--signal-text)] sm:text-xs">%</span>
+              <span className="ml-0.5 font-sans text-[11px] tracking-normal text-[var(--signal-text)]">%</span>
             </div>
-            <span className="text-[11px] font-medium text-[var(--quiet)] min-[360px]:text-xs">Uptime</span>
+            <span className="text-[11px] font-medium text-[var(--quiet)]">Uptime</span>
           </div>
-          <div className="text-right text-[10.5px] leading-snug text-[var(--quiet)] min-[360px]:text-[11px] sm:mt-3 sm:border-t sm:border-[var(--line)] sm:pt-2.5 sm:text-left sm:leading-relaxed">
+          <div className="mt-2.5 border-t border-[var(--line)] pt-2 text-left text-[11px] leading-snug text-[var(--quiet)]">
             <div className="font-semibold text-[var(--ink)]">20+ production builds</div>
             <div className="mt-0.5">90-day warranty included</div>
           </div>
         </div>
 
         {/* Bottom Visual Index Bar */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-white sm:inset-x-9 sm:bottom-4">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)] sm:inset-x-9 sm:bottom-4 sm:pr-14">
           <span>CLOUDBOOLEAN STUDIO</span>
           <span className="hidden sm:inline">{SITE_CONFIG.motto.toUpperCase()}</span>
+        </div>
+      </div>
+
+      {/* Dedicated Stack Summary Bar for < xl viewports so the 3D stage is never covered */}
+      <div className="border-t border-[var(--line)] bg-[var(--paper-card)] px-5 py-3.5 sm:px-9 xl:hidden">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--signal)]" aria-hidden="true" />
+              <span>Your stack, at a glance</span>
+            </span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-1.5 py-0.5 text-base font-medium leading-none tracking-[-0.04em] text-[var(--signal-text)] sm:text-lg">
+                <AnimatedMetric value="99.9" duration={0.85} />
+                <span className="ml-0.5 font-sans text-[10px] tracking-normal text-[var(--signal-text)]">%</span>
+              </span>
+              <span className="text-[11px] font-medium text-[var(--quiet)]">Uptime</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[var(--quiet)]">
+            <span className="font-semibold text-[var(--ink)]">20+ production builds</span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--line-strong)]" />
+            <span>90-day warranty included</span>
+          </div>
         </div>
       </div>
 

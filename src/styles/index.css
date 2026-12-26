@@ -50,6 +50,8 @@
   --dropdown-shadow: rgba(201, 192, 178, 0.42);
   --logo-surface: #f4f1ea;
   --logo-border: #d6d0c4;
+  --hero-stage-center: #eee8db;
+  --hero-stage-edge: #e2dac9;
 }
 
 
@@ -233,6 +235,59 @@
   animation-play-state: paused;
 }
 
+@keyframes hero-signal-flow {
+  from {
+    stroke-dashoffset: 46;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-signal-flow {
+  animation: hero-signal-flow 2.4s linear infinite;
+}
+
+@keyframes hero-sketch-draw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-hatch-reveal {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-stage-rise {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-sketch-stroke {
+  stroke-dasharray: 620;
+  animation: hero-sketch-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-hatch-reveal {
+  animation: hero-hatch-reveal 0.85s ease-out both;
+}
+
+.hero-stage-rise {
+  animation: hero-stage-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -240,6 +295,15 @@
 
   *, *::before, *::after {
     transition-duration: 0s !important;
+  }
+
+  .hero-signal-flow,
+  .hero-sketch-stroke,
+  .hero-hatch-reveal,
+  .hero-stage-rise {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
 
   .hero-marquee-track {

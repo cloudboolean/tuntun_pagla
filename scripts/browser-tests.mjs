@@ -215,7 +215,7 @@ async function checkRoutes(javaScriptEnabled) {
 async function homeAndHistory(page) {
   await visit(page, "/?utm_source=fixture");
   assert.match((await events(page, "page_view"))[0].page_location, /utm_source=fixture/);
-  assert(await page.locator('main [data-hero-architecture="true"] svg').evaluate(el => {
+  assert(await page.locator('main [data-explainer-stage="true"]').evaluate(el => {
     const r = el.getBoundingClientRect();
     return r.width > 200 && r.height > 200;
   }));

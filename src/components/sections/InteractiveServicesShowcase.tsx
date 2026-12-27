@@ -1,24 +1,102 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SERVICES } from "@/data/services";
 import { ServiceLivePreview } from "./ServiceLivePreview";
 
+const AUTO_CYCLE_MS = 4000;
+
 export function InteractiveServicesShowcase() {
   const hydrated = useHydrated();
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeSlug, setActiveSlug] = useState(SERVICES[0].slug);
   const [previewTab, setPreviewTab] = useState<"live" | "overview" | "workflow">("live");
-  const active = SERVICES.find((s) => s.slug === activeSlug) ?? SERVICES[0];
+  const [lockedByUser, setLockedByUser] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  const activeIndex = Math.max(0, SERVICES.findIndex((s) => s.slug === activeSlug));
+  const active = SERVICES[activeIndex] ?? SERVICES[0];
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncViewport = () => setIsDesktop(window.innerWidth >= 1024);
+    syncViewport();
+    window.addEventListener("resize", syncViewport);
+    return () => window.removeEventListener("resize", syncViewport);
+  }, []);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const isAutoCycling = isDesktop && inView && !lockedByUser && !isHovering;
+
+  useEffect(() => {
+    if (!isAutoCycling) return;
+    const timer = window.setInterval(() => {
+      setActiveSlug((currentSlug) => {
+        const idx = SERVICES.findIndex((s) => s.slug === currentSlug);
+        const nextIdx = idx < 0 ? 0 : (idx + 1) % SERVICES.length;
+        return SERVICES[nextIdx].slug;
+      });
+    }, AUTO_CYCLE_MS);
+    return () => window.clearInterval(timer);
+  }, [isAutoCycling]);
+
+  const handleSelectService = (slug: string, lock = true) => {
+    setActiveSlug(slug);
+    if (lock) setLockedByUser(true);
+  };
+
+  const roadmapWidthPct = `${Math.min(92, 48 + (activeIndex % 4) * 14)}%`;
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+    <div
+      ref={containerRef}
+      className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10"
+    >
       {/* Left Column — Service Selector List */}
       <div className="lg:col-span-5">
-        <Eyebrow label="Eight Capabilities" />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Eyebrow label="Eight Capabilities" />
+          <button
+            type="button"
+            onClick={() => setLockedByUser((prev) => !prev)}
+            className="hidden cursor-pointer items-center gap-1.5 rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--quiet)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] lg:inline-flex"
+            aria-label={lockedByUser ? "Resume auto-preview across capabilities" : "Pause auto-preview"}
+          >
+            {isAutoCycling ? (
+              <>
+                <Play className="h-2.5 w-2.5 text-[var(--signal-text)]" aria-hidden="true" />
+                <span>Auto-preview</span>
+                <Pause className="h-2.5 w-2.5" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <Play className="h-2.5 w-2.5" aria-hidden="true" />
+                <span>{lockedByUser ? "Locked · Resume" : "Paused"}</span>
+              </>
+            )}
+          </button>
+        </div>
         <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
           Your product.
           <br />
@@ -30,16 +108,20 @@ export function InteractiveServicesShowcase() {
         </p>
 
         {/* Interactive Numbered Practice Selector */}
-        <div className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+        <div
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+          className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]"
+        >
           {SERVICES.map((srv, idx) => {
             const isSelected = srv.slug === active.slug;
             return (
-              <div key={srv.slug} className="py-1">
+              <div key={srv.slug} className="relative py-1">
                 <button
                   type="button"
-                  onClick={() => setActiveSlug(srv.slug)}
+                  onClick={() => handleSelectService(srv.slug, true)}
                   onMouseEnter={() => {
-                    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                    if (isDesktop) {
                       setActiveSlug(srv.slug);
                     }
                   }}
@@ -60,8 +142,26 @@ export function InteractiveServicesShowcase() {
                       {srv.shortTitle}
                     </span>
                   </span>
-                  <span className="text-xs text-[var(--quiet)]">{srv.pillar}</span>
+                  <span className="flex items-center gap-2 text-xs text-[var(--quiet)]">
+                    <span>{srv.pillar}</span>
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-1.5 w-1.5 rounded-full bg-[var(--signal)] lg:inline-block"
+                      />
+                    )}
+                  </span>
                 </button>
+                {isSelected && isAutoCycling && (
+                  <motion.span
+                    key={`progress-${active.slug}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[2px] origin-left bg-[var(--signal)] lg:block"
+                  />
+                )}
 
                 {/* Inline preview drawer on phones/tablets (< lg) */}
                 <AnimatePresence initial={false}>
@@ -139,7 +239,12 @@ export function InteractiveServicesShowcase() {
 
       {/* Right Column — Aura-style Framed Device / Console Mockup (Desktop) */}
       <div className="relative hidden flex-col items-center lg:col-span-7 lg:flex">
-        <div className="relative w-full max-w-[340px] sm:max-w-[360px]">
+        <div
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+          onPointerDownCapture={() => setLockedByUser(true)}
+          className="relative w-full max-w-[340px] sm:max-w-[360px]"
+        >
           <div className="overflow-hidden rounded-[36px] border-[6px] border-[var(--phone-frame)] bg-[var(--phone-screen)] p-5 shadow-[12px_15px_0_var(--phone-shadow)]">
             {/* Notch & Status bar */}
             <div className="mb-4 flex items-center justify-between text-[10px] font-semibold text-[var(--ink)]">
@@ -184,11 +289,17 @@ export function InteractiveServicesShowcase() {
                     <span>{active.workflow.length} phases: Discovery → Launch</span>
                   </div>
                   <div
-                    className="mt-1 h-1.5 w-full rounded-full bg-[var(--line)]"
+                    className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--line)]"
                     role="img"
                     aria-label={`${active.workflow.length}-phase delivery roadmap`}
                   >
-                    <div className="h-1.5 w-2/3 rounded-full bg-[var(--signal)]" />
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ width: roadmapWidthPct }}
+                      className="h-1.5 origin-left rounded-full bg-[var(--signal)]"
+                    />
                   </div>
                 </div>
 
@@ -205,7 +316,10 @@ export function InteractiveServicesShowcase() {
                     <button
                       type="button"
                       aria-pressed={previewTab === "live"}
-                      onClick={() => setPreviewTab("live")}
+                      onClick={() => {
+                        setLockedByUser(true);
+                        setPreviewTab("live");
+                      }}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "live"
                           ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
@@ -217,7 +331,10 @@ export function InteractiveServicesShowcase() {
                     <button
                       type="button"
                       aria-pressed={previewTab === "overview"}
-                      onClick={() => setPreviewTab("overview")}
+                      onClick={() => {
+                        setLockedByUser(true);
+                        setPreviewTab("overview");
+                      }}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "overview"
                           ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
@@ -229,7 +346,10 @@ export function InteractiveServicesShowcase() {
                     <button
                       type="button"
                       aria-pressed={previewTab === "workflow"}
-                      onClick={() => setPreviewTab("workflow")}
+                      onClick={() => {
+                        setLockedByUser(true);
+                        setPreviewTab("workflow");
+                      }}
                       className={`cursor-pointer rounded-[5px] px-2 py-1 transition-colors ${
                         previewTab === "workflow"
                           ? "bg-[var(--phone-toggle)] text-[var(--ink)]"
@@ -242,13 +362,24 @@ export function InteractiveServicesShowcase() {
                 </div>
 
                 {/* Content inside screen */}
-                <div className="mt-3 space-y-2">
-                  {previewTab === "live" ? (
-                    <ServiceLivePreview service={active} />
-                  ) : previewTab === "overview" ? (
-                    active.deliverables.map((del) => (
-                        <div
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${active.slug}-${previewTab}`}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-3 space-y-2"
+                  >
+                    {previewTab === "live" ? (
+                      <ServiceLivePreview service={active} />
+                    ) : previewTab === "overview" ? (
+                      active.deliverables.map((del, dIdx) => (
+                        <motion.div
                           key={del.title}
+                          initial={{ opacity: 0, x: -4 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2, delay: dIdx * 0.045 }}
                           className="flex items-start gap-2 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
                         >
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal-text)]" />
@@ -260,15 +391,18 @@ export function InteractiveServicesShowcase() {
                               {del.description}
                             </div>
                           </div>
-                        </div>
+                        </motion.div>
                       ))
-                  ) : (
-                    active.workflow.map((w) => (
-                        <div
+                    ) : (
+                      active.workflow.map((w, wIdx) => (
+                        <motion.div
                           key={w.step}
+                          initial={{ opacity: 0, x: -4 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2, delay: wIdx * 0.045 }}
                           className="flex items-start gap-2.5 rounded-[6px] bg-[var(--phone-metric)] p-2.5"
                         >
-                          <span className="text-[11px] font-semibold text-[var(--signal-text)]">
+                          <span className="text-xs font-semibold text-[var(--signal-text)]">
                             {w.step}
                           </span>
                           <div className="min-w-0">
@@ -279,10 +413,11 @@ export function InteractiveServicesShowcase() {
                               {w.detail}
                             </div>
                           </div>
-                        </div>
+                        </motion.div>
                       ))
-                  )}
-                </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
 
                 {/* Bottom inside-screen link */}
                 <div className="mt-4 rounded-[6px] bg-[var(--paper-card)] p-3">

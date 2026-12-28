@@ -5,7 +5,6 @@ import { ValueCard } from "@/components/cards/ValueCard";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { EngagementSection } from "@/components/sections/EngagementSection";
 import { ProcessGrid } from "@/components/sections/ProcessGrid";
-import { StatsBand } from "@/components/sections/StatsBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -23,14 +22,14 @@ export function AboutPage() {
           <Breadcrumbs />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Eyebrow label={`About CloudBoolean · ${SITE_CONFIG.motto}`} dot />
+              <Eyebrow label={`About CloudBoolean`} dot />
               <h1 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[50px]">
-                A technology partner that thinks like a co-founder.
+                Senior engineers, direct communication, full ownership.
               </h1>
               <p className="mt-3 text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
-                Founded in {SITE_CONFIG.foundedYear}, CloudBoolean Technology is a software
-                engineering, cloud consulting, and digital growth firm helping startups, SMEs, and
-                multi-branch companies ship software that stays maintainable long after launch.
+                Founded in {SITE_CONFIG.foundedYear}, CloudBoolean Technology builds custom
+                software, cloud infrastructure, and search/acquisition funnels for startups, SMEs,
+                and multi-branch businesses.
               </p>
 
               <div className="mt-8 space-y-3">
@@ -60,7 +59,7 @@ export function AboutPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-5 py-3.5 text-xs">
                   <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
                     <ShieldCheck className="h-4 w-4 text-[var(--signal-text)]" />
-                    <span>ISO-aligned engineering &amp; security practices</span>
+                    <span>OWASP security standards &amp; mutual NDAs</span>
                   </div>
                   <span className="text-[var(--quiet)]">Paschim Medinipur, India</span>
                 </div>
@@ -83,8 +82,6 @@ export function AboutPage() {
           </div>
         </Container>
       </section>
-
-      <StatsBand />
 
       <SectionWrapper>
         <Container>

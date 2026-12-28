@@ -162,7 +162,7 @@ export function HeroProductDeck() {
               <picture>
                 <source
                   srcSet={casePhotoSources(current.image)}
-                  sizes="(min-width: 1024px) 48vw, 94vw"
+                  sizes="(min-width: 1024px) 48vw, 86vw"
                   type="image/webp"
                 />
                 <img

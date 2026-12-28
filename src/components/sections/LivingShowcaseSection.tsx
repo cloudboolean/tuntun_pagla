@@ -127,13 +127,12 @@ export function LivingShowcaseSection() {
     >
       <Container>
         <div className="max-w-2xl">
-          <Eyebrow label="Four Disciplines. One Stack." dot />
+          <Eyebrow label="How We Deliver" dot />
           <h2 className="font-display mt-3 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[46px]">
-            Quietly reliable. Built to scale.
+            Direct engineers. Clear milestones.
           </h2>
           <p className="mt-3.5 text-sm leading-[1.8] text-[var(--quiet)] sm:text-base">
-            Software, cloud, practical AI, and growth engineered under one senior team — replacing
-            scattered tools with structured systems your organization owns outright.
+            Senior engineers on every build, two-week staging demos, and full repository ownership.
           </p>
         </div>
 
@@ -169,9 +168,9 @@ export function LivingShowcaseSection() {
                     </div>
                   </div>
                   <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-card)] p-4">
-                    <div className="font-display text-2xl font-semibold text-[var(--ink)]">20+</div>
+                    <div className="font-display text-2xl font-semibold text-[var(--ink)]">2-Wk</div>
                     <div className="mt-0.5 text-xs font-medium text-[var(--quiet)]">
-                      Production launches
+                      Live staging demos
                     </div>
                   </div>
                 </div>
@@ -184,17 +183,10 @@ export function LivingShowcaseSection() {
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   width={1152}
                   height={864}
-                  alt="Minimal architectural studio workspace in warm oak and linen"
+                  alt="CloudBoolean engineering studio workspace"
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/75 to-transparent"
-                />
-                <div className="absolute bottom-5 left-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
-                  ENGINEERED FOR LONGEVITY
-                </div>
               </div>
             </div>
           </article>
@@ -255,8 +247,8 @@ export function LivingShowcaseSection() {
                   Private AI copilots wired into real operations.
                 </h3>
                 <p className="mt-3.5 text-sm leading-[1.85] text-[var(--quiet)] sm:text-[15px]">
-                  Skip noisy chatbots. We build private document extraction, RAG knowledge
-                  assistants, and automated executive reporting that run securely on your own data.
+                  Private document extraction, RAG search over internal SOPs, and automated
+                  executive reporting running strictly on your own data.
                 </p>
               </div>
 

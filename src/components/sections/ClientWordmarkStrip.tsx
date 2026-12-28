@@ -12,30 +12,11 @@ import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 export function ClientWordmarkStrip() {
   const idleReady = useIdleReady();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const stampRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useDeferredGsap(
     (gsap) => {
       if (prefersReducedMotion()) return;
-
-      if (stampRef.current && wrapRef.current) {
-        gsap.fromTo(
-          stampRef.current,
-          { rotate: -6, y: 10 },
-          {
-            rotate: 2,
-            y: -10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wrapRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.7,
-            },
-          }
-        );
-      }
 
       if (gridRef.current) {
         const items = gridRef.current.querySelectorAll(".client-wordmark-item");
@@ -66,29 +47,17 @@ export function ClientWordmarkStrip() {
         <div ref={wrapRef}>
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
-              <Eyebrow label="From Our Clients, In Production" />
+              <Eyebrow label="Clients" />
               <h2 className="font-display mt-3 text-3xl font-normal leading-[1.15] tracking-[-0.03em] text-[var(--ink)] sm:text-[36px]">
-                Trusted by founders.
-                <br />
-                Built for real teams.
+                Trusted by teams in production.
               </h2>
-              <p className="mt-3 max-w-md text-[13px] leading-[1.9] text-[var(--quiet)] sm:text-sm">
-                Organizations running custom ERPs, healthcare platforms, websites, and growth
-                systems engineered by CloudBoolean Technology.
+              <p className="mt-3 max-w-md text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
+                Businesses running custom ERPs, clinic systems, websites, and growth funnels built
+                by CloudBoolean.
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-6 lg:items-end">
-              {/* Tilted architectural stamp with subtle GSAP scroll tilt */}
-              <div
-                ref={stampRef}
-                className="hidden rotate-[-4deg] rounded-[2px] border border-[var(--line-strong)] px-4 py-2.5 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-[var(--quiet)] will-change-transform sm:block"
-              >
-                CLOUDBOOLEAN
-                <br />
-                CLIENT ROSTER
-              </div>
-
+            <div className="flex flex-col items-start gap-4 lg:items-end">
               <Link
                 to="/testimonials/"
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"

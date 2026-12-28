@@ -27,26 +27,26 @@ export const WHY_PILLARS: FeaturePillar[] = [
   {
     code: "04",
     icon: "wallet",
-    title: "Cost-Effective Delivery",
-    description: "Senior engineering standards structured with transparent milestones and efficient delivery rates.",
+    title: "Clear Milestone Pricing",
+    description: "Itemized quotes tied to working deliverables—no surprise retainer padding.",
   },
   {
     code: "05",
     icon: "headphones",
-    title: "Dedicated Support",
-    description: "Proactive uptime alerting, structured incident response, and optional 24×7 SLA coverage.",
+    title: "Post-Launch Support",
+    description: "Uptime alerting, structured bug fixes, and optional monthly maintenance SLAs.",
   },
   {
     code: "06",
     icon: "users",
-    title: "Senior Engineering Team",
-    description: "Experienced full-stack, cloud, and product engineers averaging 7+ years in production systems.",
+    title: "Senior Engineers Directly",
+    description: "The engineers who scope your database and APIs are the ones writing the code.",
   },
   {
     code: "07",
     icon: "cloud",
-    title: "Cloud-First Discipline",
-    description: "Native Microsoft Azure & AWS topologies architected with cost-aware FinOps guardrails.",
+    title: "Cloud Cost Discipline",
+    description: "Azure and AWS setups sized for real traffic with automated backups and cost reviews.",
   },
   {
     code: "08",
@@ -207,28 +207,26 @@ export const COMPANY_VALUES = [
     icon: "target" as const,
     title: "Mission",
     description:
-      "Deliver secure, scalable, and cost-effective digital systems that create measurable operational leverage.",
+      "Build reliable, maintainable software and cloud systems that cut manual work and scale cleanly.",
   },
   {
     code: "02",
     icon: "eye" as const,
     title: "Vision",
     description:
-      "Be the most dependable long-term technology partner for ambitious organizations building enduring products.",
+      "Be the engineering partner businesses stay with across every stage of product and operational growth.",
   },
   {
     code: "03",
     icon: "heart" as const,
     title: "Core Values",
-    description: "Integrity · Engineering Craftsmanship · Client Ownership · Continuous Learning.",
+    description: "Direct communication · Clean architecture · Full client ownership · Measurable results.",
   },
 ];
 
 export const TRUST_GUARANTEES: string[] = [
-  "Senior engineers staffed directly on every engagement",
+  "Senior engineers staffed directly from discovery through launch",
   "Fixed-scope, milestone-based pricing with zero hidden fees",
   "100% ownership of source code, cloud accounts, and business data",
-  "Mutual NDAs, full IP assignment, and OWASP security standards",
-  "90-day post-launch warranty included across software deliverables",
-  "Long-term technology partnerships built beyond initial launch",
+  "Mutual NDAs, OWASP security controls, and a 90-day post-launch warranty",
 ];

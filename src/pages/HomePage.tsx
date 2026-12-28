@@ -11,7 +11,6 @@ import { InteractiveServicesShowcase } from "@/components/sections/InteractiveSe
 import { LivingShowcaseSection } from "@/components/sections/LivingShowcaseSection";
 import { ScrollManifestoBand } from "@/components/sections/ScrollManifestoBand";
 import { StatsBand } from "@/components/sections/StatsBand";
-import { StudioFoldersSection } from "@/components/sections/StudioFoldersSection";
 import { TechSpecsSection } from "@/components/sections/TechSpecsSection";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -29,10 +28,7 @@ export function HomePage() {
       {/* Core Engineering, Cloud & Growth Asymmetric Bento */}
       <StatsBand />
 
-      {/* 3D Interactive Opening Studio Folders */}
-      <StudioFoldersSection />
-
-      {/* Interactive Playing Cards Case Study Deck */}
+      {/* Interactive Playing Cards Case Study Deck (Front Overview + Back Architecture Specs) */}
       <DraggableWorkShowcase />
 
       {/* Sticky 3D Stacking Studio Boards */}
@@ -61,15 +57,14 @@ export function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
-              <Eyebrow label="A Little More Clarity" dot />
+              <Eyebrow label="FAQ" dot />
               <ScrollBlurHeading
                 as="h2"
                 lines={["Good questions.", "Clear answers."]}
                 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]"
               />
               <p className="mt-4 max-w-xs text-xs leading-[1.85] text-[var(--quiet)]">
-                Answers on pricing, NDA &amp; IP ownership, cloud security, AI data privacy, and
-                post-launch warranties.
+                Direct answers on pricing, contracts, cloud security, AI data privacy, and support.
               </p>
               <div className="mt-6 flex flex-wrap gap-5 text-xs font-semibold text-[var(--ink)]">
                 <Link

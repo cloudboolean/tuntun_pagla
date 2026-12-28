@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     capabilities: [
-      "Zero-to-one MVP scoping focused on core customer value",
+      "Focused v1 MVP scoping around core user workflows",
       "Tenant-safe caching, background job queues & webhook retries",
       "Self-serve onboarding & trial-to-paid conversion flows",
       "Automated test suites covering billing & authorization edge cases",
@@ -150,7 +150,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         step: "02",
-        title: "Core Platform Core",
+        title: "Core Platform",
         detail: "Auth, tenant isolation, billing integration, and foundational APIs.",
       },
       {
@@ -446,9 +446,9 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Digital Marketing & SEO",
     pillar: "Design & Growth",
     icon: "megaphone",
-    tagline: "Compounding search visibility, paid acquisition funnels, and measurable pipeline growth.",
+    tagline: "Technical SEO, paid search and social campaigns, and tracked lead generation.",
     summary:
-      "We align technical SEO, Generative Engine Optimization (GEO), paid search/social campaigns, and landing page conversion under clear revenue metrics — never vanity impressions.",
+      "We align technical SEO, Generative Engine Optimization (GEO), Google and Meta Ads, and landing page conversion around qualified leads and clear cost-per-lead reporting.",
     idealFor: "B2B firms, SaaS startups, D2C storefronts, and regional multi-location service brands.",
     timelineEstimate: "Ongoing monthly retainers (90-day milestones)",
     engagementFit: "Monthly Growth Retainer",
@@ -514,9 +514,9 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "UI / UX Design",
     pillar: "Design & Growth",
     icon: "penTool",
-    tagline: "Clarity-first product interfaces, scalable design systems, and conversion optimization.",
+    tagline: "Clean product interfaces, reusable design systems, and conversion-focused flows.",
     summary:
-      "We design calm, structured digital products that reduce cognitive load for enterprise operators and make customer conversion paths effortless.",
+      "We design structured web and mobile interfaces that make complex daily workflows fast for staff and checkout or inquiry paths clear for customers.",
     idealFor: "Teams redesigning dated software, preparing investor/MVP builds, or boosting conversion.",
     timelineEstimate: "2 – 6 weeks",
     engagementFit: "Fixed-Price Design Sprint or Embedded Product Designer",

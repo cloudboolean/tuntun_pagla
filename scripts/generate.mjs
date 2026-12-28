@@ -49,7 +49,7 @@ for (const page of [...routes, notFound]) {
   const lcpPreload =
     page.kind === "home" || page.kind === "work"
       ? `\n  <link rel="preload" as="image" type="image/webp" imagesrcset="${basePath}assets/images/case-retail-640.webp 640w, ${basePath}assets/images/case-retail.webp 1024w" imagesizes="${
-          page.kind === "home" ? "(min-width: 1024px) 48vw, 94vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 94vw"
+          page.kind === "home" ? "(min-width: 1024px) 48vw, 86vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 86vw"
         }" fetchpriority="high">`
       : "";
   const html = template.replace(head, () => preloads(page) + lcpPreload + "\n  " + renderHead(page))

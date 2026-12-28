@@ -20,8 +20,8 @@ interface CtaBannerProps {
  * paired with a rounded curtain bottom edge lifting cleanly over the Footer.
  */
 export function CtaBanner({
-  title = "Make room for better software.",
-  description = "Request a 30-minute discovery call. We reply within one business day and send a written proposal within 48 hours after the call.",
+  title = "Let’s scope your build.",
+  description = "Book a 30-minute discovery call. We reply within one business day and follow up with a written proposal within 48 hours.",
   servicePreselect,
   projectPreselect,
 }: CtaBannerProps) {
@@ -207,7 +207,7 @@ export function CtaBanner({
         />
 
         <Container className="relative z-10">
-          <Eyebrow label="The Next Chapter of Your Stack" dot inverted />
+          <Eyebrow label="Start a Project" dot inverted />
 
           <h2
             ref={headingRef}

@@ -1,14 +1,12 @@
-import { ArrowDown, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { InteractiveBlueprintField } from "@/components/motion/InteractiveBlueprintField";
 import { Magnet } from "@/components/motion/Magnet";
 import { RotatingBlurText, TextShimmer } from "@/components/motion/MotionPrimitives";
-import { SpotlightCard } from "@/components/motion/SpotlightCard";
 import { HeroProductDeck } from "@/components/sections/HeroProductDeck";
 import { TechnologyExplainerStage } from "@/components/sections/TechnologyExplainerSection";
 import { ActionButton } from "@/components/ui/ActionButton";
-import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { Container } from "@/components/ui/Container";
 import { SITE_CONFIG } from "@/data/site";
 import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
@@ -28,7 +26,6 @@ export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const portalWrapRef = useRef<HTMLDivElement>(null);
   const portalStageRef = useRef<HTMLDivElement>(null);
-  const proofGridRef = useRef<HTMLDivElement>(null);
 
   // Defer below-the-fold GSAP/ScrollTrigger import & registration until user interaction / idle
   useDeferredGsap(
@@ -82,26 +79,6 @@ export function HeroSection() {
           );
         });
       }
-
-      if (proofGridRef.current) {
-        const cells = proofGridRef.current.querySelectorAll(".hero-proof-cell");
-        if (cells.length) {
-          gsap.from(cells, {
-            y: 16,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.075,
-            ease: "power3.out",
-            force3D: true,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: proofGridRef.current,
-              start: "top 92%",
-              once: true,
-            },
-          });
-        }
-      }
     },
     heroRef,
     idleReady
@@ -144,10 +121,9 @@ export function HeroSection() {
                   </span>
                 </h1>
 
-                <p className="mt-3 max-w-[520px] text-[14px] leading-[1.65] text-[var(--quiet)] sm:mt-5 sm:text-[16.5px] sm:leading-[1.72]">
-                  We create intelligent software, deliver reliable cloud solutions, and drive
-                  meaningful digital growth — helping businesses simplify operations, connect
-                  seamlessly, and reach more customers.
+                <p className="mt-3 max-w-[490px] text-[14px] leading-[1.65] text-[var(--quiet)] sm:mt-5 sm:text-[16px] sm:leading-[1.7]">
+                  We create intelligent software, cloud systems, and measurable SEO funnels that
+                  replace manual spreadsheets and scattered tools.
                 </p>
 
                 <div className="mt-5 grid grid-cols-1 gap-2.5 min-[350px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
@@ -297,105 +273,9 @@ export function HeroSection() {
       {/* =====================================================================
           SCREEN 2: PORTAL WRAP & UNFOLD CONTINUOUS "HOW WE WORK" STAGE
          ===================================================================== */}
-      <div ref={portalWrapRef} className="cb-defer-explainer relative w-full overflow-x-clip bg-[var(--paper)]">
+      <div ref={portalWrapRef} className="cb-defer-explainer relative w-full overflow-x-clip border-b border-[var(--line)] bg-[var(--paper)]">
         <div ref={portalStageRef} className="will-change-transform">
           <TechnologyExplainerStage />
-        </div>
-      </div>
-
-      {/* Unified Proof & Capabilities Telemetry Strip */}
-      <div className="border-y border-[var(--line)] bg-[var(--paper-card)]">
-        <div ref={proofGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {/* 1. Infrastructure Uptime */}
-          <SpotlightCard
-            enableRipple
-            className="hero-proof-cell flex flex-col justify-between border-b border-[var(--line)] px-5 py-4 sm:border-r sm:px-7 sm:py-5 lg:border-b-0"
-          >
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
-              <span>Your stack, at a glance</span>
-            </div>
-            <div className="mt-2.5 flex items-baseline gap-2.5">
-              <span className="font-display inline-flex items-baseline rounded-md border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-2.5 py-0.5 text-2xl font-semibold leading-none tracking-[-0.03em] text-[var(--brand-dark)] sm:text-[26px]">
-                <AnimatedMetric value="99.9" duration={0.95} />
-                <span className="ml-0.5 font-sans text-xs font-semibold tracking-normal text-[var(--brand-dark)]">
-                  %
-                </span>
-              </span>
-              <span className="text-[13px] font-semibold text-[var(--ink)]">Production uptime</span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--quiet)]">
-              Monitored cloud availability &amp; zero-downtime releases.
-            </p>
-          </SpotlightCard>
-
-          {/* 2. Delivery Track Record */}
-          <SpotlightCard
-            enableRipple
-            className="hero-proof-cell flex flex-col justify-between border-b border-[var(--line)] px-5 py-4 sm:px-7 sm:py-5 lg:border-b-0 lg:border-r"
-          >
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
-              Proven delivery
-            </div>
-            <div className="mt-2.5 flex items-baseline gap-2.5">
-              <AnimatedMetric
-                value="20+"
-                duration={0.9}
-                className="font-display text-2xl font-semibold leading-none tracking-[-0.03em] text-[var(--ink)] sm:text-[26px]"
-              />
-              <span className="text-[13px] font-semibold text-[var(--ink)]">Production builds</span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--quiet)]">
-              Custom ERP, SaaS platforms &amp; workflow automation.
-            </p>
-          </SpotlightCard>
-
-          {/* 3. Post-Launch Warranty */}
-          <SpotlightCard
-            enableRipple
-            className="hero-proof-cell flex flex-col justify-between border-b border-[var(--line)] px-5 py-4 sm:border-b-0 sm:border-r sm:px-7 sm:py-5"
-          >
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
-              Post-launch protection
-            </div>
-            <div className="mt-2.5 flex items-baseline gap-2.5">
-              <span className="font-display text-2xl font-semibold leading-none tracking-[-0.03em] text-[var(--ink)] sm:text-[26px]">
-                90-Day
-              </span>
-              <span className="text-[13px] font-semibold text-[var(--ink)]">Warranty included</span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--quiet)]">
-              100% source code ownership &amp; direct engineer support.
-            </p>
-          </SpotlightCard>
-
-          {/* 4. Capabilities Anchor */}
-          <SpotlightCard
-            enableRipple
-            className="hero-proof-cell transition-colors hover:bg-white"
-          >
-            <a
-              href="#pillars"
-              className="group flex h-full flex-col justify-between px-5 py-4 sm:px-7 sm:py-5"
-            >
-              <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)]">
-                <span>Core capabilities</span>
-                <ArrowDown
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-[var(--ink)]">
-                <span>ERP &amp; SaaS</span>
-                <span className="text-[var(--line-strong)]" aria-hidden="true">/</span>
-                <span>Cloud &amp; DevOps</span>
-                <span className="text-[var(--line-strong)]" aria-hidden="true">/</span>
-                <span>AI &amp; Growth</span>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--quiet)] transition-colors group-hover:text-[var(--ink)]">
-                One accountable team from kickoff to support
-              </p>
-            </a>
-          </SpotlightCard>
         </div>
       </div>
     </section>

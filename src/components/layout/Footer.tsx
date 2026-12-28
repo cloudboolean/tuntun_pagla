@@ -139,8 +139,8 @@ export function Footer() {
               {SITE_CONFIG.motto}
             </p>
             <p className="mt-2.5 max-w-xs text-sm leading-[1.7] text-[var(--quiet)]">
-              Custom IT solutions that drive growth. Software engineering, cloud infrastructure, and
-              digital growth systems since {SITE_CONFIG.foundedYear}.
+              Software engineering, cloud infrastructure, and digital growth systems since{" "}
+              {SITE_CONFIG.foundedYear}.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               {SITE_CONFIG.socials.map((social) => {
@@ -338,7 +338,6 @@ export function Footer() {
         <div className="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--line)] pr-12 pt-4 text-sm text-[var(--quiet)] sm:flex-row sm:items-center sm:pr-14">
           <div className="flex flex-wrap items-center gap-4">
             <span>© {__BUILD_YEAR__} {SITE_CONFIG.brandName}</span>
-            <span>Thoughtfully engineered. Built to last.</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy/" className="underline-offset-4 hover:text-[var(--ink)] hover:underline">

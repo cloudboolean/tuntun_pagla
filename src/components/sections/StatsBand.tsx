@@ -67,9 +67,9 @@ export function StatsBand() {
     <SectionWrapper id="pillars" className="cb-defer-section">
       <Container>
         <SectionHeader
-          eyebrow="Core Engineering & Growth"
-          title="Everything you need to build, run, and grow."
-          description="Custom software, cloud architecture, and digital marketing delivered together under one accountable team."
+          eyebrow="Core Capabilities"
+          title="Software, cloud, and growth under one team."
+          description="Custom operational software, reliable infrastructure, and tracked acquisition—built to work together."
         />
 
         {/* Asymmetric Interactive Bento Grid */}
@@ -94,12 +94,9 @@ export function StatsBand() {
                 <h3 className="font-display mt-6 text-[28px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[32px]">
                   Software
                 </h3>
-                <p className="mt-1.5 text-[14px] font-semibold text-[var(--ink)]">
-                  Systems tailored around your workflow.
-                </p>
-                <p className="mt-2 max-w-xl text-[13.5px] leading-[1.8] text-[var(--quiet)]">
+                <p className="mt-2 max-w-xl text-[13.5px] leading-[1.75] text-[var(--quiet)]">
                   Custom ERP, CRM, HRMS, multi-tenant SaaS platforms, web portals, and cross-platform
-                  Flutter &amp; React Native apps.
+                  Flutter &amp; React Native apps tailored to your workflow.
                 </p>
 
                 {/* Live Mini System Module Matrix */}
@@ -161,10 +158,7 @@ export function StatsBand() {
                 <h3 className="font-display mt-6 text-[28px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[32px]">
                   Cloud &amp; AI
                 </h3>
-                <p className="mt-1.5 text-[14px] font-semibold text-[var(--ink)]">
-                  Reliable infrastructure &amp; practical automation.
-                </p>
-                <p className="mt-2 text-[13.5px] leading-[1.8] text-[var(--quiet)]">
+                <p className="mt-2 text-[13.5px] leading-[1.75] text-[var(--quiet)]">
                   Azure and AWS migrations, Docker/Kubernetes CI/CD pipelines, private RAG
                   assistants, and automated BI reporting.
                 </p>
@@ -231,12 +225,9 @@ export function StatsBand() {
                 <h3 className="font-display mt-5 text-[28px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[32px]">
                   Growth
                 </h3>
-                <p className="mt-1.5 text-[14px] font-semibold text-[var(--ink)]">
-                  Search visibility and steady pipeline.
-                </p>
-                <p className="mt-2 max-w-2xl text-[13.5px] leading-[1.8] text-[var(--quiet)]">
+                <p className="mt-2 max-w-2xl text-[13.5px] leading-[1.75] text-[var(--quiet)]">
                   Product UI/UX design systems, technical SEO &amp; GEO markup, Google and Meta Ads,
-                  and conversion-tracked lead funnels engineered for measurable pipeline.
+                  and conversion-tracked lead funnels.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -300,10 +291,6 @@ export function StatsBand() {
             </Link>
           </SpotlightCard>
         </div>
-
-        <p className="mt-5 text-xs text-[var(--quiet)]">
-          Full source code, infrastructure accounts, and IP remain 100% owned by your organization.
-        </p>
       </Container>
     </SectionWrapper>
   );

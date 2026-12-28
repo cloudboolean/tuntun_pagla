@@ -62,7 +62,7 @@ export const FAQS: FaqItem[] = [
     category: "Pricing, Contracts & IP",
     question: "Do you sign NDAs and assign 100% of intellectual property to clients?",
     answer:
-      "Always. We sign mutual NDAs prior to technical discovery if requested, and all custom source code, cloud configurations, design files, and data assets are assigned 100% to your company upon milestone payment.",
+      "We sign mutual NDAs before technical discovery on request, and all custom source code, cloud configs, design files, and data assets transfer 100% to your company on milestone payment.",
     relatedServiceSlug: "custom-software",
   },
   {
@@ -110,7 +110,7 @@ export const FAQS: FaqItem[] = [
     category: "Engineering & Delivery",
     question: "Can you customize an ERP or CRM around our exact GST, inventory, or clinic workflows?",
     answer:
-      "Yes — that is our core strength. Instead of forcing your staff to adapt to rigid off-the-shelf templates, we model your pricing tiers, approvals, branch permissions, tax invoices, and reports directly into the software.",
+      "Yes. Instead of forcing your team into rigid templates, we model your exact pricing tiers, approvals, branch permissions, GST invoices, and reports directly in the system.",
     relatedServiceSlug: "custom-software",
   },
   {
@@ -275,7 +275,7 @@ export const FAQS: FaqItem[] = [
     category: "Marketing & SEO",
     question: "Do we keep full ownership of our Google Ads, Meta, GA4, and Search Console accounts?",
     answer:
-      "100%. Every ad account, analytics property, pixel, and creative asset lives under your business ownership, with transparent reporting on ad spend vs. agency fees.",
+      "Yes. Every ad account, analytics property, pixel, and creative asset stays under your company's own account, with ad spend billed separately from agency fees.",
     relatedServiceSlug: "digital-marketing",
   },
   {

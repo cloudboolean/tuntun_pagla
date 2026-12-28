@@ -66,25 +66,14 @@ export function TechSpecsSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <Eyebrow label="Small Details. Thought Through." />
+              <Eyebrow label="Technical Stack" />
               <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
-                Considered stack.
-                <br />
-                Capable inside.
+                Proven tools your team can own.
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
-                Grouped by business outcome—built on proven technologies your own engineers can
-                audit, hire for, and extend cleanly.
+                Standard, well-supported technologies your own engineers can audit, hire for, and
+                extend cleanly.
               </p>
-            </div>
-
-            <div className="mt-10 border-t border-[var(--line)] pt-4 lg:mt-0">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)]">
-                Engineering Standards
-              </div>
-              <div className="mt-0.5 text-xs text-[var(--quiet)]">
-                Verified across 20+ production client engagements
-              </div>
             </div>
           </div>
 

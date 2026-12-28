@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -52,6 +52,9 @@ export function ContactPage() {
                       Office Address
                     </dt>
                     <dd className="mt-0.5 text-[var(--ink)]">{SITE_CONFIG.address.full}</dd>
+                    <dd className="mt-0.5 text-[11px] text-[var(--quiet)]">
+                      Map code: {SITE_CONFIG.address.short}
+                    </dd>
                   </div>
 
                   <div className="relative pl-7">
@@ -83,21 +86,6 @@ export function ContactPage() {
                       </a>
                     </dd>
                   </div>
-
-                  <div className="relative pl-7">
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--quiet)]">
-                      <Globe aria-hidden="true" className="absolute left-0 top-0.5 h-4 w-4 text-[var(--signal-text)]" />
-                      Website
-                    </dt>
-                    <dd className="mt-0.5">
-                      <a
-                        href={import.meta.env.BASE_URL}
-                        className="font-semibold text-[var(--ink)] hover:underline"
-                      >
-                        cloudboolean.com
-                      </a>
-                    </dd>
-                  </div>
                 </dl>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-5 text-xs font-medium text-[var(--ink)]">
@@ -110,23 +98,7 @@ export function ContactPage() {
                     <span>Mutual NDA on request</span>
                   </div>
                 </div>
-              </div>
 
-              <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)]">
-                      Studio location
-                    </span>
-                    <div className="mt-1.5 text-sm font-semibold text-[var(--ink)]">
-                      {SITE_CONFIG.address.full}
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--quiet)]">
-                      Map code: {SITE_CONFIG.address.short}
-                    </p>
-                  </div>
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-text)]" />
-                </div>
                 <div className="mt-5 border-t border-[var(--line)] pt-4">
                   <ActionButton
                     href={SITE_CONFIG.address.mapUrl}

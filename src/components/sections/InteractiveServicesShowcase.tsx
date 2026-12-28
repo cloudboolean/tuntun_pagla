@@ -78,15 +78,12 @@ export function InteractiveServicesShowcase() {
     >
       {/* Left Column — Service Selector List */}
       <div className="lg:col-span-5">
-        <Eyebrow label="Eight Capabilities" dot />
+        <Eyebrow label="Services" dot />
         <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
-          Your product.
-          <br />
-          The bigger picture.
+          Eight practices, one team.
         </h2>
         <p className="mt-4 max-w-sm text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
-          Select any practice below to preview deliverables, timeline, and delivery workflow inside
-          the interactive console — or open its dedicated specification page.
+          Select any practice to preview typical timelines, deliverables, and live UI modules.
         </p>
 
         {/* Interactive Numbered Practice Selector */}
@@ -213,7 +210,7 @@ export function InteractiveServicesShowcase() {
             to="/services/"
             className="flex items-center justify-between text-[13px] font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
           >
-            <span>Explore all {SERVICES.length} dedicated service pages</span>
+            <span>View all {SERVICES.length} services</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -267,7 +264,7 @@ export function InteractiveServicesShowcase() {
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--signal-text)]" />
                   </div>
                   <div className="mt-2.5 flex items-center justify-between text-[10px] font-medium text-[var(--quiet)]">
-                    <span>Delivery timeline</span>
+                    <span>Roadmap</span>
                     <span>{active.workflow.length} phases: Discovery → Launch</span>
                   </div>
                   <div

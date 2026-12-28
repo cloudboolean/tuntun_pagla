@@ -23,7 +23,7 @@ export function CaseStudyCard({ study, heading: Heading = "h3", priority = false
             <picture>
               <source
                 srcSet={casePhotoSources(study.image)}
-                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 94vw"
+                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 86vw"
                 type="image/webp"
               />
               <img

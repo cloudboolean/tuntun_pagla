@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { SERVICES } from "@/data/services";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { loadGsap, prefersReducedMotion } from "@/lib/gsap";
 
 interface RouteLabel {
   eyebrow: string;
@@ -166,79 +166,84 @@ export function CurvedRouteTransition() {
       return;
     }
 
-    ensureGsapRegistered();
+    loadGsap()
+      .then(({ gsap, ScrollTrigger }) => {
+        // Prepare the newly arrived page to glide gently upward into focus as the veil lifts
+        if (incomingMain) {
+          gsap.set(incomingMain, { y: 20, opacity: 0.78, scale: 0.992, force3D: true });
+        }
 
-    // Prepare the newly arrived page to glide gently upward into focus as the veil lifts
-    if (incomingMain) {
-      gsap.set(incomingMain, { y: 20, opacity: 0.78, scale: 0.992, force3D: true });
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(veil, { visibility: "hidden", yPercent: 108, force3D: true });
-        if (topCurveRef.current) gsap.set(topCurveRef.current, { scaleY: 1, force3D: true });
-        if (bottomCurve) gsap.set(bottomCurve, { scaleY: 0, force3D: true });
-        if (incomingMain) gsap.set(incomingMain, { clearProps: "transform,opacity" });
-        phaseRef.current = "idle";
-        window.requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
+        const tl = gsap.timeline({
+          onComplete: () => {
+            gsap.set(veil, { visibility: "hidden", yPercent: 108, force3D: true });
+            if (topCurveRef.current) gsap.set(topCurveRef.current, { scaleY: 1, force3D: true });
+            if (bottomCurve) gsap.set(bottomCurve, { scaleY: 0, force3D: true });
+            if (incomingMain) gsap.set(incomingMain, { clearProps: "transform,opacity" });
+            phaseRef.current = "idle";
+            window.requestAnimationFrame(() => {
+              ScrollTrigger.refresh();
+            });
+          },
         });
-      },
-    });
 
-    if (labelWrap) {
-      tl.to(
-        labelWrap,
-        {
-          y: -18,
-          opacity: 0,
-          duration: 0.18,
-          ease: "power2.in",
-          force3D: true,
-        },
-        0
-      );
-    }
+        if (labelWrap) {
+          tl.to(
+            labelWrap,
+            {
+              y: -18,
+              opacity: 0,
+              duration: 0.18,
+              ease: "power2.in",
+              force3D: true,
+            },
+            0
+          );
+        }
 
-    if (bottomCurve) {
-      tl.fromTo(
-        bottomCurve,
-        { scaleY: 0, force3D: true },
-        {
-          scaleY: 1,
-          duration: 0.22,
-          ease: "power2.out",
-          force3D: true,
-        },
-        0.04
-      );
-    }
+        if (bottomCurve) {
+          tl.fromTo(
+            bottomCurve,
+            { scaleY: 0, force3D: true },
+            {
+              scaleY: 1,
+              duration: 0.22,
+              ease: "power2.out",
+              force3D: true,
+            },
+            0.04
+          );
+        }
 
-    tl.to(
-      veil,
-      {
-        yPercent: -115,
-        duration: 0.42,
-        ease: "power4.inOut",
-        force3D: true,
-      },
-      0.06
-    );
+        tl.to(
+          veil,
+          {
+            yPercent: -115,
+            duration: 0.42,
+            ease: "power4.inOut",
+            force3D: true,
+          },
+          0.06
+        );
 
-    if (incomingMain) {
-      tl.to(
-        incomingMain,
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.4,
-          ease: "power3.out",
-          force3D: true,
-        },
-        0.14
-      );
-    }
+        if (incomingMain) {
+          tl.to(
+            incomingMain,
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.4,
+              ease: "power3.out",
+              force3D: true,
+            },
+            0.14
+          );
+        }
+      })
+      .catch(() => {
+        veil.style.visibility = "hidden";
+        phaseRef.current = "idle";
+      });
   }, [clearTimers]);
 
   // Trigger veil lift once React Router commits the incoming route
@@ -253,15 +258,6 @@ export function CurvedRouteTransition() {
   // Global document capture interceptor for internal cross-page navigation
   useEffect(() => {
     if (typeof window === "undefined") return;
-    ensureGsapRegistered();
-
-    // Ensure initial off-screen hidden state cleanly
-    if (veilRef.current) {
-      gsap.set(veilRef.current, { visibility: "hidden", yPercent: 108 });
-    }
-    if (bottomCurveRef.current) {
-      gsap.set(bottomCurveRef.current, { scaleY: 0 });
-    }
 
     const handleClick = (event: MouseEvent) => {
       if (
@@ -332,79 +328,86 @@ export function CurvedRouteTransition() {
       phaseRef.current = "entering";
       clearTimers();
 
-      gsap.set(veil, { visibility: "visible", yPercent: 108 });
-      if (topCurve) gsap.set(topCurve, { scaleY: 1 });
-      if (bottomCurve) gsap.set(bottomCurve, { scaleY: 0 });
-      if (labelWrap) gsap.set(labelWrap, { y: 20, opacity: 0 });
+      loadGsap()
+        .then(({ gsap }) => {
+          gsap.set(veil, { visibility: "visible", yPercent: 108 });
+          if (topCurve) gsap.set(topCurve, { scaleY: 1 });
+          if (bottomCurve) gsap.set(bottomCurve, { scaleY: 0 });
+          if (labelWrap) gsap.set(labelWrap, { y: 20, opacity: 0 });
 
-      const enterTl = gsap.timeline({
-        onComplete: () => {
-          phaseRef.current = "holding";
+          const enterTl = gsap.timeline({
+            onComplete: () => {
+              phaseRef.current = "holding";
+              const outgoingMain = document.getElementById("main-content");
+              if (outgoingMain) gsap.set(outgoingMain, { clearProps: "transform,opacity" });
+              navigate(destPath);
+              // Safety release in case a redirect keeps pathname unchanged
+              safetyTimerRef.current = window.setTimeout(() => {
+                if (phaseRef.current === "holding") {
+                  playExit();
+                }
+              }, 750);
+            },
+          });
+
+          // Gently recede the outgoing page in depth while the curved veil sweeps over it
           const outgoingMain = document.getElementById("main-content");
-          if (outgoingMain) gsap.set(outgoingMain, { clearProps: "transform,opacity" });
+          if (outgoingMain) {
+            enterTl.to(
+              outgoingMain,
+              {
+                scale: 0.98,
+                opacity: 0.76,
+                duration: 0.3,
+                ease: "power3.inOut",
+                force3D: true,
+              },
+              0
+            );
+          }
+
+          enterTl.to(
+            veil,
+            {
+              yPercent: 0,
+              duration: 0.34,
+              ease: "power4.inOut",
+              force3D: true,
+            },
+            0
+          );
+
+          if (topCurve) {
+            enterTl.to(
+              topCurve,
+              {
+                scaleY: 0,
+                duration: 0.26,
+                ease: "power3.out",
+                force3D: true,
+              },
+              0.1
+            );
+          }
+
+          if (labelWrap) {
+            enterTl.to(
+              labelWrap,
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.24,
+                ease: "power3.out",
+                force3D: true,
+              },
+              0.12
+            );
+          }
+        })
+        .catch(() => {
+          phaseRef.current = "idle";
           navigate(destPath);
-          // Safety release in case a redirect keeps pathname unchanged
-          safetyTimerRef.current = window.setTimeout(() => {
-            if (phaseRef.current === "holding") {
-              playExit();
-            }
-          }, 750);
-        },
-      });
-
-      // Gently recede the outgoing page in depth while the curved veil sweeps over it
-      const outgoingMain = document.getElementById("main-content");
-      if (outgoingMain) {
-        enterTl.to(
-          outgoingMain,
-          {
-            scale: 0.98,
-            opacity: 0.76,
-            duration: 0.3,
-            ease: "power3.inOut",
-            force3D: true,
-          },
-          0
-        );
-      }
-
-      enterTl.to(
-        veil,
-        {
-          yPercent: 0,
-          duration: 0.34,
-          ease: "power4.inOut",
-          force3D: true,
-        },
-        0
-      );
-
-      if (topCurve) {
-        enterTl.to(
-          topCurve,
-          {
-            scaleY: 0,
-            duration: 0.26,
-            ease: "power3.out",
-            force3D: true,
-          },
-          0.1
-        );
-      }
-
-      if (labelWrap) {
-        enterTl.to(
-          labelWrap,
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.24,
-            ease: "power3.out",
-            force3D: true,
-          },
-          0.12
-        );
-      }
+        });
     };
 
     const handleHoverPreload = (event: MouseEvent) => {

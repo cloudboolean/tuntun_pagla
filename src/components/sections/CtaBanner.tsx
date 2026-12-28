@@ -4,12 +4,14 @@ import { Magnet } from "@/components/motion/Magnet";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 interface CtaBannerProps {
   title?: string;
   description?: string;
   servicePreselect?: string;
+  projectPreselect?: string;
 }
 
 /**
@@ -21,7 +23,9 @@ export function CtaBanner({
   title = "Make room for better software.",
   description = "Request a 30-minute discovery call. We reply within one business day and send a written proposal within 48 hours after the call.",
   servicePreselect,
+  projectPreselect,
 }: CtaBannerProps) {
+  const idleReady = useIdleReady();
   const wrapRef = useRef<HTMLDivElement>(null);
   const archRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -29,13 +33,16 @@ export function CtaBanner({
   const innerRingRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const target = servicePreselect
-    ? `/contact/?service=${encodeURIComponent(servicePreselect)}&call=1#inquiry-form`
-    : "/contact/?call=1#inquiry-form";
+  const queryParams = new URLSearchParams();
+  if (servicePreselect) queryParams.set("service", servicePreselect);
+  if (projectPreselect) queryParams.set("project", projectPreselect);
+  queryParams.set("call", "1");
+  const target = `/contact/?${queryParams.toString()}#inquiry-form`;
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  const titleWords = title.split(" ");
+
+  useDeferredGsap(
+    (gsap) => {
       if (prefersReducedMotion()) return;
 
       // Soft curved horizon gently flattens and glows brighter as you scroll in
@@ -116,32 +123,32 @@ export function CtaBanner({
       }
 
       if (headingRef.current) {
-        const split = SplitText.create(headingRef.current, {
-          type: "words",
-          wordsClass: "inline-block",
-          reduceWhiteSpace: false,
-        });
-        gsap.from(split.words, {
-          y: 20,
-          opacity: 0,
-          duration: 0.62,
-          stagger: 0.055,
-          ease: "power3.out",
-          force3D: true,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: headingRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        });
+        const words = headingRef.current.querySelectorAll(".cb-cta-word");
+        if (words.length) {
+          gsap.from(words, {
+            y: 20,
+            opacity: 0,
+            duration: 0.62,
+            stagger: 0.055,
+            ease: "power3.out",
+            force3D: true,
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: headingRef.current,
+              start: "top 90%",
+              once: true,
+            },
+          });
+        }
       }
     },
-    { scope: wrapRef, dependencies: [title] }
+    wrapRef,
+    idleReady,
+    [title]
   );
 
   return (
-    <div ref={wrapRef} className="relative overflow-x-clip bg-[var(--paper)] pt-14 sm:pt-20">
+    <div ref={wrapRef} className="cb-defer-section relative overflow-x-clip bg-[var(--paper)] pt-14 sm:pt-20">
       {/* =====================================================================
           GLOWING EDGE: Soft curved Cobalt atmospheric horizon melting light -> dark
          ===================================================================== */}
@@ -206,7 +213,12 @@ export function CtaBanner({
             ref={headingRef}
             className="font-display mt-5 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-[var(--dark-ink)] sm:text-6xl lg:text-[80px]"
           >
-            {title}
+            {titleWords.map((word, idx) => (
+              <span key={`${word}-${idx}`}>
+                <span className="cb-cta-word inline-block">{word}</span>
+                {idx < titleWords.length - 1 ? " " : ""}
+              </span>
+            ))}
           </h2>
 
           <div className="mt-8 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

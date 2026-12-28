@@ -23,7 +23,7 @@ export default defineConfig(({ isSsrBuild }) => {
           manualChunks: {
             react: ["react", "react-dom", "react-dom/client", "react-router-dom"],
             motion: ["motion"],
-            gsap: ["gsap", "@gsap/react"],
+            gsap: ["gsap", "gsap/ScrollTrigger"],
             icons: ["lucide-react"],
           },
         },

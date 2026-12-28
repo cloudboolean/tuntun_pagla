@@ -1,9 +1,10 @@
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { useIdleReady } from "@/hooks/useIdleReady";
 import { trackEvent } from "@/utils/analytics";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 import { FOOTER_QUICK_LINKS, SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -53,34 +54,35 @@ function SocialIcon({ label }: { label: string }): ReactNode {
 
 export function Footer() {
   const hydrated = useHydrated();
+  const idleReady = useIdleReady();
   const footerRef = useRef<HTMLElement>(null);
   const footerInnerRef = useRef<HTMLDivElement>(null);
-  const watermarkRef = useRef<HTMLParagraphElement>(null);
+  const watermarkRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
   const [subscribed, setSubscribed] = useState(false);
   const [pagesOpen, setPagesOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       if (prefersReducedMotion() || !footerRef.current) return;
 
       if (footerInnerRef.current) {
         gsap.fromTo(
           footerInnerRef.current,
-          { y: -32, scale: 0.975, opacity: 0.62 },
+          { y: -28, scale: 0.98, opacity: 0.7, force3D: true },
           {
             y: 0,
             scale: 1,
             opacity: 1,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: footerRef.current,
               start: "top bottom",
               end: "bottom bottom",
-              scrub: 0.65,
+              scrub: 0.4,
             },
           }
         );
@@ -89,23 +91,25 @@ export function Footer() {
       if (watermarkRef.current) {
         gsap.fromTo(
           watermarkRef.current,
-          { yPercent: 28, scale: 0.94, opacity: 0.35 },
+          { yPercent: 24, scale: 0.95, opacity: 0.35, force3D: true },
           {
             yPercent: 0,
             scale: 1,
             opacity: 1,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: footerRef.current,
               start: "top bottom",
               end: "bottom bottom",
-              scrub: 0.7,
+              scrub: 0.45,
             },
           }
         );
       }
     },
-    { scope: footerRef }
+    footerRef,
+    idleReady
   );
 
   const handleSubscribe = (e: FormEvent) => {
@@ -305,14 +309,14 @@ export function Footer() {
                   aria-label="Newsletter email"
                   aria-invalid={Boolean(emailError)}
                   aria-describedby={emailError ? "footer-newsletter-error" : undefined}
-                  className={`min-h-[46px] min-w-0 flex-1 rounded-[3px] border bg-[var(--paper-card)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none ${
+                  className={`min-h-[42px] min-w-0 flex-1 rounded-[3px] border bg-[var(--paper-card)] px-3 py-2 text-base text-[var(--ink)] placeholder:text-[var(--quiet)] focus:border-[var(--ink)] focus:outline-none sm:text-[13px] ${
                     emailError ? "border-[var(--error)]" : "border-[var(--line-strong)]"
                   }`}
                 />
                 <button
                   type="submit"
                   disabled={subscribed}
-                  className="aura-btn aura-btn-dark min-h-[46px] shrink-0 px-4 py-2.5 text-sm disabled:cursor-default disabled:opacity-70"
+                  className="aura-btn aura-btn-dark min-h-[42px] shrink-0 px-3.5 py-2 text-xs disabled:cursor-default disabled:opacity-70"
                 >
                   {subscribed ? "Joined" : "Join"}
                 </button>
@@ -349,17 +353,40 @@ export function Footer() {
           </div>
         </div>
 
-        {/* MaxiBestOf / Details.so editorial architectural brand strip */}
+        {/* Editorial architectural brand watermark strip (rendered as decorative SVG to satisfy WCAG contrast) */}
         <div
           aria-hidden="true"
           className="mt-4 select-none overflow-hidden border-t border-[var(--line)] pt-3 text-center"
         >
-          <p
+          <div
             ref={watermarkRef}
-            className="font-display text-[clamp(32px,8vw,98px)] font-semibold leading-[0.92] tracking-[-0.05em] text-[var(--ink)]/[0.065] transition-colors duration-500 will-change-transform hover:text-[var(--brand)]/[0.12]"
+            className="mx-auto max-w-[920px] text-[var(--ink)]/[0.065] transition-colors duration-500 will-change-transform hover:text-[var(--brand)]/[0.12]"
           >
-            CloudBoolean<sup className="ml-0.5 align-super text-[0.26em] font-medium">™</sup>
-          </p>
+            <svg
+              viewBox="0 0 920 118"
+              role="presentation"
+              aria-hidden="true"
+              className="h-auto w-full"
+            >
+              <text
+                x="460"
+                y="94"
+                textAnchor="middle"
+                fill="currentColor"
+                style={{
+                  fontFamily: '"Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif',
+                  fontSize: "102px",
+                  fontWeight: 600,
+                  letterSpacing: "-0.05em",
+                }}
+              >
+                CloudBoolean
+                <tspan dy="-42" dx="4" style={{ fontSize: "28px", fontWeight: 500, letterSpacing: "0" }}>
+                  ™
+                </tspan>
+              </text>
+            </svg>
+          </div>
         </div>
       </div>
     </footer>

@@ -2,7 +2,6 @@ import { useEffect, useMemo } from "react";
 import { useNavigationType } from "react-router-dom";
 import { useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { CaseStudyCard } from "@/components/cards/CaseStudyCard";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs, type TabOption } from "@/components/motion/SlidingTabs";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
@@ -115,25 +114,24 @@ export function WorkPage() {
 
       <SectionWrapper className="pt-8 sm:pt-12">
         <Container>
-          <RevealGroup immediate key={category} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div key={category} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleStudies.map((study, index) => (
-              <RevealItem key={study.slug}>
-                <div
-                  data-case-slug={study.slug}
-                  className="h-full"
-                  onClick={() => {
-                    try {
-                      sessionStorage.setItem(LAST_CASE_FOCUS_KEY, study.slug);
-                    } catch {
-                      // Ignore storage errors
-                    }
-                  }}
-                >
-                  <CaseStudyCard study={study} heading="h2" priority={index === 0} />
-                </div>
-              </RevealItem>
+              <div
+                key={study.slug}
+                data-case-slug={study.slug}
+                className="h-full"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem(LAST_CASE_FOCUS_KEY, study.slug);
+                  } catch {
+                    // Ignore storage errors
+                  }
+                }}
+              >
+                <CaseStudyCard study={study} heading="h2" priority={index === 0} />
+              </div>
             ))}
-          </RevealGroup>
+          </div>
         </Container>
       </SectionWrapper>
 

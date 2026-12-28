@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUpRight, Clock } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { isHeroRevealPlaying } from "@/components/motion/HeroRevealPreloader";
 import { InteractiveBlueprintField } from "@/components/motion/InteractiveBlueprintField";
 import { Magnet } from "@/components/motion/Magnet";
 import { RotatingBlurText, TextShimmer } from "@/components/motion/MotionPrimitives";
@@ -13,7 +12,8 @@ import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { Container } from "@/components/ui/Container";
 import { SITE_CONFIG } from "@/data/site";
 import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 import { logoSources } from "@/utils/responsiveImages";
 
 const HERO_ROTATING_OUTCOMES = [
@@ -24,128 +24,20 @@ const HERO_ROTATING_OUTCOMES = [
 ] as const;
 
 export function HeroSection() {
+  const idleReady = useIdleReady();
   const heroRef = useRef<HTMLElement>(null);
-  const eyebrowRef = useRef<HTMLDivElement>(null);
-  const headlineLine1Ref = useRef<HTMLSpanElement>(null);
-  const headlineLine2Ref = useRef<HTMLSpanElement>(null);
-  const summaryRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const noteRef = useRef<HTMLDivElement>(null);
-  const deckRef = useRef<HTMLDivElement>(null);
   const portalWrapRef = useRef<HTMLDivElement>(null);
   const portalStageRef = useRef<HTMLDivElement>(null);
   const proofGridRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  // Defer below-the-fold GSAP/ScrollTrigger import & registration until user interaction / idle
+  useDeferredGsap(
+    (gsap) => {
       if (prefersReducedMotion()) return;
-
-      // Sync entrance slightly behind initial Minimal Hero Reveal preloader if active
-      const initialDelay = isHeroRevealPlaying() ? 0.42 : 0;
-      const tl = gsap.timeline({ delay: initialDelay, defaults: { ease: "power3.out" } });
-
-      if (eyebrowRef.current) {
-        tl.from(eyebrowRef.current, {
-          y: 12,
-          opacity: 0,
-          duration: 0.45,
-          clearProps: "transform,opacity",
-        });
-      }
-
-      if (headlineLine1Ref.current) {
-        const split = SplitText.create(headlineLine1Ref.current, {
-          type: "words",
-          wordsClass: "inline-block",
-          reduceWhiteSpace: false,
-        });
-        tl.from(
-          split.words,
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.56,
-            stagger: 0.055,
-            force3D: true,
-            clearProps: "transform,opacity",
-          },
-          "-=0.25"
-        );
-      }
-
-      if (headlineLine2Ref.current) {
-        tl.from(
-          headlineLine2Ref.current,
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.56,
-            force3D: true,
-            clearProps: "transform,opacity",
-          },
-          "-=0.42"
-        );
-      }
-
-      if (summaryRef.current) {
-        tl.from(
-          summaryRef.current,
-          {
-            y: 14,
-            opacity: 0,
-            duration: 0.5,
-            clearProps: "transform,opacity",
-          },
-          "-=0.38"
-        );
-      }
-
-      if (ctaRef.current) {
-        tl.from(
-          ctaRef.current.children,
-          {
-            y: 12,
-            opacity: 0,
-            duration: 0.46,
-            stagger: 0.08,
-            clearProps: "transform,opacity",
-          },
-          "-=0.34"
-        );
-      }
-
-      if (noteRef.current) {
-        tl.from(
-          noteRef.current,
-          {
-            y: 8,
-            opacity: 0,
-            duration: 0.4,
-            clearProps: "transform,opacity",
-          },
-          "-=0.28"
-        );
-      }
-
-      if (deckRef.current) {
-        tl.from(
-          deckRef.current,
-          {
-            y: 20,
-            opacity: 0,
-            scale: 0.975,
-            duration: 0.72,
-            clearProps: "transform,opacity",
-          },
-          "-=0.58"
-        );
-      }
 
       if (portalWrapRef.current && portalStageRef.current) {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 768px)", () => {
-          // Pure GPU compositor depth glide on entry (no per-frame clip-path raster thrash)
           gsap.fromTo(
             portalStageRef.current,
             {
@@ -169,7 +61,6 @@ export function HeroSection() {
             }
           );
 
-          // Gentle depth recede on exit as the next section approaches
           gsap.fromTo(
             portalStageRef.current,
             {
@@ -201,6 +92,7 @@ export function HeroSection() {
             duration: 0.55,
             stagger: 0.075,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: proofGridRef.current,
@@ -211,7 +103,8 @@ export function HeroSection() {
         }
       }
     },
-    { scope: heroRef }
+    heroRef,
+    idleReady
   );
 
   return (
@@ -224,12 +117,12 @@ export function HeroSection() {
         <InteractiveBlueprintField />
 
         {/* Main Split Editorial & Interactive Real-Product Showcase */}
-        <div className="relative z-10 my-auto w-full py-8 sm:py-10 lg:py-12">
+        <div className="relative z-10 my-auto w-full py-4 sm:py-9 lg:py-11">
           <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+            <div className="grid items-center gap-6 sm:gap-9 lg:grid-cols-12 lg:gap-10 xl:gap-14">
               {/* Left Column: High-Impact Editorial Pitch */}
               <div className="lg:col-span-6">
-                <div ref={eyebrowRef}>
+                <div>
                   <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em]">
                     <span
                       aria-hidden="true"
@@ -239,39 +132,33 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <h1 className="font-display mt-4 text-[32px] font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] min-[375px]:text-[36px] min-[430px]:text-[42px] sm:text-[56px] xl:text-[68px]">
-                  <span ref={headlineLine1Ref} className="block text-[var(--ink)]">
+                <h1 className="font-display mt-3 text-[27px] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--ink)] min-[360px]:text-[32px] min-[400px]:text-[36px] sm:mt-4 sm:text-[48px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
+                  <span className="block text-[var(--ink)]">
                     Custom software.
                   </span>{" "}
-                  <span ref={headlineLine2Ref} className="block text-[var(--brand)]">
+                  <span className="block text-[var(--brand-dark)]">
                     <RotatingBlurText
                       phrases={HERO_ROTATING_OUTCOMES}
-                      intervalMs={3200}
+                      intervalMs={3400}
                     />
                   </span>
                 </h1>
 
-                <p
-                  ref={summaryRef}
-                  className="mt-5 max-w-[520px] text-[15px] leading-[1.72] text-[var(--quiet)] sm:text-[16.5px]"
-                >
+                <p className="mt-3 max-w-[520px] text-[14px] leading-[1.65] text-[var(--quiet)] sm:mt-5 sm:text-[16.5px] sm:leading-[1.72]">
                   We create intelligent software, deliver reliable cloud solutions, and drive
                   meaningful digital growth — helping businesses simplify operations, connect
                   seamlessly, and reach more customers.
                 </p>
 
-                <div
-                  ref={ctaRef}
-                  className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
-                >
+                <div className="mt-5 grid grid-cols-1 gap-2.5 min-[350px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                   <Magnet strength={5} className="w-full sm:w-auto">
                     <ActionButton
                       to="/contact/#inquiry-form"
                       size="lg"
-                      className="w-full sm:w-auto"
+                      className="w-full whitespace-nowrap !px-4 text-[13px] sm:w-auto sm:!px-6 sm:text-[13.5px]"
                     >
                       <span>Start a Project</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
                     </ActionButton>
                   </Magnet>
 
@@ -280,18 +167,15 @@ export function HeroSection() {
                       to="/work/"
                       variant="secondary"
                       size="lg"
-                      className="w-full sm:w-auto"
+                      className="w-full whitespace-nowrap !px-4 text-[13px] sm:w-auto sm:!px-6 sm:text-[13.5px]"
                     >
                       <span>See our work</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
                     </ActionButton>
                   </Magnet>
                 </div>
 
-                <div
-                  ref={noteRef}
-                  className="mt-5 flex flex-wrap items-center text-xs text-[var(--quiet)]"
-                >
+                <div className="mt-3.5 flex flex-wrap items-center text-xs text-[var(--quiet)] sm:mt-5">
                   <span className="inline-flex items-center gap-1.5 font-medium">
                     <Clock className="h-3.5 w-3.5 text-[var(--ink-soft)]" aria-hidden="true" />
                     <span>We reply within one business day.</span>
@@ -300,7 +184,7 @@ export function HeroSection() {
               </div>
 
               {/* Right Column: Authentic Shipped Product Snapshot Switcher */}
-              <div ref={deckRef} className="lg:col-span-6">
+              <div className="lg:col-span-6">
                 <HeroProductDeck />
               </div>
             </div>
@@ -325,7 +209,7 @@ export function HeroSection() {
             <div className="hero-marquee-track items-center py-0.5">
               {/* Track Half A (2 passes so wide/4K monitors stay edge-to-edge seamless) */}
               <div className="flex shrink-0 items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5">
-                {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+                {NORMAL_TESTIMONIAL_AUTHORS.map((client, idx) => {
                   const dest = getClientDestination(client.id);
                   return (
                     <Link
@@ -341,7 +225,8 @@ export function HeroSection() {
                         sizes="(min-width: 640px) 118px, 98px"
                         width={800}
                         height={440}
-                        loading="eager"
+                        loading={idx < 4 ? "eager" : "lazy"}
+                        decoding="async"
                         alt={`${client.company} logo`}
                         className="h-full w-full object-cover"
                       />
@@ -356,7 +241,7 @@ export function HeroSection() {
                       to={dest.to}
                       tabIndex={-1}
                       aria-hidden="true"
-                      className="logo-plate group relative flex h-[54px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--logo-border)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_8px_18px_-8px_rgba(37,99,235,0.35)] sm:h-[64px]"
+                      className="hero-marquee-duplicate logo-plate group relative flex h-[54px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--logo-border)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_8px_18px_-8px_rgba(37,99,235,0.35)] sm:h-[64px]"
                     >
                       <img
                         src={client.logo}
@@ -365,6 +250,7 @@ export function HeroSection() {
                         width={800}
                         height={440}
                         loading="lazy"
+                        decoding="async"
                         alt=""
                         className="h-full w-full object-cover"
                       />
@@ -411,7 +297,7 @@ export function HeroSection() {
       {/* =====================================================================
           SCREEN 2: PORTAL WRAP & UNFOLD CONTINUOUS "HOW WE WORK" STAGE
          ===================================================================== */}
-      <div ref={portalWrapRef} className="relative w-full overflow-x-clip bg-[var(--paper)]">
+      <div ref={portalWrapRef} className="cb-defer-explainer relative w-full overflow-x-clip bg-[var(--paper)]">
         <div ref={portalStageRef} className="will-change-transform">
           <TechnologyExplainerStage />
         </div>
@@ -429,9 +315,9 @@ export function HeroSection() {
               <span>Your stack, at a glance</span>
             </div>
             <div className="mt-2.5 flex items-baseline gap-2.5">
-              <span className="font-display inline-flex items-baseline rounded-md border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-2.5 py-0.5 text-2xl font-semibold leading-none tracking-[-0.03em] text-[var(--brand)] sm:text-[26px]">
+              <span className="font-display inline-flex items-baseline rounded-md border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-2.5 py-0.5 text-2xl font-semibold leading-none tracking-[-0.03em] text-[var(--brand-dark)] sm:text-[26px]">
                 <AnimatedMetric value="99.9" duration={0.95} />
-                <span className="ml-0.5 font-sans text-xs font-semibold tracking-normal text-[var(--brand)]">
+                <span className="ml-0.5 font-sans text-xs font-semibold tracking-normal text-[var(--brand-dark)]">
                   %
                 </span>
               </span>
@@ -491,7 +377,7 @@ export function HeroSection() {
               href="#pillars"
               className="group flex h-full flex-col justify-between px-5 py-4 sm:px-7 sm:py-5"
             >
-              <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">
+              <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)]">
                 <span>Core capabilities</span>
                 <ArrowDown
                   className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"

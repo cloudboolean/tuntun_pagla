@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers, Maximize2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
-import { useEffect, useState } from "react";
+import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
+import { useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs } from "@/components/motion/SlidingTabs";
@@ -26,15 +28,16 @@ export function CaseStudyDetailPage() {
   const study = slug ? getCaseStudyBySlug(slug) : undefined;
   const [compareView, setCompareView] = useState<CompareView>("both");
   const [snapshotZoomOpen, setSnapshotZoomOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeZoom = useCallback(() => setSnapshotZoomOpen(false), []);
 
-  useEffect(() => {
-    if (!snapshotZoomOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSnapshotZoomOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [snapshotZoomOpen]);
+  useAccessibleDialog({
+    open: snapshotZoomOpen,
+    onClose: closeZoom,
+    dialogRef,
+    initialFocusRef: closeBtnRef,
+  });
 
   if (!study) {
     return <NotFoundPage />;
@@ -66,8 +69,8 @@ export function CaseStudyDetailPage() {
                 <ActionButton
                   to={
                     relatedService
-                      ? `/contact/?service=${encodeURIComponent(relatedService.title)}`
-                      : "/contact/"
+                      ? `/contact/?service=${encodeURIComponent(relatedService.title)}&project=${encodeURIComponent(study.title)}#inquiry-form`
+                      : `/contact/?project=${encodeURIComponent(study.title)}#inquiry-form`
                   }
                   size="lg"
                   className="w-full sm:w-auto"
@@ -132,51 +135,58 @@ export function CaseStudyDetailPage() {
             </button>
           </Reveal>
 
-          <AnimatePresence>
-            {snapshotZoomOpen && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setSnapshotZoomOpen(false)}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md sm:p-8"
-                role="dialog"
-                aria-modal="true"
-                aria-label={`${study.title} fullscreen snapshot`}
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#0f172a] shadow-2xl"
-                >
-                  <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-                    <span className="font-display text-sm font-medium text-white sm:text-base">
-                      {study.title} — {study.outcomeMetric} {study.outcomeLabel}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSnapshotZoomOpen(false)}
-                      aria-label="Close fullscreen snapshot"
-                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white hover:bg-white/20"
+          {typeof document !== "undefined" &&
+            createPortal(
+              <AnimatePresence>
+                {snapshotZoomOpen && (
+                  <motion.div
+                    ref={dialogRef}
+                    tabIndex={-1}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={closeZoom}
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md sm:p-8"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`${study.title} fullscreen snapshot`}
+                  >
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      onClick={(e) => e.stopPropagation()}
+                      className="relative max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0f172a] shadow-2xl"
                     >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                  <div className="bg-slate-950 p-2 sm:p-4">
-                    <img
-                      src={study.image}
-                      alt={study.imageAlt}
-                      className="max-h-[78vh] w-full rounded-xl object-contain"
-                    />
-                  </div>
-                </motion.div>
-              </motion.div>
+                      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+                        <span className="font-display text-sm font-medium text-white sm:text-base">
+                          {study.title} — {study.outcomeMetric} {study.outcomeLabel}
+                        </span>
+                        <button
+                          ref={closeBtnRef}
+                          type="button"
+                          onClick={closeZoom}
+                          aria-label="Close fullscreen snapshot"
+                          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <div className="bg-slate-950 p-2 sm:p-4">
+                        <img
+                          src={study.image}
+                          alt={study.imageAlt}
+                          className="max-h-[78vh] w-full rounded-xl object-contain"
+                        />
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>,
+              document.body
             )}
-          </AnimatePresence>
         </Container>
       </section>
 
@@ -370,6 +380,7 @@ export function CaseStudyDetailPage() {
       <CtaBanner
         title={`Need a similar ${study.category} outcome?`}
         servicePreselect={relatedService?.title}
+        projectPreselect={study.title}
       />
     </article>
   );

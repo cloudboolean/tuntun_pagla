@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { prefersReducedMotion } from "@/lib/gsap";
 
 /* ==========================================================================
-   1. MOTION PRIMITIVES: TextEffect (Per-Word / Per-Char Smooth Blur Reveal)
+   1. MOTION PRIMITIVES: TextEffect (Per-Word Smooth Mask Reveal)
    ========================================================================== */
 interface TextEffectProps {
   children: string;
@@ -22,19 +23,22 @@ export function TextEffect({
   stagger = 0.035,
   as = "p",
 }: TextEffectProps) {
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reduced = hydrated && Boolean(prefersReduced);
   const segments = per === "char" ? children.split("") : children.split(/(\s+)/);
   const MotionTag = motion[as];
 
   return (
     <MotionTag
-      initial="hidden"
+      initial={hydrated && !reduced ? "hidden" : false}
       animate="visible"
       variants={{
         hidden: {},
         visible: {
           transition: {
-            delayChildren: delay,
-            staggerChildren: stagger,
+            delayChildren: reduced ? 0 : delay,
+            staggerChildren: reduced ? 0 : stagger,
           },
         },
       }}
@@ -52,7 +56,7 @@ export function TextEffect({
               visible: {
                 opacity: 1,
                 y: 0,
-                transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                transition: { duration: reduced ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] },
               },
             }}
             className="inline-block will-change-transform"
@@ -66,7 +70,7 @@ export function TextEffect({
 }
 
 /* ==========================================================================
-   2. MOTION PRIMITIVES: TextShimmer (Subtle Luminous Editorial Glint)
+   2. MOTION PRIMITIVES: TextShimmer (High-Contrast Editorial Glint, >= 5.5:1)
    ========================================================================== */
 interface TextShimmerProps {
   children: string;
@@ -77,22 +81,30 @@ interface TextShimmerProps {
 export function TextShimmer({
   children,
   className = "",
-  duration = 3.2,
+  duration = 3.4,
 }: TextShimmerProps) {
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reduced = hydrated && Boolean(prefersReduced);
+
+  if (reduced) {
+    return <span className={`inline-block text-[var(--signal-text)] ${className}`}>{children}</span>;
+  }
+
   return (
     <motion.span
-      initial={{ backgroundPosition: "120% center" }}
-      animate={{ backgroundPosition: "-20% center" }}
+      initial={false}
+      animate={hydrated ? { backgroundPosition: ["120% center", "-20% center"] } : undefined}
       transition={{
         repeat: Infinity,
-        repeatDelay: 2.4,
+        repeatDelay: 2.8,
         duration,
         ease: "linear",
       }}
       style={
         {
           backgroundImage:
-            "linear-gradient(110deg, var(--signal-text) 35%, #f5b952 48%, var(--brand) 52%, var(--signal-text) 65%)",
+            "linear-gradient(110deg, #7c3f05 32%, #9a4f06 46%, #1d4ed8 54%, #7c3f05 68%)",
           backgroundSize: "240% 100%",
           WebkitBackgroundClip: "text",
           backgroundClip: "text",
@@ -180,7 +192,7 @@ export function TextScramble({
 }
 
 /* ==========================================================================
-   4. MOTION PRIMITIVES: BorderTrail (Luminous Perimeter Beam)
+   4. MOTION PRIMITIVES: BorderTrail (Hydration-Safe Luminous Perimeter Beam)
    ========================================================================== */
 interface BorderTrailProps {
   className?: string;
@@ -193,8 +205,12 @@ export function BorderTrail({
   size = 96,
   duration = 6,
 }: BorderTrailProps) {
+  const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
-  if (prefersReduced) return null;
+
+  // Keep SSR and initial hydration DOM identical to avoid React error #418;
+  // only disable after hydration completes when reduced motion is enabled.
+  if (hydrated && prefersReduced) return null;
 
   return (
     <div
@@ -207,9 +223,7 @@ export function BorderTrail({
           width: size,
           offsetPath: `rect(0 auto auto 0 round ${size}px)`,
         }}
-        animate={{
-          offsetDistance: ["0%", "100%"],
-        }}
+        animate={hydrated ? { offsetDistance: ["0%", "100%"] } : undefined}
         transition={{
           repeat: Infinity,
           duration,
@@ -221,7 +235,7 @@ export function BorderTrail({
 }
 
 /* ==========================================================================
-   5. MOTION PRIMITIVES: RotatingBlurText (Per-Character Masked Kinetic Flip)
+   5. MOTION PRIMITIVES: RotatingBlurText (Zero-Shift Word-Safe Kinetic Flip)
    ========================================================================== */
 interface RotatingBlurTextProps {
   phrases: readonly string[];
@@ -231,27 +245,30 @@ interface RotatingBlurTextProps {
 }
 
 /**
- * Cycles through concise outcome phrases with a left-to-right staggered
- * per-character vertical mask & blur glide. Renders `phrases[0]` cleanly on
- * SSR and stays calmly static under `prefers-reduced-motion: reduce`.
+ * Cycles through concise outcome phrases inside a height-locked CSS Grid stack
+ * (using the longest phrase as an invisible structural sizer) with word-grouped
+ * character spans so punctuation never orphans onto a separate line and buttons
+ * below never shift by even 1 px at any viewport width.
  */
 export function RotatingBlurText({
   phrases,
-  intervalMs = 3200,
+  intervalMs = 3400,
   className = "",
   charClassName = "",
 }: RotatingBlurTextProps) {
+  const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
+  const reduced = hydrated && Boolean(prefersReduced);
   const [index, setIndex] = useState(0);
-  const [hydrated, setHydrated] = useState(false);
   const [paused, setPaused] = useState(false);
 
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
+  const longestPhrase = useMemo(
+    () => phrases.reduce((best, curr) => (curr.length > best.length ? curr : best), phrases[0] ?? ""),
+    [phrases]
+  );
 
   useEffect(() => {
-    if (!hydrated || prefersReduced || paused || phrases.length <= 1) return;
+    if (!hydrated || reduced || paused || phrases.length <= 1) return;
     if (typeof window !== "undefined" && prefersReducedMotion()) return;
 
     const timer = window.setInterval(() => {
@@ -259,77 +276,85 @@ export function RotatingBlurText({
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [hydrated, prefersReduced, paused, phrases.length, intervalMs]);
+  }, [hydrated, reduced, paused, phrases.length, intervalMs]);
 
-  const activePhrase = phrases[index] ?? phrases[0] ?? "";
-
-  if (!hydrated || prefersReduced) {
-    return <span className={`inline-block ${className} ${charClassName}`}>{phrases[0]}</span>;
-  }
-
-  const chars = Array.from(activePhrase);
+  const activePhrase = reduced ? (phrases[0] ?? "") : (phrases[index] ?? phrases[0] ?? "");
+  const words = activePhrase.split(" ");
 
   return (
     <span
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative inline-flex max-w-full overflow-hidden py-[0.08em] -my-[0.08em] align-bottom ${className}`}
+      className={`relative inline-grid max-w-full align-bottom ${className}`}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={activePhrase}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          variants={{
-            enter: {},
-            center: {
-              transition: { staggerChildren: 0.018 },
-            },
-            exit: {
-              transition: { staggerChildren: 0.012 },
-            },
-          }}
-          className="inline-flex flex-wrap whitespace-pre"
-        >
-          {chars.map((char, i) => (
+      {/* Structural height/width sizer keeps layout 100% locked across all rotating phrases */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none invisible col-start-1 row-start-1 select-none"
+      >
+        {longestPhrase}
+      </span>
+
+      <span className="col-start-1 row-start-1 overflow-hidden py-[0.08em] -my-[0.08em]">
+        {!hydrated || reduced ? (
+          <span className={`inline-block ${charClassName}`}>{phrases[0]}</span>
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
             <motion.span
-              key={`${activePhrase}-${i}`}
+              key={activePhrase}
+              initial="enter"
+              animate="center"
+              exit="exit"
               variants={{
-                enter: {
-                  y: "105%",
-                  opacity: 0,
-                },
+                enter: {},
                 center: {
-                  y: "0%",
-                  opacity: 1,
-                  transition: {
-                    duration: 0.42,
-                    ease: [0.22, 1, 0.36, 1],
-                  },
+                  transition: { staggerChildren: 0.018 },
                 },
                 exit: {
-                  y: "-105%",
-                  opacity: 0,
-                  transition: {
-                    duration: 0.24,
-                    ease: [0.4, 0, 0.2, 1],
-                  },
+                  transition: { staggerChildren: 0.012 },
                 },
               }}
-              className={`inline-block will-change-transform ${charClassName}`}
+              className="inline-flex flex-wrap items-baseline"
             >
-              {char === " " ? "\u00A0" : char}
+              {words.map((word, wordIdx) => (
+                <span
+                  key={`${activePhrase}-w-${wordIdx}`}
+                  className="inline-flex whitespace-nowrap"
+                >
+                  {Array.from(word).map((char, charIdx) => (
+                    <motion.span
+                      key={`${activePhrase}-${wordIdx}-${charIdx}`}
+                      variants={{
+                        enter: { y: "105%", opacity: 0 },
+                        center: {
+                          y: "0%",
+                          opacity: 1,
+                          transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                        },
+                        exit: {
+                          y: "-105%",
+                          opacity: 0,
+                          transition: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
+                        },
+                      }}
+                      className={`inline-block will-change-transform ${charClassName}`}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                  {wordIdx < words.length - 1 ? <span>&nbsp;</span> : null}
+                </span>
+              ))}
             </motion.span>
-          ))}
-        </motion.span>
-      </AnimatePresence>
+          </AnimatePresence>
+        )}
+      </span>
     </span>
   );
 }
 
 /* ==========================================================================
-   6. MOTION PRIMITIVES: ScrollBlurHeading (Viewport-Triggered Word Unmask)
+   6. MOTION PRIMITIVES: ScrollBlurHeading (Hydration-Safe Viewport Word Unmask)
    ========================================================================== */
 interface ScrollBlurHeadingProps {
   lines: readonly string[];
@@ -342,27 +367,16 @@ export function ScrollBlurHeading({
   className = "",
   as = "h2",
 }: ScrollBlurHeadingProps) {
+  const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
+  const shouldAnimate = hydrated && !prefersReduced;
   const MotionTag = motion[as];
-
-  if (prefersReduced) {
-    const Tag = as;
-    return (
-      <Tag className={className}>
-        {lines.map((line, i) => (
-          <span key={line} className={i > 0 ? "block" : "block"}>
-            {line}
-          </span>
-        ))}
-      </Tag>
-    );
-  }
 
   let wordOffset = 0;
 
   return (
     <MotionTag
-      initial="hidden"
+      initial={shouldAnimate ? "hidden" : false}
       whileInView="visible"
       viewport={{ once: true, amount: 0.35 }}
       className={className}
@@ -386,8 +400,8 @@ export function ScrollBlurHeading({
                         y: "0%",
                         opacity: 1,
                         transition: {
-                          duration: 0.52,
-                          delay,
+                          duration: shouldAnimate ? 0.5 : 0,
+                          delay: shouldAnimate ? delay : 0,
                           ease: [0.22, 1, 0.36, 1],
                         },
                       },

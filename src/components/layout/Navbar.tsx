@@ -158,13 +158,13 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           isTucked ? "pointer-events-none" : "pointer-events-auto"
         } ${mobileOpen ? "rounded-2xl" : "rounded-full"}`}
       >
-        <div className="flex h-[62px] w-full items-center justify-between gap-1.5 px-4 min-[360px]:gap-2 sm:gap-4 sm:px-7">
+        <div className="flex h-[62px] w-full items-center justify-between gap-1.5 px-4 min-[360px]:gap-2 sm:gap-3 lg:px-5 xl:gap-4 xl:px-7">
           <BrandMark showSubLabel />
 
           {/* Desktop Navigation with Motion Primitives Sliding Hover Pill */}
           <nav
             onMouseLeave={() => setHoveredLink(null)}
-            className="hidden items-center gap-1 xl:gap-1.5 min-[1160px]:flex"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
             aria-label="Main navigation"
           >
             {PRIMARY_NAV_LINKS.map((item) => {
@@ -182,7 +182,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       triggerRefs.current[morphKey] = node;
                     }}
                     onMouseEnter={() => openMorphTab(morphKey, item.to)}
-                    className="relative inline-flex shrink-0 items-center rounded-full px-3 py-1.5"
+                    className="relative inline-flex shrink-0 items-center rounded-full px-2 py-1.5 xl:px-3"
                   >
                     {isPillHere && (
                       <motion.span
@@ -199,7 +199,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     <NavLink
                       to={item.to}
                       onClick={() => setActiveMorph(null)}
-                      className={`relative z-10 whitespace-nowrap text-sm transition-colors ${
+                      className={`relative z-10 whitespace-nowrap text-[13px] transition-colors xl:text-sm ${
                         isRouteActive || isOpen || hoveredLink === item.to
                           ? "font-semibold text-[var(--ink)]"
                           : "font-medium text-[var(--ink-soft)]"
@@ -251,7 +251,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   <NavLink
                     to={item.to}
                     end={item.to === "/"}
-                    className={`relative z-10 whitespace-nowrap px-3.5 py-1.5 text-sm transition-colors ${
+                    className={`relative z-10 whitespace-nowrap px-2.5 py-1.5 text-[13px] transition-colors xl:px-3.5 xl:text-sm ${
                       isRouteActive || hoveredLink === item.to
                         ? "font-semibold text-[var(--ink)]"
                         : "font-medium text-[var(--ink-soft)]"
@@ -264,21 +264,22 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             })}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-2 xl:gap-3 min-[1160px]:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-3">
             <button
               type="button"
               onClick={onOpenCommand}
               aria-label="Search site"
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2.5 text-sm text-[var(--quiet)] transition-colors hover:border-[var(--line)] hover:bg-[var(--paper-card)] hover:text-[var(--ink)]"
+              aria-keyshortcuts="Control+K Meta+K"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2 text-sm text-[var(--quiet)] transition-colors hover:border-[var(--line)] hover:bg-[var(--paper-card)] hover:text-[var(--ink)] xl:px-2.5"
             >
-              <Search className="h-4 w-4 shrink-0" />
-              <span className="hidden text-xs font-medium xl:inline">⌘K</span>
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span aria-hidden="true" className="hidden text-xs font-medium xl:inline">⌘K</span>
             </button>
             <Magnet strength={5}>
               <ActionButton
                 to="/contact/"
                 size="sm"
-                className="shrink-0 whitespace-nowrap !rounded-full px-5"
+                className="shrink-0 whitespace-nowrap !rounded-full px-3.5 xl:px-5"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -286,7 +287,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             </Magnet>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 min-[1160px]:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 lg:hidden">
             <button
               type="button"
               onClick={onOpenCommand}
@@ -321,7 +322,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
         )}
 
         {/* Shared Desktop Morphing Dropdown anchored cleanly below the floating pill */}
-        <div className="hidden min-[1160px]:block">
+        <div className="hidden lg:block">
           <MorphingNavMenu
             activeTab={activeMorph}
             direction={morphDirection}

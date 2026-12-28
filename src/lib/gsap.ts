@@ -1,26 +1,45 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
+import { useEffect, type DependencyList, type RefObject } from "react";
 
-let registered = false;
+type GsapInstance = typeof import("gsap").default;
+type ScrollTriggerInstance = typeof import("gsap/ScrollTrigger").ScrollTrigger;
+
+export interface LoadedGsap {
+  gsap: GsapInstance;
+  ScrollTrigger: ScrollTriggerInstance;
+}
+
+let cachedPromise: Promise<LoadedGsap> | null = null;
+let fontsRefreshBound = false;
 
 /**
- * Registers GSAP plugins strictly in browser environments so static SSR
- * prerendering never evaluates DOM-only globals.
+ * Dynamically imports GSAP + ScrollTrigger on demand (after first paint / user interaction)
+ * so ~180 KiB of scroll animation code is never parsed or executed during critical page load.
  */
-export function ensureGsapRegistered(): void {
-  if (typeof window === "undefined" || registered) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
-  registered = true;
-
-  if (document.fonts?.ready) {
-    document.fonts.ready
-      .then(() => {
-        ScrollTrigger.refresh();
-      })
-      .catch(() => {});
+export function loadGsap(): Promise<LoadedGsap> {
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("GSAP is browser-only"));
   }
+  if (!cachedPromise) {
+    cachedPromise = Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([gsapMod, stMod]) => {
+        const gsap = gsapMod.default;
+        const ScrollTrigger = stMod.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (!fontsRefreshBound && document.fonts?.ready) {
+          fontsRefreshBound = true;
+          document.fonts.ready
+            .then(() => {
+              ScrollTrigger.refresh();
+            })
+            .catch(() => {});
+        }
+
+        return { gsap, ScrollTrigger };
+      }
+    );
+  }
+  return cachedPromise;
 }
 
 export function prefersReducedMotion(): boolean {
@@ -28,4 +47,36 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export { gsap, ScrollTrigger, SplitText, useGSAP };
+/**
+ * Deferred GSAP context hook: does zero work until `enabled` is true (e.g. `useIdleReady()`),
+ * dynamically loads GSAP + ScrollTrigger, scopes animations to `scopeRef`, and reverts cleanly.
+ */
+export function useDeferredGsap(
+  setup: (gsap: GsapInstance, ScrollTrigger: ScrollTriggerInstance) => void | (() => void),
+  scopeRef: RefObject<Element | null>,
+  enabled: boolean,
+  deps: DependencyList = []
+): void {
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined") return;
+    let cancelled = false;
+    let ctx: ReturnType<GsapInstance["context"]> | null = null;
+    let extraCleanup: void | (() => void);
+
+    loadGsap()
+      .then(({ gsap, ScrollTrigger }) => {
+        if (cancelled || !scopeRef.current) return;
+        ctx = gsap.context(() => {
+          extraCleanup = setup(gsap, ScrollTrigger);
+        }, scopeRef.current);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      if (typeof extraCleanup === "function") extraCleanup();
+      ctx?.revert();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, ...deps]);
+}

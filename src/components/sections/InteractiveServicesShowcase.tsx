@@ -1,17 +1,20 @@
 import { ArrowUpRight, Check } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SERVICES } from "@/data/services";
+import { prefersReducedMotion } from "@/lib/gsap";
 import { ServiceLivePreview } from "./ServiceLivePreview";
 
 const AUTO_CYCLE_MS = 4000;
 
 export function InteractiveServicesShowcase() {
   const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reducedMotion = hydrated && (Boolean(prefersReduced) || prefersReducedMotion());
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSlug, setActiveSlug] = useState(SERVICES[0].slug);
   const [previewTab, setPreviewTab] = useState<"live" | "overview" | "workflow">("live");
@@ -47,7 +50,7 @@ export function InteractiveServicesShowcase() {
     return () => observer.disconnect();
   }, []);
 
-  const isAutoCycling = isDesktop && inView && !lockedByUser && !isHovering;
+  const isAutoCycling = isDesktop && inView && !lockedByUser && !isHovering && !reducedMotion;
 
   useEffect(() => {
     if (!isAutoCycling) return;

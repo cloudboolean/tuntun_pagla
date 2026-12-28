@@ -1,0 +1,37 @@
+# CloudBoolean Technology
+
+> Custom software engineering, cloud & DevOps, applied AI automation, and digital growth under one accountable senior team.
+
+- Website: https://cloudboolean.com/
+- Email: info@cloudboolean.com
+- Phone: +91 9674134655
+- Reply SLA: Within 1 business day; written proposal within 48 hours after discovery call
+- Terms: 100% source code & IP ownership, mutual NDA on request, 90-day post-launch warranty
+
+## Core Services
+
+- [Custom Software Development](https://cloudboolean.com/services/custom-software/): Tailored ERP, CRM, HRMS, POS, and multi-branch workflow platforms.
+- [SaaS Product Development](https://cloudboolean.com/services/saas-development/): Multi-tenant SaaS architectures, billing, SSO, and RBAC.
+- [Web Development](https://cloudboolean.com/services/web-development/): High-speed corporate web apps, client portals, and D2C storefronts.
+- [Mobile App Development](https://cloudboolean.com/services/mobile-apps/): Cross-platform Flutter & React Native mobile applications.
+- [Cloud Solutions & DevOps](https://cloudboolean.com/services/cloud-devops/): Azure & AWS architecture, Docker/Kubernetes CI/CD, and zero-downtime releases.
+- [AI & Automation](https://cloudboolean.com/services/ai-automation/): Private RAG copilots, document extraction, and automated BI workflows.
+- [Digital Marketing & SEO](https://cloudboolean.com/services/digital-marketing/): Technical SEO, Google & Meta Ads, and conversion-tracked lead funnels.
+- [UI / UX Design](https://cloudboolean.com/services/ui-ux-design/): Product design systems, user flows, and interactive prototypes.
+
+## Selected Case Studies
+
+- [Retail ERP Platform](https://cloudboolean.com/work/retail-erp-platform/): -25% operational cost across multi-branch retail & distribution.
+- [Healthcare Management System](https://cloudboolean.com/work/healthcare-management-system/): +40% clinic operational efficiency with unified scheduling, EHR & billing.
+- [School ERP](https://cloudboolean.com/work/school-erp/): 100% digitized multi-campus attendance, fees, and report cards.
+- [Sales CRM Platform](https://cloudboolean.com/work/sales-crm-platform/): +38% lead conversion with automated routing and customer 360 views.
+- [D2C E-Commerce Website](https://cloudboolean.com/work/d2c-ecommerce-website/): 2.7x online revenue in 6 months.
+- [Digital Marketing Campaign](https://cloudboolean.com/work/digital-marketing-campaign/): +300% qualified lead pipeline.
+
+## Company & Contact
+
+- [About & Process](https://cloudboolean.com/about/)
+- [Client Testimonials](https://cloudboolean.com/testimonials/)
+- [FAQ](https://cloudboolean.com/faq/)
+- [Start a Project / Contact](https://cloudboolean.com/contact/)
+- [XML Sitemap](https://cloudboolean.com/sitemap.xml)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
-import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/gsap";
 
 interface MagnetProps {
   children: ReactNode;
@@ -10,8 +10,8 @@ interface MagnetProps {
 }
 
 /**
- * React Bits Magnet wrapper powered by GSAP quickTo for 60fps cursor attraction
- * with spring release on desktop fine pointers.
+ * Lightweight GPU Magnet wrapper using native CSS transforms for 60fps cursor
+ * attraction on desktop fine pointers with zero external animation library cost.
  */
 export function Magnet({
   children,
@@ -21,45 +21,40 @@ export function Magnet({
 }: MagnetProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const quickXRef = useRef<gsap.QuickToFunc | null>(null);
-  const quickYRef = useRef<gsap.QuickToFunc | null>(null);
+  const enabledRef = useRef(false);
 
   useEffect(() => {
-    ensureGsapRegistered();
+    if (disabled || prefersReducedMotion() || typeof window === "undefined") {
+      enabledRef.current = false;
+      return;
+    }
+    enabledRef.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const inner = innerRef.current;
-    if (!inner || disabled || prefersReducedMotion()) return;
-    if (typeof window === "undefined") return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    quickXRef.current = gsap.quickTo(inner, "x", { duration: 0.42, ease: "power3.out" });
-    quickYRef.current = gsap.quickTo(inner, "y", { duration: 0.42, ease: "power3.out" });
-
     return () => {
-      quickXRef.current = null;
-      quickYRef.current = null;
-      gsap.set(inner, { clearProps: "x,y" });
+      enabledRef.current = false;
+      if (inner) {
+        inner.style.transform = "";
+        inner.style.transition = "";
+      }
     };
   }, [disabled]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!quickXRef.current || !quickYRef.current || !outerRef.current) return;
-    const { left, top, width, height } = outerRef.current.getBoundingClientRect();
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!enabledRef.current || !outer || !inner) return;
+    const { left, top, width, height } = outer.getBoundingClientRect();
     const offsetX = Math.max(-10, Math.min(10, (event.clientX - (left + width / 2)) / strength));
     const offsetY = Math.max(-7, Math.min(7, (event.clientY - (top + height / 2)) / strength));
-    quickXRef.current(offsetX);
-    quickYRef.current(offsetY);
+    inner.style.transition = "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)";
+    inner.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
   };
 
   const handlePointerLeave = () => {
     const inner = innerRef.current;
-    if (!inner || disabled || prefersReducedMotion()) return;
-    gsap.to(inner, {
-      x: 0,
-      y: 0,
-      duration: 0.65,
-      ease: "elastic.out(1, 0.42)",
-      overwrite: "auto",
-    });
+    if (!enabledRef.current || !inner) return;
+    inner.style.transition = "transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1)";
+    inner.style.transform = "translate3d(0, 0, 0)";
   };
 
   return (

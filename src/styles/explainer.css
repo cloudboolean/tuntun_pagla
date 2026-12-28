@@ -14,10 +14,10 @@
   --cbx-amber-bright: #3b82f6;
   --cbx-amber-soft: var(--brand-tint, #eff6ff);
   --cbx-navy: #0b1120;
-  --cbx-royal: #2563eb;
-  --cbx-green: #15803d;
+  --cbx-royal: #1d4ed8;
+  --cbx-green: #166534;
   --cbx-green-soft: #e9f7ee;
-  --cbx-red: #dc2626;
+  --cbx-red: #b91c1c;
   --cbx-red-soft: #feecec;
   --cbx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --cbx-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -358,27 +358,36 @@
     justify-content: space-between;
     min-height: 0;
     pointer-events: none;
+    visibility: hidden;
     clip-path: inset(0 0 0 100%);
     transform: scale(1.025) translateX(16px);
     transition:
       opacity 0.5s var(--cbx-ease-out),
       transform 0.68s var(--cbx-ease-out),
-      clip-path 0.64s var(--cbx-ease-out);
+      clip-path 0.64s var(--cbx-ease-out),
+      visibility 0s linear 0.64s;
   }
 
   .cbx-scene.cbx-active {
     position: absolute;
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
     flex-direction: row;
     gap: 0;
     min-height: 0;
     clip-path: inset(0 0 0 0%);
     transform: scale(1) translateX(0);
+    transition:
+      opacity 0.5s var(--cbx-ease-out),
+      transform 0.68s var(--cbx-ease-out),
+      clip-path 0.64s var(--cbx-ease-out),
+      visibility 0s linear 0s;
   }
 
   .cbx-scene.cbx-exiting {
     opacity: 0;
+    visibility: hidden;
     clip-path: inset(0 100% 0 0);
     transform: scale(0.975) translateX(-16px);
   }
@@ -1750,12 +1759,23 @@
 
 .cbx-progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--cbx-amber), var(--cbx-amber-bright));
 }
 
+.cbx-stage.cbx-paused *,
+.cbx-stage.cbx-paused *::before,
+.cbx-stage.cbx-paused *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cbx-grid {
-    animation: none;
+  .cbx-stage *,
+  .cbx-stage *::before,
+  .cbx-stage *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
   }
 }

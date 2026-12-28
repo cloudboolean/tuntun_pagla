@@ -1,13 +1,15 @@
 import { ArrowUpRight, CheckCircle2, Maximize2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { BorderTrail, TextEffect, TextScramble } from "@/components/motion/MotionPrimitives";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 import { assetUrl } from "@/utils/assetUrl";
 
 interface ArchitectureBlueprint {
@@ -110,13 +112,24 @@ const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
  * powered by Motion Primitives (TextEffect, TextScramble, BorderTrail, MorphingDialog).
  */
 export function StudioFoldersSection() {
+  const idleReady = useIdleReady();
   const deckRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [activeId, setActiveId] = useState<string>(ARCHITECTURE_BLUEPRINTS[0].id);
   const [dialogBlueprint, setDialogBlueprint] = useState<ArchitectureBlueprint | null>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  const closeDialog = useCallback(() => setDialogBlueprint(null), []);
+
+  useAccessibleDialog({
+    open: Boolean(dialogBlueprint),
+    onClose: closeDialog,
+    dialogRef,
+    initialFocusRef: closeBtnRef,
+  });
+
+  useDeferredGsap(
+    (gsap) => {
       if (!deckRef.current || prefersReducedMotion()) return;
       const panels = deckRef.current.querySelectorAll(".cb-shutter-panel");
       if (!panels.length) return;
@@ -135,20 +148,12 @@ export function StudioFoldersSection() {
         },
       });
     },
-    { scope: deckRef }
+    deckRef,
+    idleReady
   );
 
-  useEffect(() => {
-    if (!dialogBlueprint) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDialogBlueprint(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [dialogBlueprint]);
-
   return (
-    <SectionWrapper id="blueprints" tone="specs">
+    <SectionWrapper id="blueprints" tone="specs" className="cb-defer-section">
       <Container>
         <SectionHeader
           eyebrow="Shipped Architecture Blueprints"
@@ -165,24 +170,14 @@ export function StudioFoldersSection() {
             const isActive = item.id === activeId;
 
             return (
-              <div
+              <article
                 key={item.id}
                 onMouseEnter={() => setActiveId(item.id)}
-                onClick={() => setActiveId(item.id)}
-                role="button"
-                tabIndex={0}
-                aria-expanded={isActive}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveId(item.id);
-                  }
-                }}
                 style={{
                   transition:
                     "flex-grow 620ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 320ms ease",
                 }}
-                className={`cb-shutter-panel group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                className={`cb-shutter-panel group relative flex flex-col justify-between overflow-hidden rounded-2xl border ${
                   isActive
                     ? "min-h-[420px] border-[var(--brand)]/55 bg-[#0b1120] shadow-[0_30px_70px_-28px_rgba(15,23,42,0.45)] lg:min-h-0 lg:flex-[3.4]"
                     : "min-h-[84px] border-[var(--line)] bg-white hover:border-[var(--brand)]/45 lg:min-h-0 lg:flex-[0.82]"
@@ -197,29 +192,39 @@ export function StudioFoldersSection() {
                     isActive ? "scale-100 opacity-100" : "scale-105 opacity-[0.07] group-hover:opacity-[0.14]"
                   }`}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={1024}
-                    height={704}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                  <picture>
+                    <source srcSet={item.image.replace(/\.jpg$/, ".webp")} type="image/webp" />
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      width={1024}
+                      height={704}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </picture>
                   {/* Editorial dark readability scrim when expanded */}
                   <div
                     aria-hidden="true"
                     className={`absolute inset-0 transition-opacity duration-500 ${
                       isActive
-                        ? "bg-gradient-to-t from-[#060b16]/96 via-[#0b1120]/70 to-[#0b1120]/30 opacity-100"
+                        ? "bg-gradient-to-t from-[#060b16]/96 via-[#0b1120]/75 to-[#0b1120]/40 opacity-100"
                         : "opacity-0"
                     }`}
                   />
                 </div>
 
-                {/* COLLAPSED SPINE VIEW (Desktop vertical spine / Mobile compact header) */}
+                {/* COLLAPSED SPINE VIEW — standalone semantic button, zero nested controls */}
                 {!isActive && (
-                  <div className="relative z-10 flex h-full w-full items-center justify-between px-6 py-5 lg:flex-col lg:items-center lg:justify-between lg:px-4 lg:py-7">
-                    <span className="font-display text-sm font-semibold tracking-[0.14em] text-[var(--brand)]">
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(item.id)}
+                    aria-expanded={false}
+                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-between px-6 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)] lg:flex-col lg:items-center lg:justify-between lg:px-4 lg:py-7"
+                  >
+                    <span className="sr-only">Expand blueprint: </span>
+                    <span className="font-display text-sm font-semibold tracking-[0.14em] text-[var(--brand-dark)]">
                       <TextScramble>{item.index}</TextScramble>
                     </span>
 
@@ -229,10 +234,10 @@ export function StudioFoldersSection() {
                       </span>
                     </div>
 
-                    <span className="rounded-full border border-[var(--line)] bg-[var(--paper-card)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--ink-soft)] lg:px-2 lg:py-1">
+                    <span className="rounded-full border border-[var(--line)] bg-[var(--paper-card)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--ink)] lg:px-2 lg:py-1">
                       {item.metric}
                     </span>
-                  </div>
+                  </button>
                 )}
 
                 {/* EXPANDED CINEMATIC BLUEPRINT VIEW */}
@@ -240,20 +245,17 @@ export function StudioFoldersSection() {
                   <div className="relative z-20 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-9">
                     {/* Top Row: Code + Tag + Fullscreen Morph Dialog Trigger */}
                     <div className="flex items-center justify-between gap-3">
-                      <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-slate-950/55 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-blue-200 backdrop-blur-md">
+                      <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-slate-950/70 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-blue-100 backdrop-blur-md">
                         <TextScramble trigger={isActive}>{`${item.index} · ${item.tag}`}</TextScramble>
                       </div>
 
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDialogBlueprint(item);
-                        }}
+                        onClick={() => setDialogBlueprint(item)}
                         aria-label={`Inspect ${item.title} blueprint`}
-                        className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/55 px-3.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:border-white/60 hover:bg-slate-950/85"
+                        className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-slate-950/70 px-3.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-white/70 hover:bg-slate-950/90"
                       >
-                        <Maximize2 className="h-3.5 w-3.5" />
+                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span className="hidden sm:inline">Inspect</span>
                       </button>
                     </div>
@@ -276,7 +278,7 @@ export function StudioFoldersSection() {
                         per="word"
                         delay={0.08}
                         stagger={0.015}
-                        className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-200"
+                        className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-100"
                       >
                         {item.tagline}
                       </TextEffect>
@@ -292,9 +294,9 @@ export function StudioFoldersSection() {
                         {item.modules.map((mod) => (
                           <div
                             key={mod}
-                            className="flex items-start gap-2 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-xs leading-snug text-slate-100 backdrop-blur-md"
+                            className="flex items-start gap-2 rounded-xl border border-white/20 bg-slate-950/60 px-3.5 py-2.5 text-xs leading-snug text-slate-100 backdrop-blur-md"
                           >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-300" aria-hidden="true" />
                             <span>{mod}</span>
                           </div>
                         ))}
@@ -307,7 +309,7 @@ export function StudioFoldersSection() {
                             <div className="font-display text-2xl font-semibold leading-none text-white sm:text-3xl">
                               {item.metric}
                             </div>
-                            <div className="mt-1 text-[11px] font-medium text-blue-200/90">
+                            <div className="mt-1 text-[11px] font-medium text-blue-100">
                               {item.metricLabel}
                             </div>
                           </div>
@@ -318,7 +320,7 @@ export function StudioFoldersSection() {
                             {item.stack.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-md border border-white/15 bg-white/8 px-2.5 py-1 text-[10.5px] font-medium text-slate-200"
+                                className="rounded-md border border-white/20 bg-slate-950/55 px-2.5 py-1 text-[10.5px] font-medium text-slate-100"
                               >
                                 {tech}
                               </span>
@@ -328,17 +330,16 @@ export function StudioFoldersSection() {
 
                         <Link
                           to={item.to}
-                          onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-blue-50"
                         >
                           <span>Open blueprint</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                       </div>
                     </div>
                   </div>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
@@ -350,11 +351,13 @@ export function StudioFoldersSection() {
           <AnimatePresence>
             {dialogBlueprint && (
               <motion.div
+                ref={dialogRef}
+                tabIndex={-1}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                onClick={() => setDialogBlueprint(null)}
+                onClick={closeDialog}
                 className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/82 p-4 backdrop-blur-md sm:p-8"
                 role="dialog"
                 aria-modal="true"
@@ -370,7 +373,7 @@ export function StudioFoldersSection() {
                 >
                   <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
                     <div>
-                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-blue-300">
+                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-blue-200">
                         {dialogBlueprint.index} · {dialogBlueprint.tag}
                       </span>
                       <h3 className="font-display text-lg font-medium text-white sm:text-xl">
@@ -378,10 +381,11 @@ export function StudioFoldersSection() {
                       </h3>
                     </div>
                     <button
+                      ref={closeBtnRef}
                       type="button"
-                      onClick={() => setDialogBlueprint(null)}
+                      onClick={closeDialog}
                       aria-label="Close blueprint modal"
-                      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white hover:bg-white/20"
+                      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20"
                     >
                       <X className="h-4 w-4" />
                     </button>

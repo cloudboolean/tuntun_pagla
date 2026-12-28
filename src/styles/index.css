@@ -1,5 +1,24 @@
 @import "tailwindcss" source("../");
 
+/* Metric-matched local system fallbacks preventing font-swap CLS on Home & Contact */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 103.5%;
+  ascent-override: 94%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 102%;
+  ascent-override: 104%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --paper: #fcfbf8;
@@ -17,7 +36,7 @@
   --brand-tint: #eff6ff;
   --brand-tint-border: #bfdbfe;
   --signal: #c9821e;
-  --signal-text: #9e5208;
+  --signal-text: #854506;
   --signal-bright: #ebb04d;
   --signal-tint: #fdf6e9;
   --signal-tint-border: #edd3a6;
@@ -62,7 +81,7 @@
     scroll-padding-top: 96px;
     background-color: var(--paper);
     color: var(--ink);
-    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", "Manrope Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,16 +90,16 @@
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", "Manrope Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   h1, h2, h3, .font-display {
-    font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+    font-family: "Space Grotesk", "Space Grotesk Fallback", "Manrope", system-ui, sans-serif;
     color: var(--ink);
   }
 
   h4, h5, h6 {
-    font-family: "Manrope", system-ui, sans-serif;
+    font-family: "Manrope", "Manrope Fallback", system-ui, sans-serif;
     color: var(--ink);
   }
 
@@ -290,8 +309,16 @@
     transition-duration: 0s !important;
   }
 
+  .hero-marquee {
+    overflow-x: auto;
+  }
+
   .hero-marquee-track {
-    animation-duration: 96s;
+    animation: none !important;
+  }
+
+  .hero-marquee-duplicate {
+    display: none !important;
   }
 
   .cb-roll-clone {
@@ -397,7 +424,7 @@
   }
 }
 
-/* Smooothy draggable work showcase */
+/* Interactive Playing Cards deck + 3D flip utilities */
 .cb-drag-track {
   cursor: grab;
   user-select: none;
@@ -406,6 +433,29 @@
 
 .cb-drag-track:active {
   cursor: grabbing;
+}
+
+.cb-card-perspective {
+  perspective: 1400px;
+}
+
+.cb-card-preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.cb-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cb-card-face-back {
+  transform: rotateY(180deg);
+}
+
+.cb-card-back-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -440,4 +490,17 @@ html.lenis body {
 .cb-stack-board {
   transform-origin: top center;
   will-change: transform, opacity;
+}
+
+/* Defer offscreen style/layout/paint work on below-the-fold sections while preserving full SSR DOM */
+.cb-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1050px;
+  overflow: clip;
+}
+
+.cb-defer-explainer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+  overflow: clip;
 }

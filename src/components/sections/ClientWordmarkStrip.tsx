@@ -6,16 +6,17 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 export function ClientWordmarkStrip() {
+  const idleReady = useIdleReady();
   const wrapRef = useRef<HTMLDivElement>(null);
   const stampRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       if (prefersReducedMotion()) return;
 
       if (stampRef.current && wrapRef.current) {
@@ -55,11 +56,12 @@ export function ClientWordmarkStrip() {
         }
       }
     },
-    { scope: wrapRef }
+    wrapRef,
+    idleReady
   );
 
   return (
-    <SectionWrapper id="clients">
+    <SectionWrapper id="clients" className="cb-defer-section">
       <Container>
         <div ref={wrapRef}>
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -104,7 +106,6 @@ export function ClientWordmarkStrip() {
                 <Link
                   key={client.id}
                   to={dest.to}
-                  aria-label={`${client.company} — ${dest.hint}`}
                   className="client-wordmark-item block"
                 >
                   <ClientWordmarkItem client={client} />

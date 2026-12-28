@@ -26,20 +26,20 @@ export function HomePage() {
       {/* Screen 1 Split Hero + Real Product Deck + Rolling Marquee + Screen 2 Portal-Unfold Explainer */}
       <HeroSection />
 
-      {/* Wrapped Deck -> Scroll-Scrubbed Fan-Out Asymmetric Bento */}
+      {/* Core Engineering, Cloud & Growth Asymmetric Bento */}
       <StatsBand />
 
       {/* 3D Interactive Opening Studio Folders */}
       <StudioFoldersSection />
 
-      {/* Desktop GSAP Pinned Horizontal Cinema Track / Mobile Draggable Showcase */}
+      {/* Interactive Playing Cards Case Study Deck */}
       <DraggableWorkShowcase />
 
       {/* Sticky 3D Stacking Studio Boards */}
       <LivingShowcaseSection />
 
       {/* Interactive 8-Capabilities Live Console */}
-      <SectionWrapper id="capabilities">
+      <SectionWrapper id="capabilities" className="cb-defer-section">
         <Container>
           <Reveal>
             <InteractiveServicesShowcase />
@@ -57,7 +57,7 @@ export function HomePage() {
       <ClientWordmarkStrip />
 
       {/* Two-Column FAQ */}
-      <SectionWrapper id="faq" bordered={false}>
+      <SectionWrapper id="faq" bordered={false} className="cb-defer-section">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">

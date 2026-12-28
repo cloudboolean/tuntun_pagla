@@ -1,7 +1,8 @@
 import type Lenis from "lenis";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { loadGsap, prefersReducedMotion } from "@/lib/gsap";
 
 declare global {
   interface Window {
@@ -11,19 +12,21 @@ declare global {
 
 /**
  * Whole-site inertial smooth scrolling powered by Lenis and synced directly to
- * GSAP's ticker & ScrollTrigger so every pinned/scrubbed animation glides at 60fps.
+ * GSAP's ticker & ScrollTrigger, dynamically imported only after idle/interaction
+ * so initial Lighthouse TBT and mobile paint remain completely unblocked.
  */
 export function SmoothScrollProvider() {
   const { pathname } = useLocation();
+  const idleReady = useIdleReady();
 
   useEffect(() => {
-    if (typeof window === "undefined" || prefersReducedMotion()) return;
+    if (!idleReady || typeof window === "undefined" || prefersReducedMotion()) return;
     // Let native touch physics run naturally on coarse touch devices while keeping desktop inertial.
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    ensureGsapRegistered();
     let cancelled = false;
     let tickerFn: ((time: number) => void) | null = null;
+    let gsapRef: (typeof import("gsap").default) | null = null;
     let instance: Lenis | null = null;
 
     const handleHashClick = (event: MouseEvent) => {
@@ -34,12 +37,12 @@ export function SmoothScrollProvider() {
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      instance.scrollTo(target, { offset: -86, duration: 1.1 });
+      instance.scrollTo(target, { offset: -86, duration: 1.0 });
       window.history.replaceState(null, "", hash);
     };
 
-    import("lenis")
-      .then(({ default: Lenis }) => {
+    Promise.all([import("lenis"), loadGsap()])
+      .then(([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
         if (cancelled) return;
         const lenis = new Lenis({
           lerp: 0.13,
@@ -49,6 +52,7 @@ export function SmoothScrollProvider() {
         });
 
         instance = lenis;
+        gsapRef = gsap;
         window.__cbLenis = lenis;
 
         lenis.on("scroll", ScrollTrigger.update);
@@ -71,7 +75,7 @@ export function SmoothScrollProvider() {
     return () => {
       cancelled = true;
       document.removeEventListener("click", handleHashClick);
-      if (tickerFn) gsap.ticker.remove(tickerFn);
+      if (tickerFn && gsapRef) gsapRef.ticker.remove(tickerFn);
       if (instance) {
         instance.destroy();
         if (window.__cbLenis === instance) {
@@ -79,18 +83,19 @@ export function SmoothScrollProvider() {
         }
       }
     };
-  }, []);
+  }, [idleReady]);
 
   // Re-sync ScrollTrigger & Lenis measurements after client-side route transitions.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    ensureGsapRegistered();
+    if (!idleReady || typeof window === "undefined") return;
     const timer = window.setTimeout(() => {
       window.__cbLenis?.resize();
-      ScrollTrigger.refresh();
+      loadGsap()
+        .then(({ ScrollTrigger }) => ScrollTrigger.refresh())
+        .catch(() => {});
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, idleReady]);
 
   return null;
 }

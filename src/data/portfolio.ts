@@ -144,7 +144,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: assetUrl("assets/images/case-school.jpg"),
     imageAlt: "Students using laptops with a school ERP on screen",
     stack: ["Node.js", "React", "PostgreSQL", "AWS"],
-    serviceSlug: "cloud-devops",
+    serviceSlug: "custom-software",
     deliverables: [
       "Multi-branch student registry",
       "Fee ledger & instant receipt generation",

@@ -1,22 +1,28 @@
 import { useEffect, useRef } from "react";
+import { useIdleReady } from "@/hooks/useIdleReady";
 import { prefersReducedMotion } from "@/lib/gsap";
 
 /**
  * ThreeUI-inspired lightweight procedural blueprint field: draws a subtle
- * architectural dot matrix and cobalt ambient halo reacting smoothly to cursor depth
- * at 60fps, pausing automatically when idle or scrolled offscreen.
+ * architectural dot matrix and cobalt ambient halo on desktop fine pointers
+ * after browser idle, skipping canvas work entirely on mobile/touch viewports.
  */
 export function InteractiveBlueprintField() {
+  const idleReady = useIdleReady();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (!idleReady) return;
     const canvas = canvasRef.current;
     if (!canvas || typeof window === "undefined") return;
+
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer) return;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const reduced = prefersReducedMotion();
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     let width = 0;
     let height = 0;
@@ -224,7 +230,7 @@ export function InteractiveBlueprintField() {
       window.removeEventListener("scroll", updateRect);
       window.removeEventListener("pointermove", handlePointerMove);
     };
-  }, []);
+  }, [idleReady]);
 
   return (
     <canvas

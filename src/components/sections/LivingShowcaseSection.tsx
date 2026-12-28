@@ -3,7 +3,8 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 import { assetUrl } from "@/utils/assetUrl";
 import { studioPhoto } from "@/utils/responsiveImages";
 
@@ -34,12 +35,12 @@ const IP_GUARANTEES = [
  * a tight 3D sticky stack while prior panels smoothly scale and recede into depth.
  */
 export function LivingShowcaseSection() {
+  const idleReady = useIdleReady();
   const sectionRef = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       if (!stackRef.current || prefersReducedMotion()) return;
       const boards = Array.from(stackRef.current.querySelectorAll<HTMLElement>(".cb-stack-board"));
       if (boards.length < 2) return;
@@ -115,7 +116,8 @@ export function LivingShowcaseSection() {
         });
       });
     },
-    { scope: sectionRef }
+    sectionRef,
+    idleReady
   );
 
   return (
@@ -143,12 +145,9 @@ export function LivingShowcaseSection() {
               <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 lg:p-12">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--brand)]">
-                      <Terminal className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--brand-dark)]">
+                      <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>01 · Custom Software &amp; ERP</span>
-                    </span>
-                    <span className="font-display text-4xl font-semibold tracking-tight text-[var(--ink)]/10">
-                      01
                     </span>
                   </div>
 
@@ -205,12 +204,9 @@ export function LivingShowcaseSection() {
             <div className="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
               <div className="lg:col-span-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">
-                    <Cloud className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-[var(--brand-dark)]">
+                    <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>02 · Cloud &amp; Zero-Downtime DevOps</span>
-                  </span>
-                  <span className="font-display text-4xl font-semibold tracking-tight text-blue-900/12">
-                    02
                   </span>
                 </div>
 
@@ -230,12 +226,12 @@ export function LivingShowcaseSection() {
                     className="flex items-center justify-between gap-4 rounded-2xl border border-blue-200/70 bg-white/95 px-5 py-3.5 shadow-[0_10px_24px_-16px_rgba(37,99,235,0.22)]"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="inline-flex h-8 w-14 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-tint)] text-xs font-bold text-[var(--brand)]">
+                      <span className="inline-flex h-8 w-14 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-tint)] text-xs font-bold text-[var(--brand-dark)]">
                         {item.step}
                       </span>
                       <span className="text-sm font-semibold text-[var(--ink)]">{item.label}</span>
                     </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-600">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-800">
                       {idx === SPRINT_CHECKPOINTS.length - 1 ? "Live ✓" : "Verified"}
                     </span>
                   </div>
@@ -250,11 +246,8 @@ export function LivingShowcaseSection() {
               <div className="lg:col-span-6">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full border border-[var(--signal-tint-border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--signal-text)]">
-                    <Bot className="h-3.5 w-3.5" />
+                    <Bot className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>03 · Practical AI &amp; Automation</span>
-                  </span>
-                  <span className="font-display text-4xl font-semibold tracking-tight text-amber-900/12">
-                    03
                   </span>
                 </div>
 
@@ -299,12 +292,9 @@ export function LivingShowcaseSection() {
             <div className="relative z-10 grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
               <div className="lg:col-span-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-200">
-                    <ShieldCheck className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/35 bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-100">
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>04 · Growth, Security &amp; Ownership</span>
-                  </span>
-                  <span className="font-display text-4xl font-semibold tracking-tight text-white/10">
-                    04
                   </span>
                 </div>
 

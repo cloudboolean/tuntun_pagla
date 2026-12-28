@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "@/data/site";
+import { assetUrl } from "@/utils/assetUrl";
 
 interface BrandMarkProps {
   size?: "sm" | "md" | "lg";
@@ -24,7 +25,7 @@ export function BrandMark({
       ? "text-[20px] min-[380px]:text-2xl sm:text-[32px]"
       : size === "sm"
       ? "text-lg"
-      : "text-[14.5px] min-[360px]:text-[16.5px] min-[400px]:text-[18.5px] sm:text-[23px]";
+      : "text-[14.5px] min-[360px]:text-[16.5px] min-[400px]:text-[18.5px] sm:text-[21px] lg:text-[20px] xl:text-[23px]";
 
   const subLabelClass =
     size === "lg"
@@ -35,16 +36,20 @@ export function BrandMark({
     <Link
       to="/"
       onClick={onClick}
-      className="inline-flex min-w-0 max-w-full shrink items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
-      aria-label={`${SITE_CONFIG.brandName} home`}
+      className="inline-flex min-w-0 max-w-full shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
     >
-      <img
-        src={SITE_CONFIG.logoPath}
-        width={310}
-        height={360}
-        alt="CloudBoolean logo"
-        className={`${imgClass} brand-logo-mark shrink-0 object-contain`}
-      />
+      <picture className="shrink-0">
+        <source srcSet={assetUrl("assets/images/logo-96.webp")} type="image/webp" />
+        <img
+          src={SITE_CONFIG.logoPath}
+          width={310}
+          height={360}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className={`${imgClass} brand-logo-mark shrink-0 object-contain`}
+        />
+      </picture>
       <span
         className={`inline-flex min-w-0 items-baseline gap-1 min-[360px]:gap-1.5 leading-none ${
           size === "lg" ? "flex-wrap" : "whitespace-nowrap"
@@ -63,11 +68,14 @@ export function BrandMark({
         </span>
         {showSubLabel && (
           <span
-            className={`font-medium tracking-[-0.01em] text-[var(--quiet)] ${subLabelClass}`}
+            className={`font-medium tracking-[-0.01em] text-[var(--quiet)] ${
+              size === "md" ? "hidden min-[375px]:inline lg:hidden min-[1140px]:inline " : ""
+            }${subLabelClass}`}
           >
             Technology
           </span>
         )}
+        <span className="sr-only"> home</span>
       </span>
     </Link>
   );

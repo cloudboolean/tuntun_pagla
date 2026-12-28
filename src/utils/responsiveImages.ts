@@ -6,5 +6,9 @@ export function studioPhoto(name: "aura-studio") {
 }
 
 export function logoSources(src: string) {
-  return src.replace(/\.png$/, "-400.webp") + " 400w, " + src + " 800w";
+  return src.replace(/\.png$/, "-240.webp") + " 240w, " + src.replace(/\.png$/, "-400.webp") + " 400w";
+}
+
+export function casePhotoSources(src: string) {
+  return src.replace(/\.jpg$/, "-640.webp") + " 640w, " + src.replace(/\.jpg$/, ".webp") + " 1024w";
 }

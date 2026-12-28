@@ -10,6 +10,7 @@ import { SITE_CONFIG } from "@/data/site";
 export function ContactPage() {
   const [searchParams] = useHydratedSearchParams();
   const preselectedService = searchParams.get("service") ?? "";
+  const preselectedProject = searchParams.get("project") ?? "";
   const preselectedModel = searchParams.get("model") ?? "";
   const preselectedCall = searchParams.get("call") === "1";
 
@@ -166,6 +167,7 @@ export function ContactPage() {
               <noscript>Enable JavaScript to send the form, or use our phone or email details on this page.</noscript>
               <ContactForm
                 defaultService={preselectedService}
+                defaultProject={preselectedProject}
                 defaultModel={preselectedModel}
                 defaultCall={preselectedCall}
               />

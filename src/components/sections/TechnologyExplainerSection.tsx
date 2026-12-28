@@ -1,6 +1,9 @@
-import { useEffect, useId, useRef, useState, Fragment } from "react";
-import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Rocket } from "lucide-react";
+import { useEffect, useId, useRef, useState, Fragment, type KeyboardEvent } from "react";
+import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Pause, Play, Rocket, RotateCcw } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
+import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { prefersReducedMotion } from "@/lib/gsap";
 import "@/styles/explainer.css";
 
 const DURATION_SECONDS = 28;
@@ -20,53 +23,18 @@ const SPRINT_GATES = [
   { tag: "Release", title: "Zero-Downtime Release", desc: "CI/CD cutover & monitoring.", status: "v2.4 deployed ✓" },
 ] as const;
 
-export function TechnologyExplainerStage() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const uid = useId().replace(/:/g, "");
-  const leftGradId = `cbx-rib-left-${uid}`;
-  const rightGradId = `cbx-rib-right-${uid}`;
+interface ExplainerSnapshot {
+  activeBeat: number;
+  beat1Retries: number;
+  cursorState: "idle" | "hover" | "click";
+  autoSyncActive: boolean;
+  invoiceCount: number;
+  litGatesCount: number;
+  currentGateIdx: number;
+  deployText: string;
+}
 
-  const [elapsed, setElapsed] = useState(0);
-  const [manualSyncOverride, setManualSyncOverride] = useState<boolean | null>(null);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-    const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
-    el.style.setProperty("--cbx-px", nx.toFixed(3));
-    el.style.setProperty("--cbx-py", ny.toFixed(3));
-  };
-
-  const handlePointerLeave = () => {
-    const el = stageRef.current;
-    if (!el) return;
-    el.style.setProperty("--cbx-px", "0");
-    el.style.setProperty("--cbx-py", "0");
-  };
-
-  useEffect(() => {
-    let rafId = 0;
-    let lastTs: number | null = null;
-
-    const tick = (ts: number) => {
-      if (lastTs === null) lastTs = ts;
-      const dt = Math.min(0.1, (ts - lastTs) / 1000);
-      lastTs = ts;
-
-      setElapsed((prev) => {
-        const next = prev + dt;
-        return next >= DURATION_SECONDS ? 0 : next;
-      });
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
-
+function computeSnapshot(elapsed: number, manualSyncOverride: boolean | null): ExplainerSnapshot {
   let activeBeat = BEATS.length - 1;
   for (let i = 0; i < BEATS.length; i++) {
     if (elapsed >= BEATS[i].start && elapsed < BEATS[i].end) {
@@ -75,10 +43,8 @@ export function TechnologyExplainerStage() {
     }
   }
 
-  // Beat 1 choreography (0s..7s): live retry / mismatch pulse
   const beat1Retries = elapsed < 7 ? 2 + Math.floor((elapsed / 7) * 3) : 2;
 
-  // Beat 2 choreography (7s..15s): live invoice counter + cursor hover/click on Auto-Sync
   let cursorState: "idle" | "hover" | "click" = "idle";
   let autoSyncActive = false;
 
@@ -110,7 +76,6 @@ export function TechnologyExplainerStage() {
     invoiceCount = 432;
   }
 
-  // Beat 3 choreography (15s..22s): traveling pipeline orb + lit sprint gates
   let pipelineRatio = 0;
   if (elapsed >= 22) {
     pipelineRatio = 1;
@@ -125,20 +90,187 @@ export function TechnologyExplainerStage() {
       ? -1
       : Math.max(0, Math.min(SPRINT_GATES.length - 1, litGatesCount));
   const activeGateIdx = Math.max(0, Math.min(SPRINT_GATES.length - 1, litGatesCount - 1));
-  const deployText =
-    litGatesCount >= 5 ? "v2.4 deployed" : SPRINT_GATES[activeGateIdx].status;
+  const deployText = litGatesCount >= 5 ? "v2.4 deployed" : SPRINT_GATES[activeGateIdx].status;
 
-  const progressPct = `${((elapsed / DURATION_SECONDS) * 100).toFixed(2)}%`;
+  return {
+    activeBeat,
+    beat1Retries,
+    cursorState,
+    autoSyncActive,
+    invoiceCount,
+    litGatesCount,
+    currentGateIdx,
+    deployText,
+  };
+}
+
+function sameSnapshot(a: ExplainerSnapshot, b: ExplainerSnapshot): boolean {
+  return (
+    a.activeBeat === b.activeBeat &&
+    a.beat1Retries === b.beat1Retries &&
+    a.cursorState === b.cursorState &&
+    a.autoSyncActive === b.autoSyncActive &&
+    a.invoiceCount === b.invoiceCount &&
+    a.litGatesCount === b.litGatesCount &&
+    a.currentGateIdx === b.currentGateIdx &&
+    a.deployText === b.deployText
+  );
+}
+
+export function TechnologyExplainerStage() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const progressFillRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const elapsedRef = useRef(0);
+  const manualSyncRef = useRef<boolean | null>(null);
+
+  const uid = useId().replace(/:/g, "");
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reducedMotion = hydrated && (Boolean(prefersReduced) || prefersReducedMotion());
+
+  const leftGradId = `cbx-rib-left-${uid}`;
+  const rightGradId = `cbx-rib-right-${uid}`;
+
+  const [inView, setInView] = useState(false);
+  const [userPlayOverride, setUserPlayOverride] = useState<boolean | null>(null);
+  const [manualSyncOverride, setManualSyncOverride] = useState<boolean | null>(null);
+  const [snap, setSnap] = useState<ExplainerSnapshot>(() => computeSnapshot(0, null));
+
+  manualSyncRef.current = manualSyncOverride;
+
+  // Default to still when prefers-reduced-motion is active; allow explicit play/pause override
+  const isPlaying = userPlayOverride !== null ? userPlayOverride : !reducedMotion;
+  const shouldTick = hydrated && inView && isPlaying;
+
+  // Observe viewport intersection so offscreen explainer consumes 0 CPU during initial load
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || !inView) return;
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+    el.style.setProperty("--cbx-px", nx.toFixed(3));
+    el.style.setProperty("--cbx-py", ny.toFixed(3));
+  };
+
+  const handlePointerLeave = () => {
+    const el = stageRef.current;
+    if (!el) return;
+    el.style.setProperty("--cbx-px", "0");
+    el.style.setProperty("--cbx-py", "0");
+  };
+
+  const syncProgressDom = (sec: number) => {
+    if (progressFillRef.current) {
+      const ratio = Math.max(0, Math.min(1, sec / DURATION_SECONDS));
+      progressFillRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+  };
+
+  // Lightweight RAF loop: ONLY runs while visible & playing, updates progress bar directly via GPU
+  // transform, and triggers React state ONLY when discrete visual milestones actually change.
+  useEffect(() => {
+    if (!shouldTick) return;
+    let rafId = 0;
+    let lastTs: number | null = null;
+
+    const tick = (ts: number) => {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const nextElapsed = elapsedRef.current + dt;
+      elapsedRef.current = nextElapsed >= DURATION_SECONDS ? 0 : nextElapsed;
+      syncProgressDom(elapsedRef.current);
+
+      const nextSnap = computeSnapshot(elapsedRef.current, manualSyncRef.current);
+      setSnap((prev) => (sameSnapshot(prev, nextSnap) ? prev : nextSnap));
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [shouldTick]);
+
+  // Keep discrete snapshot updated immediately when user manually toggles sync
+  useEffect(() => {
+    const nextSnap = computeSnapshot(elapsedRef.current, manualSyncOverride);
+    setSnap((prev) => (sameSnapshot(prev, nextSnap) ? prev : nextSnap));
+  }, [manualSyncOverride]);
+
+  const {
+    activeBeat,
+    beat1Retries,
+    cursorState,
+    autoSyncActive,
+    invoiceCount,
+    litGatesCount,
+    currentGateIdx,
+    deployText,
+  } = snap;
+
+  const syncOn = manualSyncOverride ?? autoSyncActive;
+  const animateSvgs = shouldTick;
 
   const jumpToBeat = (beatIndex: number) => {
     setManualSyncOverride(null);
-    setElapsed(BEATS[beatIndex].start + 0.05);
+    const targetTime = BEATS[beatIndex].start + 0.05;
+    elapsedRef.current = targetTime;
+    syncProgressDom(targetTime);
+    setSnap(computeSnapshot(targetTime, null));
   };
 
   const jumpToGate = (gateIdx: number) => {
     setManualSyncOverride(null);
     const gateTime = 15 + ((gateIdx + 0.5) / 5) * 6.2;
-    setElapsed(gateTime);
+    elapsedRef.current = gateTime;
+    syncProgressDom(gateTime);
+    setSnap(computeSnapshot(gateTime, null));
+  };
+
+  const handleReplay = () => {
+    setManualSyncOverride(null);
+    elapsedRef.current = 0;
+    syncProgressDom(0);
+    setSnap(computeSnapshot(0, null));
+    setUserPlayOverride(true);
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const count = BEATS.length;
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIdx = (idx + 1) % count;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = count - 1;
+    }
+
+    if (nextIdx !== null) {
+      event.preventDefault();
+      jumpToBeat(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
   };
 
   return (
@@ -147,7 +279,7 @@ export function TechnologyExplainerStage() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       data-explainer-stage="true"
-      className="cbx-stage"
+      className={`cbx-stage ${!shouldTick ? "cbx-paused" : ""}`}
       aria-label="Interactive CloudBoolean architecture overview"
     >
       <div className="cbx-ambient-wash" aria-hidden="true" />
@@ -170,7 +302,7 @@ export function TechnologyExplainerStage() {
       </svg>
 
       <div className="cbx-inner">
-        {/* Clean Ambient Editorial Header — continuous loop with zero timer or play/pause chrome */}
+        {/* Clean Editorial Header + Accessible Pause / Replay Controls */}
         <div className="cbx-hud-top">
           <div className="flex items-center gap-3">
             <span className="h-[1.5px] w-5 rounded-full bg-[var(--signal)]" aria-hidden="true" />
@@ -178,8 +310,29 @@ export function TechnologyExplainerStage() {
               How we work
             </span>
           </div>
-          <div className="rounded-full border border-[var(--line)] bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)] backdrop-blur-sm">
-            {BEATS[activeBeat]?.label}
+          <div className="flex items-center gap-2">
+            <div className="rounded-full border border-[var(--line)] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)]">
+              {BEATS[activeBeat]?.label}
+            </div>
+            <button
+              type="button"
+              onClick={() => setUserPlayOverride((prev) => !(prev ?? !reducedMotion))}
+              aria-pressed={!isPlaying}
+              aria-label={isPlaying ? "Pause overview animation" : "Play overview animation"}
+              title={isPlaying ? "Pause overview" : "Play overview"}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+            >
+              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={handleReplay}
+              aria-label="Replay overview from chapter one"
+              title="Replay overview"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
@@ -189,7 +342,9 @@ export function TechnologyExplainerStage() {
           <div
             id={`cbx-panel-0-${uid}`}
             role="tabpanel"
+            aria-labelledby={`cbx-tab-0-${uid}`}
             aria-hidden={activeBeat !== 0}
+            inert={activeBeat !== 0}
             className={`cbx-scene ${activeBeat === 0 ? "cbx-active" : activeBeat > 0 ? "cbx-exiting" : ""}`}
           >
             <div className="cbx-b1-left">
@@ -260,25 +415,29 @@ export function TechnologyExplainerStage() {
                   fill="none"
                 />
 
-                {/* Traveling data packets stalling at the central conflict hub */}
-                <circle r="4.5" fill="#D49B38">
-                  <animateMotion dur="1.8s" repeatCount="indefinite" path="M 142 86 Q 214 102 252 150" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.8s" repeatCount="indefinite" />
-                </circle>
-                <circle r="4.5" fill="#DC2626">
-                  <animateMotion dur="1.65s" begin="0.45s" repeatCount="indefinite" path="M 432 108 Q 352 118 298 152" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.65s" begin="0.45s" repeatCount="indefinite" />
-                </circle>
-                <circle r="4.5" fill="#DC2626">
-                  <animateMotion dur="1.95s" begin="0.9s" repeatCount="indefinite" path="M 248 282 Q 262 232 272 192" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.95s" begin="0.9s" repeatCount="indefinite" />
-                </circle>
+                {/* Traveling data packets stalling at the central conflict hub (only while visible & playing) */}
+                {animateSvgs && (
+                  <>
+                    <circle r="4.5" fill="#D49B38">
+                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 142 86 Q 214 102 252 150" />
+                      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.8s" repeatCount="indefinite" />
+                    </circle>
+                    <circle r="4.5" fill="#DC2626">
+                      <animateMotion dur="1.65s" begin="0.45s" repeatCount="indefinite" path="M 432 108 Q 352 118 298 152" />
+                      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.65s" begin="0.45s" repeatCount="indefinite" />
+                    </circle>
+                    <circle r="4.5" fill="#DC2626">
+                      <animateMotion dur="1.95s" begin="0.9s" repeatCount="indefinite" path="M 248 282 Q 262 232 272 192" />
+                      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.95s" begin="0.9s" repeatCount="indefinite" />
+                    </circle>
 
-                {/* Expanding conflict shockwave ring */}
-                <circle cx="275" cy="168" r="18" fill="none" stroke="#DC2626" strokeWidth="1.5">
-                  <animate attributeName="r" values="18;38" dur="2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0.48;0" dur="2s" repeatCount="indefinite" />
-                </circle>
+                    {/* Expanding conflict shockwave ring */}
+                    <circle cx="275" cy="168" r="18" fill="none" stroke="#DC2626" strokeWidth="1.5">
+                      <animate attributeName="r" values="18;38" dur="2s" repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.48;0" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                  </>
+                )}
               </svg>
 
               {/* Center Conflict Node */}
@@ -288,7 +447,7 @@ export function TechnologyExplainerStage() {
               </div>
 
               <div className="cbx-card cbx-iso-float cbx-b1-card-1">
-                <div className="cbx-tool-icon bg-[#fbf1df] text-[#c88a2e]">
+                <div className="cbx-tool-icon bg-[#fbf1df] text-[#854506]">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <path d="M3 9h18M9 3v18" />
@@ -296,7 +455,7 @@ export function TechnologyExplainerStage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="cbx-tool-title">Spreadsheets / ERP</div>
-                  <div className="cbx-tool-meta text-[#9e5208]">Manual CSV · v4_final</div>
+                  <div className="cbx-tool-meta text-[#854506]">Manual CSV · v4_final</div>
                   <div className="cbx-mini-bar">
                     <span className="cbx-mini-fill-amber" />
                   </div>
@@ -305,21 +464,21 @@ export function TechnologyExplainerStage() {
               </div>
 
               <div className="cbx-card cbx-iso-float cbx-b1-card-2">
-                <div className="cbx-tool-icon bg-[#feecec] text-[#dc2626]">
+                <div className="cbx-tool-icon bg-[#feecec] text-[#b91c1c]">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="cbx-tool-title">WhatsApp / Email</div>
-                  <div className="cbx-tool-meta text-[#dc2626]">4 unlogged handoffs</div>
+                  <div className="cbx-tool-meta text-[#b91c1c]">4 unlogged handoffs</div>
                   <div className="cbx-mini-pill-red">Delayed reply</div>
                 </div>
                 <span className="cbx-warn-dot cbx-warn-red" aria-hidden="true" />
               </div>
 
               <div className="cbx-card cbx-iso-float cbx-b1-card-3">
-                <div className="cbx-tool-icon bg-[#feecec] text-[#dc2626]">
+                <div className="cbx-tool-icon bg-[#feecec] text-[#b91c1c]">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
                     <rect x="2" y="3" width="20" height="14" rx="2" />
                     <path d="M8 21h8M12 17v4" />
@@ -327,7 +486,7 @@ export function TechnologyExplainerStage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="cbx-tool-title">Legacy Admin</div>
-                  <div className="cbx-tool-meta text-[#dc2626]">Out of sync · No API</div>
+                  <div className="cbx-tool-meta text-[#b91c1c]">Out of sync · No API</div>
                   <div className="cbx-mini-pill-red">Stock mismatch</div>
                 </div>
                 <span className="cbx-warn-dot cbx-warn-red" aria-hidden="true" />
@@ -339,7 +498,9 @@ export function TechnologyExplainerStage() {
           <div
             id={`cbx-panel-1-${uid}`}
             role="tabpanel"
+            aria-labelledby={`cbx-tab-1-${uid}`}
             aria-hidden={activeBeat !== 1}
+            inert={activeBeat !== 1}
             className={`cbx-scene cbx-b2-scene ${
               activeBeat === 1 ? "cbx-active" : activeBeat > 1 ? "cbx-exiting" : ""
             }`}
@@ -363,26 +524,30 @@ export function TechnologyExplainerStage() {
                 <path d="M 500 150 C 410 150, 390 78, 300 78" stroke="#1565C0" strokeWidth="2.2" fill="none" className={`cbx-b2-wire ${syncOn ? "cbx-wire-fast" : ""}`} opacity={syncOn ? 0.8 : 0.55} />
                 <path d="M 500 150 C 410 150, 390 222, 300 222" stroke="#C88A2E" strokeWidth="2.2" fill="none" className={`cbx-b2-wire ${syncOn ? "cbx-wire-fast" : ""}`} opacity={syncOn ? 0.85 : 0.6} />
                 <path d="M 500 150 C 590 150, 610 150, 700 150" stroke="#15803D" strokeWidth="2.2" fill="none" className={`cbx-b2-wire ${syncOn ? "cbx-wire-fast" : ""}`} opacity={syncOn ? 0.85 : 0.6} />
-                <circle r="5.5" fill="#1565C0">
-                  <animateMotion dur="2s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 78, 300 78" />
-                </circle>
-                <circle r="5.5" fill="#D49B38">
-                  <animateMotion dur="2s" begin="0.55s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 222, 300 222" />
-                </circle>
-                <circle r="5.5" fill="#16A34A">
-                  <animateMotion dur="1.9s" begin="1.1s" repeatCount="indefinite" path="M 500 150 C 590 150, 610 150, 700 150" />
-                </circle>
-                {syncOn && (
+                {animateSvgs && (
                   <>
-                    <circle r="4.5" fill="#16A34A">
-                      <animateMotion dur="1.05s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 78, 300 78" />
+                    <circle r="5.5" fill="#1565C0">
+                      <animateMotion dur="2s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 78, 300 78" />
                     </circle>
-                    <circle r="4.5" fill="#16A34A">
-                      <animateMotion dur="1.05s" begin="0.35s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 222, 300 222" />
+                    <circle r="5.5" fill="#D49B38">
+                      <animateMotion dur="2s" begin="0.55s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 222, 300 222" />
                     </circle>
-                    <circle r="4.5" fill="#16A34A">
-                      <animateMotion dur="1s" begin="0.65s" repeatCount="indefinite" path="M 500 150 C 590 150, 610 150, 700 150" />
+                    <circle r="5.5" fill="#16A34A">
+                      <animateMotion dur="1.9s" begin="1.1s" repeatCount="indefinite" path="M 500 150 C 590 150, 610 150, 700 150" />
                     </circle>
+                    {syncOn && (
+                      <>
+                        <circle r="4.5" fill="#16A34A">
+                          <animateMotion dur="1.05s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 78, 300 78" />
+                        </circle>
+                        <circle r="4.5" fill="#16A34A">
+                          <animateMotion dur="1.05s" begin="0.35s" repeatCount="indefinite" path="M 500 150 C 410 150, 390 222, 300 222" />
+                        </circle>
+                        <circle r="4.5" fill="#16A34A">
+                          <animateMotion dur="1s" begin="0.65s" repeatCount="indefinite" path="M 500 150 C 590 150, 610 150, 700 150" />
+                        </circle>
+                      </>
+                    )}
                   </>
                 )}
               </svg>
@@ -390,6 +555,7 @@ export function TechnologyExplainerStage() {
               <div className="cbx-pillar-col">
                 <Link
                   to="/services/?pillar=Engineering"
+                  tabIndex={activeBeat === 1 ? undefined : -1}
                   className="cbx-card cbx-pillar-card cbx-p1 group"
                 >
                   <div className="cbx-pillar-head">
@@ -406,6 +572,7 @@ export function TechnologyExplainerStage() {
 
                 <Link
                   to={`/services/?pillar=${encodeURIComponent("Cloud & AI")}`}
+                  tabIndex={activeBeat === 1 ? undefined : -1}
                   className="cbx-card cbx-pillar-card cbx-p2 group"
                 >
                   <div className="cbx-pillar-head">
@@ -450,6 +617,7 @@ export function TechnologyExplainerStage() {
                 <div className="cbx-card cbx-pillar-card cbx-p3 group">
                   <Link
                     to={`/services/?pillar=${encodeURIComponent("Design & Growth")}`}
+                    tabIndex={activeBeat === 1 ? undefined : -1}
                     className="block no-underline"
                   >
                     <div className="cbx-pillar-head">
@@ -466,6 +634,7 @@ export function TechnologyExplainerStage() {
 
                   <button
                     type="button"
+                    tabIndex={activeBeat === 1 ? undefined : -1}
                     onClick={() => setManualSyncOverride((prev) => !(prev ?? autoSyncActive))}
                     aria-pressed={syncOn}
                     className="cbx-sync-toggle-row"
@@ -498,7 +667,9 @@ export function TechnologyExplainerStage() {
           <div
             id={`cbx-panel-2-${uid}`}
             role="tabpanel"
+            aria-labelledby={`cbx-tab-2-${uid}`}
             aria-hidden={activeBeat !== 2}
+            inert={activeBeat !== 2}
             className={`cbx-scene cbx-b3-scene ${
               activeBeat === 2 ? "cbx-active" : activeBeat > 2 ? "cbx-exiting" : ""
             }`}
@@ -538,6 +709,7 @@ export function TechnologyExplainerStage() {
                     <Fragment key={gate.title}>
                       <button
                         type="button"
+                        tabIndex={activeBeat === 2 ? undefined : -1}
                         onClick={() => jumpToGate(i)}
                         className={`cbx-card cbx-gate-card ${lit ? "cbx-lit" : ""} ${
                           isCurrent ? "cbx-current" : ""
@@ -577,7 +749,9 @@ export function TechnologyExplainerStage() {
           <div
             id={`cbx-panel-3-${uid}`}
             role="tabpanel"
+            aria-labelledby={`cbx-tab-3-${uid}`}
             aria-hidden={activeBeat !== 3}
+            inert={activeBeat !== 3}
             className={`cbx-scene cbx-b4-scene ${activeBeat === 3 ? "cbx-active" : ""}`}
           >
             <div className="cbx-b4-emblem-stage" aria-hidden="true">
@@ -610,7 +784,7 @@ export function TechnologyExplainerStage() {
             </h2>
 
             <div className="cbx-trust-row">
-              <Link to="/terms/" className="cbx-trust-pill group">
+              <Link to="/terms/" tabIndex={activeBeat === 3 ? undefined : -1} className="cbx-trust-pill group">
                 <span className="cbx-trust-check" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
@@ -618,7 +792,7 @@ export function TechnologyExplainerStage() {
                 </span>
                 <span>100% IP &amp; Source Code Ownership</span>
               </Link>
-              <Link to="/faq/" className="cbx-trust-pill group">
+              <Link to="/faq/" tabIndex={activeBeat === 3 ? undefined : -1} className="cbx-trust-pill group">
                 <span className="cbx-trust-check" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
@@ -626,7 +800,7 @@ export function TechnologyExplainerStage() {
                 </span>
                 <span>90-Day Post-Launch Warranty</span>
               </Link>
-              <Link to="/contact/#inquiry-form" className="cbx-trust-pill group">
+              <Link to="/contact/#inquiry-form" tabIndex={activeBeat === 3 ? undefined : -1} className="cbx-trust-pill group">
                 <span className="cbx-trust-check" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
@@ -638,24 +812,34 @@ export function TechnologyExplainerStage() {
           </div>
         </div>
 
-        {/* Flush Architectural Bottom Tabs + Progress Bar */}
+        {/* Flush Architectural Bottom Tabs + GPU Progress Bar */}
         <div className="cbx-hud-bottom">
           <div className="cbx-tabs-bar" role="tablist" aria-label="Architecture chapters">
             {BEATS.map((beat, i) => (
               <button
                 key={beat.id}
+                id={`cbx-tab-${i}-${uid}`}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={activeBeat === i}
                 aria-controls={`cbx-panel-${i}-${uid}`}
+                tabIndex={activeBeat === i ? 0 : -1}
                 onClick={() => jumpToBeat(i)}
+                onKeyDown={(e) => handleTabKeyDown(e, i)}
                 className={`cbx-tab-btn ${activeBeat === i ? "cbx-tab-active" : ""}`}
               >
                 {beat.label}
               </button>
             ))}
             <div className="cbx-progress-track" aria-hidden="true">
-              <div className="cbx-progress-fill" style={{ width: progressPct }} />
+              <div
+                ref={progressFillRef}
+                className="cbx-progress-fill"
+                style={{ transform: "scaleX(0)" }}
+              />
             </div>
           </div>
         </div>

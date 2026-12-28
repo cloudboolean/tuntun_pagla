@@ -2,7 +2,8 @@ import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 const ARCHITECTURE_SPECS = [
   {
@@ -32,11 +33,11 @@ const ARCHITECTURE_SPECS = [
 ];
 
 export function TechSpecsSection() {
+  const idleReady = useIdleReady();
   const listRef = useRef<HTMLDListElement>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       if (!listRef.current || prefersReducedMotion()) return;
       const rows = listRef.current.querySelectorAll(".cb-spec-row");
       if (!rows.length) return;
@@ -55,11 +56,12 @@ export function TechSpecsSection() {
         },
       });
     },
-    { scope: listRef }
+    listRef,
+    idleReady
   );
 
   return (
-    <SectionWrapper id="specs" tone="specs">
+    <SectionWrapper id="specs" tone="specs" className="cb-defer-section">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-5">

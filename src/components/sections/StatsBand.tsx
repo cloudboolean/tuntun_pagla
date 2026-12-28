@@ -6,7 +6,8 @@ import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 const SOFTWARE_MODULES = [
   { name: "ERP Stock Ledger", status: "Synced", badge: "SQL" },
@@ -18,68 +19,27 @@ const SOFTWARE_MODULES = [
 const UPTIME_BARS = [74, 86, 82, 92, 96, 88, 98, 95, 99, 97, 100, 99, 98, 100];
 
 export function StatsBand() {
+  const idleReady = useIdleReady();
   const gridRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       if (!gridRef.current || prefersReducedMotion()) return;
       const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>(".pillar-bento-card"));
       if (cards.length) {
-        const mm = gsap.matchMedia();
-
-        // Desktop: Wrapped Deck -> Scroll-Scrubbed Fan-Out Deal (and re-wraps on reverse scroll)
-        mm.add("(min-width: 1024px)", () => {
-          const dealTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 92%",
-              end: "center 56%",
-              scrub: 0.4,
-            },
-          });
-
-          if (cards[0]) {
-            dealTl.fromTo(
-              cards[0],
-              { x: 96, y: 42, rotate: -5, scale: 0.93, opacity: 0.92, force3D: true },
-              { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, ease: "power2.out", force3D: true },
-              0
-            );
-          }
-          if (cards[1]) {
-            dealTl.fromTo(
-              cards[1],
-              { x: -96, y: 32, rotate: 5, scale: 0.94, opacity: 0.92, force3D: true },
-              { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, ease: "power2.out", force3D: true },
-              0
-            );
-          }
-          if (cards[2]) {
-            dealTl.fromTo(
-              cards[2],
-              { y: -74, rotate: -1.6, scale: 0.93, opacity: 0.92, force3D: true },
-              { y: 0, rotate: 0, scale: 1, opacity: 1, ease: "power2.out", force3D: true },
-              0.08
-            );
-          }
-        });
-
-        // Mobile & Tablet: crisp clean reveal without horizontal spread
-        mm.add("(max-width: 1023px)", () => {
-          gsap.from(cards, {
-            y: 24,
-            opacity: 0,
-            duration: 0.62,
-            stagger: 0.1,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          });
+        gsap.from(cards, {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          force3D: true,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 90%",
+            once: true,
+          },
         });
       }
 
@@ -99,11 +59,12 @@ export function StatsBand() {
         });
       }
     },
-    { scope: gridRef }
+    gridRef,
+    idleReady
   );
 
   return (
-    <SectionWrapper id="pillars">
+    <SectionWrapper id="pillars" className="cb-defer-section">
       <Container>
         <SectionHeader
           eyebrow="Core Engineering & Growth"
@@ -111,8 +72,8 @@ export function StatsBand() {
           description="Custom software, cloud architecture, and digital marketing delivered together under one accountable team."
         />
 
-        {/* 21st.dev-inspired Asymmetric Interactive Bento Grid (Wrapped Deck -> Scroll Fan-Out) */}
-        <div ref={gridRef} className="mt-10 grid gap-5 overflow-x-clip py-2 lg:grid-cols-12">
+        {/* Asymmetric Interactive Bento Grid */}
+        <div ref={gridRef} className="mt-10 grid gap-5 py-2 lg:grid-cols-12">
           {/* 1. DOMINANT ANCHOR CARD: Software (7 cols) */}
           <SpotlightCard
             enableRipple
@@ -148,9 +109,9 @@ export function StatsBand() {
                       key={mod.name}
                       className="rounded-xl border border-[var(--line)] bg-white p-3 transition-colors group-hover:border-[var(--brand-tint-border)]"
                     >
-                      <div className="flex items-center justify-between gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--brand)]">
+                      <div className="flex items-center justify-between gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-dark)]">
                         <span>{mod.badge}</span>
-                        <span className="text-emerald-600">{mod.status}</span>
+                        <span className="text-emerald-800">{mod.status}</span>
                       </div>
                       <div className="mt-1.5 truncate text-[12px] font-semibold text-[var(--ink)]">
                         {mod.name}
@@ -164,7 +125,7 @@ export function StatsBand() {
                 <div className="inline-flex items-baseline gap-2 rounded-lg border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3.5 py-1.5">
                   <AnimatedMetric
                     value="20+"
-                    className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-[var(--brand)] sm:text-[38px]"
+                    className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-[var(--brand-dark)] sm:text-[38px]"
                   />
                   <span className="text-xs font-semibold text-[var(--brand-dark)]">systems</span>
                 </div>
@@ -212,7 +173,7 @@ export function StatsBand() {
                 <div className="mt-6 rounded-xl border border-[var(--line)] bg-white p-3.5">
                   <div className="mb-2 flex items-center justify-between text-[11px] font-semibold">
                     <span className="text-[var(--ink)]">Cluster health</span>
-                    <span className="text-emerald-600">Zero-downtime CI/CD</span>
+                    <span className="text-emerald-800">Zero-downtime CI/CD</span>
                   </div>
                   <div className="flex h-10 items-end gap-1.5" aria-hidden="true">
                     {UPTIME_BARS.map((height, idx) => (
@@ -234,7 +195,7 @@ export function StatsBand() {
                 <div className="inline-flex items-baseline gap-1 rounded-lg border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3.5 py-1.5">
                   <AnimatedMetric
                     value="99.9"
-                    className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-[var(--brand)] sm:text-[38px]"
+                    className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-[var(--brand-dark)] sm:text-[38px]"
                   />
                   <span className="text-xs font-semibold text-[var(--brand-dark)]">%</span>
                 </div>
@@ -300,7 +261,7 @@ export function StatsBand() {
               <div className="rounded-xl border border-[var(--line)] bg-white p-5 lg:col-span-5">
                 <div className="mb-3 flex items-center justify-between text-xs">
                   <span className="font-semibold text-[var(--ink)]">Qualified pipeline velocity</span>
-                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                     GTM + GA4 verified
                   </span>
                 </div>

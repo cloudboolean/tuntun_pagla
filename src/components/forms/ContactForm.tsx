@@ -16,6 +16,7 @@ import {
 
 interface ContactFormProps {
   defaultService?: string;
+  defaultProject?: string;
   defaultModel?: string;
   defaultCall?: boolean;
 }
@@ -55,6 +56,7 @@ const SERVICE_CHOICES = [
 
 export function ContactForm({
   defaultService = "",
+  defaultProject = "",
   defaultModel = "",
   defaultCall = false,
 }: ContactFormProps) {
@@ -64,6 +66,7 @@ export function ContactForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(defaultService);
+  const [projectContext, setProjectContext] = useState(defaultProject);
   const [wantCall, setWantCall] = useState(defaultCall);
   const [preferredTime, setPreferredTime] = useState("");
   const [showOptional, setShowOptional] = useState(Boolean(defaultModel));
@@ -72,7 +75,14 @@ export function ContactForm({
   const [projectDuration, setProjectDuration] = useState("");
   const [requestNda, setRequestNda] = useState(false);
   const [consentAllowed, setConsentAllowed] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    defaultProject ? `Interested in building something similar to ${defaultProject}. ` : ""
+  );
+
+  const userEditedServiceRef = useRef(false);
+  const userEditedMessageRef = useRef(false);
+  const userEditedCallRef = useRef(false);
+  const userEditedModelRef = useRef(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -88,14 +98,23 @@ export function ContactForm({
   const consentRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (defaultService) {
+    if (defaultService && !userEditedServiceRef.current) {
       setService(defaultService);
       setFieldErrors((prev) => ({ ...prev, service: undefined }));
     }
   }, [defaultService]);
 
   useEffect(() => {
-    if (defaultModel) {
+    if (defaultProject) {
+      setProjectContext(defaultProject);
+      if (!userEditedMessageRef.current) {
+        setMessage(`Interested in building something similar to ${defaultProject}. `);
+      }
+    }
+  }, [defaultProject]);
+
+  useEffect(() => {
+    if (defaultModel && !userEditedModelRef.current) {
       setEngagementModel(
         defaultModel === "Dedicated Engineering Pod" ? "Dedicated team" : defaultModel
       );
@@ -104,7 +123,7 @@ export function ContactForm({
   }, [defaultModel]);
 
   useEffect(() => {
-    if (defaultCall) setWantCall(true);
+    if (defaultCall && !userEditedCallRef.current) setWantCall(true);
   }, [defaultCall]);
 
   const validate = (): FieldErrors => {
@@ -168,6 +187,7 @@ export function ContactForm({
       emailjs.init({ publicKey });
 
       const metaLines = [
+        projectContext ? `Reference project: ${projectContext}` : "",
         wantCall ? `Call requested: Yes (${preferredTime.trim()})` : "Call requested: No",
         startTimeframe ? `Preferred start: ${startTimeframe}` : "",
         projectDuration ? `Expected duration: ${projectDuration}` : "",
@@ -232,7 +252,12 @@ export function ContactForm({
       setEmail("");
       setPhone("");
       setService("");
+      setProjectContext("");
       setWantCall(false);
+      userEditedServiceRef.current = false;
+      userEditedMessageRef.current = false;
+      userEditedCallRef.current = false;
+      userEditedModelRef.current = false;
       setPreferredTime("");
       setEngagementModel("");
       setStartTimeframe("");
@@ -301,6 +326,7 @@ export function ContactForm({
                   value={opt.value}
                   checked={active}
                   onChange={() => {
+                    userEditedServiceRef.current = true;
                     setService(opt.value);
                     setFieldErrors((prev) => ({ ...prev, service: undefined }));
                   }}
@@ -463,6 +489,7 @@ export function ContactForm({
               type="checkbox"
               checked={wantCall}
               onChange={(e) => {
+                userEditedCallRef.current = true;
                 setWantCall(e.target.checked);
                 if (!e.target.checked) {
                   setFieldErrors((prev) => ({
@@ -512,6 +539,21 @@ export function ContactForm({
 
         {/* Project Scope & Goals */}
         <div className="sm:col-span-2">
+          {projectContext && (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3.5 py-2 text-xs text-[var(--ink)]">
+              <span>
+                <strong className="font-semibold text-[var(--brand-dark)]">Reference project:</strong>{" "}
+                {projectContext} — feel free to edit the brief or change the service above.
+              </span>
+              <button
+                type="button"
+                onClick={() => setProjectContext("")}
+                className="cursor-pointer font-semibold text-[var(--brand-dark)] underline underline-offset-4 hover:text-[var(--ink)]"
+              >
+                Clear
+              </button>
+            </div>
+          )}
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <label htmlFor="cf-message" className="block text-sm font-semibold text-[var(--ink)]">
               Project goal and current obstacle <span className="text-[var(--error)]">*</span>
@@ -527,6 +569,7 @@ export function ContactForm({
             required
             value={message}
             onChange={(e) => {
+              userEditedMessageRef.current = true;
               const next = e.target.value;
               setMessage(next);
               if (next.trim().length >= 10) {
@@ -588,7 +631,10 @@ export function ContactForm({
                       key={m.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setEngagementModel(active ? "" : m.title)}
+                      onClick={() => {
+                        userEditedModelRef.current = true;
+                        setEngagementModel(active ? "" : m.title);
+                      }}
                       className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[3px] border px-3.5 py-2 text-sm font-medium transition-colors ${
                         active
                           ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"

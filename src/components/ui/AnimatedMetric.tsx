@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from "react";
-import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useMemo, useRef } from "react";
+import { useIdleReady } from "@/hooks/useIdleReady";
+import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 interface ParsedMetric {
   prefix: string;
@@ -28,26 +29,23 @@ interface AnimatedMetricProps {
 }
 
 /**
- * React Bits CountUp + GSAP ScrollTrigger: renders exact target text for SSR and
- * animates smoothly from zero when scrolled into view while keeping tabular width stable.
+ * Zero-rerender CountUp + GSAP ScrollTrigger: renders exact target text for SSR,
+ * defers registration past initial paint via `useIdleReady`, and updates DOM text
+ * directly during scroll reveal without triggering React re-renders.
  */
 export function AnimatedMetric({
   value,
   className = "",
-  duration = 0.9,
+  duration = 0.85,
 }: AnimatedMetricProps) {
+  const idleReady = useIdleReady();
   const ref = useRef<HTMLSpanElement | null>(null);
   const parsed = useMemo(() => parseMetric(value), [value]);
-  const [display, setDisplay] = useState(value);
 
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
+  useDeferredGsap(
+    (gsap) => {
       const el = ref.current;
-      if (!el || !parsed || prefersReducedMotion()) {
-        setDisplay(value);
-        return;
-      }
+      if (!el || !parsed || prefersReducedMotion()) return;
 
       const counter = { current: 0 };
       const tl = gsap.timeline({
@@ -63,26 +61,28 @@ export function AnimatedMetric({
         duration,
         ease: "expo.out",
         onStart: () => {
-          setDisplay(`${parsed.prefix}0${parsed.suffix}`);
+          el.textContent = `${parsed.prefix}0${parsed.suffix}`;
         },
         onUpdate: () => {
           const formatted =
             parsed.decimals > 0
               ? counter.current.toFixed(parsed.decimals)
               : String(Math.round(counter.current));
-          setDisplay(`${parsed.prefix}${formatted}${parsed.suffix}`);
+          el.textContent = `${parsed.prefix}${formatted}${parsed.suffix}`;
         },
         onComplete: () => {
-          setDisplay(value);
+          el.textContent = value;
         },
       });
     },
-    { scope: ref, dependencies: [value, duration, parsed] }
+    ref,
+    idleReady,
+    [value, duration, parsed]
   );
 
   return (
     <span ref={ref} aria-label={value} className={`inline-block tabular-nums ${className}`}>
-      {display}
+      {value}
     </span>
   );
 }

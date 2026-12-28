@@ -26,13 +26,27 @@ export function loadGsap(): Promise<LoadedGsap> {
         const ScrollTrigger = stMod.ScrollTrigger;
         gsap.registerPlugin(ScrollTrigger);
 
-        if (!fontsRefreshBound && document.fonts?.ready) {
+        if (!fontsRefreshBound && typeof document !== "undefined") {
           fontsRefreshBound = true;
-          document.fonts.ready
+          let refreshTimer: number | null = null;
+          const scheduleRefresh = () => {
+            if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(() => {
+              refreshTimer = null;
+              ScrollTrigger.refresh();
+              window.__cbLenis?.resize();
+            }, 90);
+          };
+
+          document.fonts?.ready
             .then(() => {
               ScrollTrigger.refresh();
             })
             .catch(() => {});
+
+          document.addEventListener("contentvisibilityautostatechange", scheduleRefresh, {
+            passive: true,
+          });
         }
 
         return { gsap, ScrollTrigger };

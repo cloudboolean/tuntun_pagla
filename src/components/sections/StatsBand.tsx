@@ -25,35 +25,17 @@ export function StatsBand() {
   useDeferredGsap(
     (gsap) => {
       if (!gridRef.current || prefersReducedMotion()) return;
-      const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>(".pillar-bento-card"));
-      if (cards.length) {
-        gsap.from(cards, {
-          y: 20,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: "power3.out",
-          force3D: true,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        });
-      }
-
       const growthPath = gridRef.current.querySelector<SVGPathElement>(".cb-growth-curve");
       if (growthPath) {
         const len = growthPath.getTotalLength();
         gsap.set(growthPath, { strokeDasharray: len, strokeDashoffset: len });
         gsap.to(growthPath, {
           strokeDashoffset: 0,
-          duration: 1.35,
+          duration: 1.2,
           ease: "power2.out",
           scrollTrigger: {
             trigger: growthPath,
-            start: "top 92%",
+            start: "top 95%",
             once: true,
           },
         });

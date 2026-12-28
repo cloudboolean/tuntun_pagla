@@ -81,40 +81,19 @@ interface TextShimmerProps {
 export function TextShimmer({
   children,
   className = "",
-  duration = 3.4,
+  duration = 6.2,
 }: TextShimmerProps) {
-  const hydrated = useHydrated();
-  const prefersReduced = useReducedMotion();
-  const reduced = hydrated && Boolean(prefersReduced);
-
-  if (reduced) {
-    return <span className={`inline-block text-[var(--signal-text)] ${className}`}>{children}</span>;
-  }
-
   return (
-    <motion.span
-      initial={false}
-      animate={hydrated ? { backgroundPosition: ["120% center", "-20% center"] } : undefined}
-      transition={{
-        repeat: Infinity,
-        repeatDelay: 2.8,
-        duration,
-        ease: "linear",
-      }}
+    <span
       style={
         {
-          backgroundImage:
-            "linear-gradient(110deg, #7c3f05 32%, #9a4f06 46%, #1d4ed8 54%, #7c3f05 68%)",
-          backgroundSize: "240% 100%",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
+          "--shimmer-duration": `${duration}s`,
         } as CSSProperties
       }
-      className={`inline-block ${className}`}
+      className={`cb-text-shimmer inline-block ${className}`}
     >
       {children}
-    </motion.span>
+    </span>
   );
 }
 
@@ -205,30 +184,20 @@ export function BorderTrail({
   size = 96,
   duration = 6,
 }: BorderTrailProps) {
-  const hydrated = useHydrated();
-  const prefersReduced = useReducedMotion();
-
-  // Keep SSR and initial hydration DOM identical to avoid React error #418;
-  // only disable after hydration completes when reduced motion is enabled.
-  if (hydrated && prefersReduced) return null;
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-30 rounded-[inherit] border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)]"
+      className="cb-border-trail-wrap pointer-events-none absolute inset-0 z-30 rounded-[inherit] border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)]"
     >
-      <motion.div
-        className={`absolute aspect-square will-change-transform ${className}`}
-        style={{
-          width: size,
-          offsetPath: `rect(0 auto auto 0 round ${size}px)`,
-        }}
-        animate={hydrated ? { offsetDistance: ["0%", "100%"] } : undefined}
-        transition={{
-          repeat: Infinity,
-          duration,
-          ease: "linear",
-        }}
+      <div
+        className={`cb-border-trail-beam absolute aspect-square ${className}`}
+        style={
+          {
+            width: size,
+            offsetPath: `rect(0 auto auto 0 round ${size}px)`,
+            "--trail-duration": `${duration}s`,
+          } as CSSProperties
+        }
       />
     </div>
   );
@@ -308,10 +277,10 @@ export function RotatingBlurText({
               variants={{
                 enter: {},
                 center: {
-                  transition: { staggerChildren: 0.018 },
+                  transition: { staggerChildren: 0.055 },
                 },
                 exit: {
-                  transition: { staggerChildren: 0.012 },
+                  transition: { staggerChildren: 0.03 },
                 },
               }}
               className="inline-flex flex-wrap items-baseline"
@@ -321,27 +290,24 @@ export function RotatingBlurText({
                   key={`${activePhrase}-w-${wordIdx}`}
                   className="inline-flex whitespace-nowrap"
                 >
-                  {Array.from(word).map((char, charIdx) => (
-                    <motion.span
-                      key={`${activePhrase}-${wordIdx}-${charIdx}`}
-                      variants={{
-                        enter: { y: "105%", opacity: 0 },
-                        center: {
-                          y: "0%",
-                          opacity: 1,
-                          transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-                        },
-                        exit: {
-                          y: "-105%",
-                          opacity: 0,
-                          transition: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
-                        },
-                      }}
-                      className={`inline-block will-change-transform ${charClassName}`}
-                    >
-                      {char}
-                    </motion.span>
-                  ))}
+                  <motion.span
+                    variants={{
+                      enter: { y: "105%", opacity: 0 },
+                      center: {
+                        y: "0%",
+                        opacity: 1,
+                        transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                      },
+                      exit: {
+                        y: "-105%",
+                        opacity: 0,
+                        transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] },
+                      },
+                    }}
+                    className={`inline-block ${charClassName}`}
+                  >
+                    {word}
+                  </motion.span>
                   {wordIdx < words.length - 1 ? <span>&nbsp;</span> : null}
                 </span>
               ))}

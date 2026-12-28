@@ -108,9 +108,9 @@ export function PageShell({ children }: PageShellProps) {
               id="main-content"
               tabIndex={-1}
               className="flex-1"
-              initial={hydrated ? { opacity: 0 } : false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              initial={hydrated ? { opacity: 0.92, y: 6 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               {children}
             </motion.main>

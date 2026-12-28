@@ -41,7 +41,7 @@ export function Reveal({ children, delay = 0, immediate = false, className = "" 
     <motion.div
       {...entrance}
       variants={{
-        hidden: { opacity: 0, y: immediate ? 12 : 14, transition: { duration: 0 } },
+        hidden: { opacity: 0.92, y: immediate ? 8 : 10, transition: { duration: 0 } },
         visible: { opacity: 1, y: 0 },
       }}
       transition={{ duration: immediate ? 0.36 : 0.42, delay, ease: EASE }}
@@ -69,11 +69,11 @@ export function RevealItem({ children, className = "" }: { children: ReactNode; 
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12, transition: { duration: 0 } },
+        hidden: { opacity: 0.92, y: 8, transition: { duration: 0 } },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.36, ease: EASE },
+          transition: { duration: 0.3, ease: EASE },
         },
       }}
       className={className}

@@ -96,25 +96,6 @@ export function LivingShowcaseSection() {
           }
         });
       });
-
-      // Tablet & Mobile: smooth non-sticky vertical entrance so tall panels never trap scroll
-      mm.add("(max-width: 1023px)", () => {
-        boards.forEach((board) => {
-          gsap.from(board, {
-            y: 24,
-            opacity: 0,
-            duration: 0.6,
-            ease: "power3.out",
-            force3D: true,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: board,
-              start: "top 90%",
-              once: true,
-            },
-          });
-        });
-      });
     },
     sectionRef,
     idleReady

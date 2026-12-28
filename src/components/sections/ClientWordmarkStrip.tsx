@@ -1,50 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ClientWordmarkItem } from "@/components/cards/ClientWordmarkItem";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { getClientDestination, NORMAL_TESTIMONIAL_AUTHORS } from "@/data/testimonials";
-import { useIdleReady } from "@/hooks/useIdleReady";
-import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 export function ClientWordmarkStrip() {
-  const idleReady = useIdleReady();
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useDeferredGsap(
-    (gsap) => {
-      if (prefersReducedMotion()) return;
-
-      if (gridRef.current) {
-        const items = gridRef.current.querySelectorAll(".client-wordmark-item");
-        if (items.length) {
-          gsap.from(items, {
-            y: 18,
-            opacity: 0,
-            duration: 0.48,
-            stagger: 0.05,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 92%",
-              once: true,
-            },
-          });
-        }
-      }
-    },
-    wrapRef,
-    idleReady
-  );
-
   return (
-    <SectionWrapper id="clients" className="cb-defer-section">
+    <SectionWrapper id="clients" className="cb-defer-compact">
       <Container>
-        <div ref={wrapRef}>
+        <div>
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <Eyebrow label="Clients" />
@@ -68,7 +34,7 @@ export function ClientWordmarkStrip() {
             </div>
           </div>
 
-          <div ref={gridRef} className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
               const dest = getClientDestination(client.id);
               return (

@@ -1,9 +1,6 @@
-import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { useIdleReady } from "@/hooks/useIdleReady";
-import { prefersReducedMotion, useDeferredGsap } from "@/lib/gsap";
 
 const ARCHITECTURE_SPECS = [
   {
@@ -33,35 +30,8 @@ const ARCHITECTURE_SPECS = [
 ];
 
 export function TechSpecsSection() {
-  const idleReady = useIdleReady();
-  const listRef = useRef<HTMLDListElement>(null);
-
-  useDeferredGsap(
-    (gsap) => {
-      if (!listRef.current || prefersReducedMotion()) return;
-      const rows = listRef.current.querySelectorAll(".cb-spec-row");
-      if (!rows.length) return;
-
-      gsap.from(rows, {
-        y: 16,
-        opacity: 0,
-        duration: 0.52,
-        stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: listRef.current,
-          start: "top 90%",
-          once: true,
-        },
-      });
-    },
-    listRef,
-    idleReady
-  );
-
   return (
-    <SectionWrapper id="specs" tone="specs" className="cb-defer-section">
+    <SectionWrapper id="specs" tone="specs" className="cb-defer-compact">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-5">
@@ -78,7 +48,7 @@ export function TechSpecsSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <dl ref={listRef} className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
+            <dl className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
               {ARCHITECTURE_SPECS.map((row) => (
                 <div
                   key={row.label}

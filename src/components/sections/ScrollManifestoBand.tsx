@@ -116,7 +116,7 @@ export function ScrollManifestoBand() {
     <section
       ref={bandRef}
       aria-label="Engineering philosophy"
-      className="cb-defer-section relative overflow-x-clip border-y border-[var(--line)] bg-[var(--paper-card)] py-14 sm:py-20"
+      className="relative overflow-x-clip border-y border-[var(--line)] bg-[var(--paper-card)] py-14 sm:py-20"
     >
       {/* Top Opposing Scroll Ribbon */}
       <div aria-hidden="true" className="overflow-hidden border-b border-[var(--line)] pb-4">

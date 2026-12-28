@@ -31,15 +31,12 @@ export function CtaBanner({
   const glowRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const innerRingRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
 
   const queryParams = new URLSearchParams();
   if (servicePreselect) queryParams.set("service", servicePreselect);
   if (projectPreselect) queryParams.set("project", projectPreselect);
   queryParams.set("call", "1");
   const target = `/contact/?${queryParams.toString()}#inquiry-form`;
-
-  const titleWords = title.split(" ");
 
   useDeferredGsap(
     (gsap) => {
@@ -121,34 +118,13 @@ export function CtaBanner({
           }
         );
       }
-
-      if (headingRef.current) {
-        const words = headingRef.current.querySelectorAll(".cb-cta-word");
-        if (words.length) {
-          gsap.from(words, {
-            y: 20,
-            opacity: 0,
-            duration: 0.62,
-            stagger: 0.055,
-            ease: "power3.out",
-            force3D: true,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          });
-        }
-      }
     },
     wrapRef,
-    idleReady,
-    [title]
+    idleReady
   );
 
   return (
-    <div ref={wrapRef} className="cb-defer-section relative overflow-x-clip bg-[var(--paper)] pt-14 sm:pt-20">
+    <div ref={wrapRef} className="cb-defer-compact relative overflow-x-clip bg-[var(--paper)] pt-14 sm:pt-20">
       {/* =====================================================================
           GLOWING EDGE: Soft curved Cobalt atmospheric horizon melting light -> dark
          ===================================================================== */}
@@ -209,16 +185,8 @@ export function CtaBanner({
         <Container className="relative z-10">
           <Eyebrow label="Start a Project" dot inverted />
 
-          <h2
-            ref={headingRef}
-            className="font-display mt-5 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-[var(--dark-ink)] sm:text-6xl lg:text-[80px]"
-          >
-            {titleWords.map((word, idx) => (
-              <span key={`${word}-${idx}`}>
-                <span className="cb-cta-word inline-block">{word}</span>
-                {idx < titleWords.length - 1 ? " " : ""}
-              </span>
-            ))}
+          <h2 className="font-display mt-5 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-[var(--dark-ink)] sm:text-6xl lg:text-[80px]">
+            {title}
           </h2>
 
           <div className="mt-8 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

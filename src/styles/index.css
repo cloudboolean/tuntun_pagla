@@ -492,15 +492,60 @@ html.lenis body {
   will-change: transform, opacity;
 }
 
-/* Defer offscreen style/layout/paint work on below-the-fold sections while preserving full SSR DOM */
-.cb-defer-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1050px;
-  overflow: clip;
+/* Pure CSS shimmer & border trail (zero main-thread JS RAF frames) */
+@keyframes cb-text-shimmer {
+  0% {
+    background-position: 120% center;
+  }
+  55% {
+    background-position: -20% center;
+  }
+  100% {
+    background-position: -20% center;
+  }
 }
 
-.cb-defer-explainer {
+.cb-text-shimmer {
+  background-image: linear-gradient(110deg, #7c3f05 32%, #9a4f06 46%, #1d4ed8 54%, #7c3f05 68%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cb-text-shimmer var(--shimmer-duration, 6.2s) linear infinite;
+}
+
+@keyframes cb-border-trail {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.cb-border-trail-beam {
+  animation: cb-border-trail var(--trail-duration, 6s) linear infinite;
+}
+
+/* Defer offscreen layout/paint on non-sticky sections (zero gsap opacity:0 traps) */
+.cb-defer-section {
   content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
-  overflow: clip;
+  contain-intrinsic-size: auto 740px;
+}
+
+.cb-defer-compact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-text-shimmer {
+    background-image: none;
+    color: var(--signal-text);
+    animation: none !important;
+  }
+
+  .cb-border-trail-wrap {
+    display: none;
+  }
 }

@@ -273,7 +273,7 @@ export function HeroSection() {
       {/* =====================================================================
           SCREEN 2: PORTAL WRAP & UNFOLD CONTINUOUS "HOW WE WORK" STAGE
          ===================================================================== */}
-      <div ref={portalWrapRef} className="cb-defer-explainer relative w-full overflow-x-clip border-b border-[var(--line)] bg-[var(--paper)]">
+      <div ref={portalWrapRef} className="cb-defer-section relative w-full overflow-x-clip border-b border-[var(--line)] bg-[var(--paper)]">
         <div ref={portalStageRef} className="will-change-transform">
           <TechnologyExplainerStage />
         </div>

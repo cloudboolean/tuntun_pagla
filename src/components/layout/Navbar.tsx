@@ -2,7 +2,6 @@ import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Magnet } from "@/components/motion/Magnet";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { PRIMARY_NAV_LINKS } from "@/data/site";
@@ -33,6 +32,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   const triggerRefs = useRef<Partial<Record<MorphMenuKey, HTMLDivElement | null>>>({});
   const closeTimerRef = useRef<number | null>(null);
   const lastScrollYRef = useRef(0);
+  const suppressHoverUntilRef = useRef(0);
 
   const location = useLocation();
 
@@ -81,6 +81,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   const openMorphTab = useCallback(
     (nextKey: MorphMenuKey, linkPath: string) => {
+      if (performance.now() < suppressHoverUntilRef.current) return;
       setHoveringNav(true);
       setHoveredLink(linkPath);
       clearCloseTimer();
@@ -109,12 +110,18 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
     [clearCloseTimer]
   );
 
-  useEffect(() => {
-    setMobileOpen(false);
+  const closeMenuAfterNavigate = useCallback(() => {
+    clearCloseTimer();
+    suppressHoverUntilRef.current = performance.now() + 500;
     setActiveMorph(null);
     setHoveredLink(null);
+    setMobileOpen(false);
+  }, [clearCloseTimer]);
+
+  useEffect(() => {
+    closeMenuAfterNavigate();
     setHidden(false);
-  }, [location.pathname]);
+  }, [location.pathname, closeMenuAfterNavigate]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -198,7 +205,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     )}
                     <NavLink
                       to={item.to}
-                      onClick={() => setActiveMorph(null)}
+                      onClick={closeMenuAfterNavigate}
                       className={`relative z-10 whitespace-nowrap text-[13px] transition-colors xl:text-sm ${
                         isRouteActive || isOpen || hoveredLink === item.to
                           ? "font-semibold text-[var(--ink)]"
@@ -268,23 +275,21 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenCommand}
-              aria-label="Search site"
               aria-keyshortcuts="Control+K Meta+K"
               className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2 text-sm text-[var(--quiet)] transition-colors hover:border-[var(--line)] hover:bg-[var(--paper-card)] hover:text-[var(--ink)] xl:px-2.5"
             >
+              <span className="sr-only">Search site</span>
               <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span aria-hidden="true" className="hidden text-xs font-medium xl:inline">⌘K</span>
             </button>
-            <Magnet strength={5}>
-              <ActionButton
-                to="/contact/"
-                size="sm"
-                className="shrink-0 whitespace-nowrap !rounded-full px-3.5 xl:px-5"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-              </ActionButton>
-            </Magnet>
+            <ActionButton
+              to="/contact/"
+              size="sm"
+              className="shrink-0 whitespace-nowrap !rounded-full px-3.5 xl:px-5"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </ActionButton>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 lg:hidden">
@@ -329,7 +334,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             caretX={caretX}
             onMouseEnter={clearCloseTimer}
             onMouseLeave={scheduleClose}
-            onClose={() => setActiveMorph(null)}
+            onClose={closeMenuAfterNavigate}
           />
         </div>
 

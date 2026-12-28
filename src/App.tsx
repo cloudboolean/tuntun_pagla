@@ -1,6 +1,8 @@
 import { lazy, Suspense, type ComponentType } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/layout/PageShell";
+import { CurvedRouteTransition } from "@/components/motion/CurvedRouteTransition";
+import { HeroRevealPreloader } from "@/components/motion/HeroRevealPreloader";
 import { getRoute, redirects, type SeoRoute } from "@/seo/routes";
 import { LegalPage } from "@/pages/LegalPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -41,10 +43,14 @@ export function App() {
   const pattern = route.kind === "service" ? "/services/:slug"
     : route.kind === "case-study" ? "/work/:slug" : route.path;
   return (
-    <Suspense fallback={null}>
-      <Routes location={route.indexable ? undefined : "/404.html"}>
-        <Route path={pattern} element={<PageShell>{pages[route.kind].element}</PageShell>} />
-      </Routes>
-    </Suspense>
+    <>
+      <HeroRevealPreloader />
+      <CurvedRouteTransition />
+      <Suspense fallback={null}>
+        <Routes location={route.indexable ? undefined : "/404.html"}>
+          <Route path={pattern} element={<PageShell>{pages[route.kind].element}</PageShell>} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }

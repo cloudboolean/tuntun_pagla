@@ -1,35 +1,44 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CaseStudyCard } from "@/components/cards/CaseStudyCard";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { ScrollBlurHeading } from "@/components/motion/MotionPrimitives";
+import { Reveal } from "@/components/motion/Reveal";
 import { ClientWordmarkStrip } from "@/components/sections/ClientWordmarkStrip";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { DraggableWorkShowcase } from "@/components/sections/DraggableWorkShowcase";
 import { FaqExplorer } from "@/components/sections/FaqExplorer";
-import { HeroClientStrip } from "@/components/sections/HeroClientStrip";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { InteractiveServicesShowcase } from "@/components/sections/InteractiveServicesShowcase";
 import { LivingShowcaseSection } from "@/components/sections/LivingShowcaseSection";
+import { ScrollManifestoBand } from "@/components/sections/ScrollManifestoBand";
 import { StatsBand } from "@/components/sections/StatsBand";
+import { StudioFoldersSection } from "@/components/sections/StudioFoldersSection";
 import { TechSpecsSection } from "@/components/sections/TechSpecsSection";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { FAQS } from "@/data/faqs";
-import { CASE_STUDIES } from "@/data/portfolio";
 
 export function HomePage() {
-  const featuredCases = CASE_STUDIES.slice(0, 3);
   const previewFaqs = FAQS.slice(0, 6);
 
   return (
     <>
+      {/* Screen 1 Split Hero + Real Product Deck + Rolling Marquee + Screen 2 Portal-Unfold Explainer */}
       <HeroSection />
-      <HeroClientStrip />
+
+      {/* Wrapped Deck -> Scroll-Scrubbed Fan-Out Asymmetric Bento */}
       <StatsBand />
+
+      {/* 3D Interactive Opening Studio Folders */}
+      <StudioFoldersSection />
+
+      {/* Desktop GSAP Pinned Horizontal Cinema Track / Mobile Draggable Showcase */}
+      <DraggableWorkShowcase />
+
+      {/* Sticky 3D Stacking Studio Boards */}
       <LivingShowcaseSection />
 
-      {/* Interactive App / Capabilities Preview */}
+      {/* Interactive 8-Capabilities Live Console */}
       <SectionWrapper id="capabilities">
         <Container>
           <Reveal>
@@ -38,52 +47,26 @@ export function HomePage() {
         </Container>
       </SectionWrapper>
 
-      {/* Selected Case Studies */}
-      <SectionWrapper id="work">
-        <Container>
-          <Reveal>
-            <SectionHeader
-              eyebrow="Selected Work"
-              title="Systems in daily operation."
-              description="Explore full breakdowns of operational challenges, architecture, and measured business outcomes."
-              action={
-                <Link
-                  to="/work/"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline-offset-[5px] hover:underline"
-                >
-                  <span>View all case studies</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              }
-            />
-          </Reveal>
-          <RevealGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredCases.map((study) => (
-              <RevealItem key={study.slug}>
-                <CaseStudyCard study={study} />
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </SectionWrapper>
+      {/* Scroll-Painted Manifesto + Opposing Kinetic Ribbons */}
+      <ScrollManifestoBand />
 
-      {/* Specs Table (#f2efe7) */}
+      {/* Considered Architecture Specs */}
       <TechSpecsSection />
 
-      {/* Client Partners (Aura Press Room Pattern) */}
+      {/* Client Partners & Production Proof */}
       <ClientWordmarkStrip />
 
-      {/* Aura 2-column FAQ Section */}
+      {/* Two-Column FAQ */}
       <SectionWrapper id="faq" bordered={false}>
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
-              <Eyebrow label="A Little More Clarity" />
-              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
-                Good questions.
-                <br />
-                Clear answers.
-              </h2>
+              <Eyebrow label="A Little More Clarity" dot />
+              <ScrollBlurHeading
+                as="h2"
+                lines={["Good questions.", "Clear answers."]}
+                className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]"
+              />
               <p className="mt-4 max-w-xs text-xs leading-[1.85] text-[var(--quiet)]">
                 Answers on pricing, NDA &amp; IP ownership, cloud security, AI data privacy, and
                 post-launch warranties.
@@ -91,7 +74,7 @@ export function HomePage() {
               <div className="mt-6 flex flex-wrap gap-5 text-xs font-semibold text-[var(--ink)]">
                 <Link
                   to="/faq/"
-                  className="inline-flex items-center gap-1 underline-offset-[5px] hover:underline"
+                  className="inline-flex items-center gap-1 underline-offset-[5px] hover:text-[var(--brand)] hover:underline"
                 >
                   <span>Browse all {FAQS.length} FAQs</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

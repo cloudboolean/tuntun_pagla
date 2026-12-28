@@ -317,3 +317,72 @@ export const CASE_CATEGORIES = [
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((c) => c.slug === slug);
 }
+
+export interface HeroProductSnapshot {
+  slug: string;
+  tabLabel: string;
+  icon: "retail" | "healthcare" | "education" | "crm";
+  title: string;
+  tagline: string;
+  statusTitle: string;
+  statusDetail: string;
+  metricBadge: string;
+  image: string;
+  imageAlt: string;
+}
+
+/**
+ * Shipped CloudBoolean product snapshots featured above the fold on the homepage.
+ * Swap `image` paths with real product UI screenshots placed under
+ * `public/assets/images/products/` whenever new captures are ready.
+ */
+export const HERO_PRODUCT_SNAPSHOTS: HeroProductSnapshot[] = [
+  {
+    slug: "retail-erp-platform",
+    tabLabel: "Retail",
+    icon: "retail",
+    title: "Retail ERP",
+    tagline: "One stock ledger for every store.",
+    statusTitle: "Stock updated",
+    statusDetail: "Across all stores",
+    metricBadge: "-25% operational cost",
+    image: assetUrl("assets/images/case-retail.jpg"),
+    imageAlt: "CloudBoolean Retail ERP point-of-sale and live multi-store stock ledger",
+  },
+  {
+    slug: "healthcare-management-system",
+    tabLabel: "Healthcare",
+    icon: "healthcare",
+    title: "Healthcare Suite",
+    tagline: "Appointments, patient EHR & billing unified.",
+    statusTitle: "Clinic queue synced",
+    statusDetail: "Live across departments",
+    metricBadge: "+40% clinic efficiency",
+    image: assetUrl("assets/images/case-healthcare.jpg"),
+    imageAlt: "CloudBoolean Healthcare Management System clinical workflow dashboard",
+  },
+  {
+    slug: "school-erp",
+    tabLabel: "Education",
+    icon: "education",
+    title: "School ERP",
+    tagline: "Attendance, fees & report cards across campuses.",
+    statusTitle: "Term fees reconciled",
+    statusDetail: "100% digital receipts",
+    metricBadge: "100% digitized ops",
+    image: assetUrl("assets/images/case-school.jpg"),
+    imageAlt: "CloudBoolean School ERP student records and multi-branch administration",
+  },
+  {
+    slug: "sales-crm-platform",
+    tabLabel: "Sales CRM",
+    icon: "crm",
+    title: "Sales CRM",
+    tagline: "Automated lead routing & customer 360 views.",
+    statusTitle: "Pipeline synced",
+    statusDetail: "Real-time deal velocity",
+    metricBadge: "+38% conversion rate",
+    image: assetUrl("assets/images/case-crm.jpg"),
+    imageAlt: "CloudBoolean Sales CRM pipeline analytics and conversion dashboard",
+  },
+];

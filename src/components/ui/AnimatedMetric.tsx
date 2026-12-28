@@ -1,5 +1,5 @@
-import { animate, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 interface ParsedMetric {
   prefix: string;
@@ -28,8 +28,8 @@ interface AnimatedMetricProps {
 }
 
 /**
- * Counts a metric up once when it scrolls into view, while keeping tabular width
- * stable and skipping animation under reduced-motion preferences.
+ * React Bits CountUp + GSAP ScrollTrigger: renders exact target text for SSR and
+ * animates smoothly from zero when scrolled into view while keeping tabular width stable.
  */
 export function AnimatedMetric({
   value,
@@ -37,42 +37,51 @@ export function AnimatedMetric({
   duration = 0.9,
 }: AnimatedMetricProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
-  const reduceMotion = useReducedMotion();
   const parsed = useMemo(() => parseMetric(value), [value]);
   const [display, setDisplay] = useState(value);
 
-  useEffect(() => {
-    if (!parsed) {
-      setDisplay(value);
-      return;
-    }
-    if (reduceMotion) {
-      setDisplay(value);
-      return;
-    }
-    if (!inView) return;
-
-    const controls = animate(0, parsed.target, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate(latest) {
-        const formatted =
-          parsed.decimals > 0
-            ? latest.toFixed(parsed.decimals)
-            : String(Math.round(latest));
-        setDisplay(`${parsed.prefix}${formatted}${parsed.suffix}`);
-      },
-      onComplete() {
+  useGSAP(
+    () => {
+      ensureGsapRegistered();
+      const el = ref.current;
+      if (!el || !parsed || prefersReducedMotion()) {
         setDisplay(value);
-      },
-    });
+        return;
+      }
 
-    return () => controls.stop();
-  }, [inView, parsed, value, duration, reduceMotion]);
+      const counter = { current: 0 };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: el,
+          start: "top 95%",
+          once: true,
+        },
+      });
+
+      tl.to(counter, {
+        current: parsed.target,
+        duration,
+        ease: "expo.out",
+        onStart: () => {
+          setDisplay(`${parsed.prefix}0${parsed.suffix}`);
+        },
+        onUpdate: () => {
+          const formatted =
+            parsed.decimals > 0
+              ? counter.current.toFixed(parsed.decimals)
+              : String(Math.round(counter.current));
+          setDisplay(`${parsed.prefix}${formatted}${parsed.suffix}`);
+        },
+        onComplete: () => {
+          setDisplay(value);
+        },
+      });
+    },
+    { scope: ref, dependencies: [value, duration, parsed] }
+  );
 
   return (
-    <span ref={ref} aria-label={value} className={`tabular-nums ${className}`}>
+    <span ref={ref} aria-label={value} className={`inline-block tabular-nums ${className}`}>
       {display}
     </span>
   );

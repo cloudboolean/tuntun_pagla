@@ -1,8 +1,9 @@
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { trackEvent } from "@/utils/analytics";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { FOOTER_QUICK_LINKS, SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -52,11 +53,60 @@ function SocialIcon({ label }: { label: string }): ReactNode {
 
 export function Footer() {
   const hydrated = useHydrated();
+  const footerRef = useRef<HTMLElement>(null);
+  const footerInnerRef = useRef<HTMLDivElement>(null);
+  const watermarkRef = useRef<HTMLParagraphElement>(null);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
   const [subscribed, setSubscribed] = useState(false);
   const [pagesOpen, setPagesOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+
+  useGSAP(
+    () => {
+      ensureGsapRegistered();
+      if (prefersReducedMotion() || !footerRef.current) return;
+
+      if (footerInnerRef.current) {
+        gsap.fromTo(
+          footerInnerRef.current,
+          { y: -32, scale: 0.975, opacity: 0.62 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+
+      if (watermarkRef.current) {
+        gsap.fromTo(
+          watermarkRef.current,
+          { yPercent: 28, scale: 0.94, opacity: 0.35 },
+          {
+            yPercent: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+    },
+    { scope: footerRef }
+  );
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
@@ -72,8 +122,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-5 pb-7 pt-12 text-[var(--ink)] sm:px-9">
-      <div className="mx-auto max-w-[1340px]">
+    <footer
+      ref={footerRef}
+      className="rounded-b-[10px] bg-[var(--paper-card)] px-5 pb-5 pt-9 text-[var(--ink)] sm:px-9 md:rounded-b-[14px]"
+    >
+      <div ref={footerInnerRef} className="mx-auto max-w-[1340px] will-change-transform">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
@@ -278,7 +331,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--line)] pr-12 pt-5 text-sm text-[var(--quiet)] sm:flex-row sm:items-center sm:pr-14">
+        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--line)] pr-12 pt-4 text-sm text-[var(--quiet)] sm:flex-row sm:items-center sm:pr-14">
           <div className="flex flex-wrap items-center gap-4">
             <span>© {__BUILD_YEAR__} {SITE_CONFIG.brandName}</span>
             <span>Thoughtfully engineered. Built to last.</span>
@@ -294,6 +347,19 @@ export function Footer() {
               Sitemap
             </Link>
           </div>
+        </div>
+
+        {/* MaxiBestOf / Details.so editorial architectural brand strip */}
+        <div
+          aria-hidden="true"
+          className="mt-4 select-none overflow-hidden border-t border-[var(--line)] pt-3 text-center"
+        >
+          <p
+            ref={watermarkRef}
+            className="font-display text-[clamp(32px,8vw,98px)] font-semibold leading-[0.92] tracking-[-0.05em] text-[var(--ink)]/[0.065] transition-colors duration-500 will-change-transform hover:text-[var(--brand)]/[0.12]"
+          >
+            CloudBoolean<sup className="ml-0.5 align-super text-[0.26em] font-medium">™</sup>
+          </p>
         </div>
       </div>
     </footer>

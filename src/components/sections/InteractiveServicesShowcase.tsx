@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Pause, Play } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useEffect, useRef, useState } from "react";
@@ -75,28 +75,7 @@ export function InteractiveServicesShowcase() {
     >
       {/* Left Column — Service Selector List */}
       <div className="lg:col-span-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Eyebrow label="Eight Capabilities" />
-          <button
-            type="button"
-            onClick={() => setLockedByUser((prev) => !prev)}
-            className="hidden cursor-pointer items-center gap-1.5 rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--quiet)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] lg:inline-flex"
-            aria-label={lockedByUser ? "Resume auto-preview across capabilities" : "Pause auto-preview"}
-          >
-            {isAutoCycling ? (
-              <>
-                <Play className="h-2.5 w-2.5 text-[var(--signal-text)]" aria-hidden="true" />
-                <span>Auto-preview</span>
-                <Pause className="h-2.5 w-2.5" aria-hidden="true" />
-              </>
-            ) : (
-              <>
-                <Play className="h-2.5 w-2.5" aria-hidden="true" />
-                <span>{lockedByUser ? "Locked · Resume" : "Paused"}</span>
-              </>
-            )}
-          </button>
-        </div>
+        <Eyebrow label="Eight Capabilities" dot />
         <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
           Your product.
           <br />

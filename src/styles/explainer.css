@@ -4,17 +4,17 @@
    ===================================================================== */
 
 .cbx-stage {
-  --cbx-bg: var(--paper, #fdfcf9);
+  --cbx-bg: var(--paper, #fcfbf8);
   --cbx-surface: #ffffff;
-  --cbx-surface-soft: var(--paper-card, #f4f1ea);
-  --cbx-ink: var(--ink, #1b1815);
-  --cbx-muted: var(--quiet, #3b352f);
-  --cbx-line: var(--line, #d6d0c4);
-  --cbx-amber: var(--signal, #d1831b);
-  --cbx-amber-bright: #e09a34;
-  --cbx-amber-soft: var(--signal-tint, #faf1e2);
-  --cbx-navy: #0a1628;
-  --cbx-royal: #1565c0;
+  --cbx-surface-soft: var(--paper-card, #f6f7fa);
+  --cbx-ink: var(--ink, #0f172a);
+  --cbx-muted: var(--quiet, #4b5563);
+  --cbx-line: var(--line, #e2e6ef);
+  --cbx-amber: var(--brand, #2563eb);
+  --cbx-amber-bright: #3b82f6;
+  --cbx-amber-soft: var(--brand-tint, #eff6ff);
+  --cbx-navy: #0b1120;
+  --cbx-royal: #2563eb;
   --cbx-green: #15803d;
   --cbx-green-soft: #e9f7ee;
   --cbx-red: #dc2626;
@@ -35,27 +35,27 @@
 
 @media (min-width: 1024px) {
   .cbx-stage {
-    height: clamp(540px, calc(100svh - 170px), 680px);
+    height: clamp(560px, calc(100svh - 140px), 700px);
   }
 }
 
-/* Soft parchment glow that dissolves 100% into var(--paper) along top, sides, and bottom */
+/* Soft studio glow that dissolves 100% into var(--paper) along top, sides, and bottom */
 .cbx-ambient-wash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(60% 62% at 50% 52%, rgba(234, 229, 218, 0.52) 0%, rgba(253, 252, 249, 0) 84%),
-    radial-gradient(45% 48% at 76% 28%, rgba(209, 131, 27, 0.08) 0%, rgba(253, 252, 249, 0) 76%),
-    radial-gradient(44% 48% at 18% 76%, rgba(21, 101, 192, 0.05) 0%, rgba(253, 252, 249, 0) 76%);
+    radial-gradient(60% 62% at 50% 52%, rgba(233, 238, 246, 0.55) 0%, rgba(252, 251, 248, 0) 84%),
+    radial-gradient(45% 48% at 76% 28%, rgba(37, 99, 235, 0.08) 0%, rgba(252, 251, 248, 0) 76%),
+    radial-gradient(44% 48% at 18% 76%, rgba(201, 130, 30, 0.06) 0%, rgba(252, 251, 248, 0) 76%);
 }
 
 /* Edge-feathered architectural dot grid */
 .cbx-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(27, 24, 21, 0.115) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
   z-index: 1;

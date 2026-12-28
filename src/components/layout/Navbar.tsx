@@ -1,176 +1,339 @@
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { PRIMARY_NAV_LINKS } from "@/data/site";
+import { Magnet } from "@/components/motion/Magnet";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { PRIMARY_NAV_LINKS } from "@/data/site";
 import { MobileDrawer } from "./MobileDrawer";
-import { ServicesDropdown } from "./ServicesDropdown";
+import { MorphingNavMenu, type MorphMenuKey } from "./MorphingNavMenu";
 
 interface NavbarProps {
   onOpenCommand: () => void;
 }
 
+const MORPH_ORDER: MorphMenuKey[] = ["services", "work", "about"];
+const PATH_TO_MORPH_KEY: Record<string, MorphMenuKey> = {
+  "/services/": "services",
+  "/work/": "work",
+  "/about/": "about",
+};
+
 export function Navbar({ onOpenCommand }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
-  const dropdownWrapperRef = useRef<HTMLDivElement | null>(null);
+  const [activeMorph, setActiveMorph] = useState<MorphMenuKey | null>(null);
+  const [morphDirection, setMorphDirection] = useState(0);
+  const [caretX, setCaretX] = useState(0);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+  const [hidden, setHidden] = useState(false);
+  const [hoveringNav, setHoveringNav] = useState(false);
+
+  const dockRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Partial<Record<MorphMenuKey, HTMLDivElement | null>>>({});
+  const closeTimerRef = useRef<number | null>(null);
+  const lastScrollYRef = useRef(0);
+
   const location = useLocation();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 30, restDelta: 0.001 });
 
+  // Pure GPU auto-hide on downward scroll, instant reveal on upward nudge — zero layout reflow
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    lastScrollYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollYRef.current;
+
+      if (y <= 90) {
+        setHidden(false);
+      } else if (delta > 8 && y > 160) {
+        setHidden(true);
+      } else if (delta < -6) {
+        setHidden(false);
+      }
+
+      lastScrollYRef.current = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    setHoveringNav(false);
+    setHoveredLink(null);
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveMorph(null);
+    }, 130);
+  }, [clearCloseTimer]);
+
+  const openMorphTab = useCallback(
+    (nextKey: MorphMenuKey, linkPath: string) => {
+      setHoveringNav(true);
+      setHoveredLink(linkPath);
+      clearCloseTimer();
+      setActiveMorph((prev) => {
+        if (prev && prev !== nextKey) {
+          const prevIdx = MORPH_ORDER.indexOf(prev);
+          const nextIdx = MORPH_ORDER.indexOf(nextKey);
+          setMorphDirection(nextIdx >= prevIdx ? 1 : -1);
+        } else if (!prev) {
+          setMorphDirection(0);
+        }
+        return nextKey;
+      });
+
+      const triggerEl = triggerRefs.current[nextKey];
+      const dockEl = dockRef.current;
+      if (triggerEl && dockEl) {
+        const tRect = triggerEl.getBoundingClientRect();
+        const dRect = dockEl.getBoundingClientRect();
+        const triggerCenter = tRect.left + tRect.width / 2;
+        const dockCenter = dRect.left + dRect.width / 2;
+        const clamped = Math.max(-180, Math.min(180, triggerCenter - dockCenter));
+        setCaretX(clamped);
+      }
+    },
+    [clearCloseTimer]
+  );
+
   useEffect(() => {
     setMobileOpen(false);
-    setServicesMenuOpen(false);
+    setActiveMorph(null);
+    setHoveredLink(null);
+    setHidden(false);
   }, [location.pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownWrapperRef.current && !dropdownWrapperRef.current.contains(e.target as Node)) {
-        setServicesMenuOpen(false);
+      if (dockRef.current && !dockRef.current.contains(e.target as Node)) {
+        setActiveMorph(null);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setServicesMenuOpen(false);
+        setActiveMorph(null);
         setMobileOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("keydown", handleEscape);
     return () => {
+      clearCloseTimer();
       document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [clearCloseTimer]);
+
+  const isTucked = hidden && !activeMorph && !mobileOpen && !hoveringNav;
+
+  const isPathMatch = (to: string) => {
+    if (to === "/") return location.pathname === "/";
+    return location.pathname === to.slice(0, -1) || location.pathname.startsWith(to);
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-sm">
-      <div className="mx-auto flex h-[76px] w-full max-w-[1380px] items-center justify-between gap-1.5 px-3 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-4 sm:px-9">
-        <BrandMark showSubLabel />
+    <header
+      className={`pointer-events-none sticky top-3 z-40 px-3 pt-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:top-4 sm:px-6 sm:pt-4 ${
+        isTucked ? "-translate-y-[140%] opacity-0" : "translate-y-0 opacity-100"
+      }`}
+    >
+      <div
+        ref={dockRef}
+        onMouseEnter={() => setHoveringNav(true)}
+        onMouseLeave={scheduleClose}
+        className={`relative mx-auto w-full max-w-[1180px] border border-white/95 bg-white/88 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.22),0_0_0_1px_rgba(226,230,239,0.9)] backdrop-blur-xl ${
+          isTucked ? "pointer-events-none" : "pointer-events-auto"
+        } ${mobileOpen ? "rounded-2xl" : "rounded-full"}`}
+      >
+        <div className="flex h-[62px] w-full items-center justify-between gap-1.5 px-4 min-[360px]:gap-2 sm:gap-4 sm:px-7">
+          <BrandMark showSubLabel />
 
-        <nav className="hidden items-center gap-5 xl:gap-6 min-[1160px]:flex" aria-label="Main navigation">
-          {PRIMARY_NAV_LINKS.map((item) => {
-            if (item.to === "/services/") {
-              const isServicesActive = location.pathname === "/services" || location.pathname.startsWith("/services/");
-              return (
-                <div
-                  key={item.to}
-                  ref={dropdownWrapperRef}
-                  className="relative shrink-0"
-                  onMouseEnter={() => setServicesMenuOpen(true)}
-                  onMouseLeave={() => setServicesMenuOpen(false)}
-                >
-                  <div className="inline-flex items-center">
+          {/* Desktop Navigation with Motion Primitives Sliding Hover Pill */}
+          <nav
+            onMouseLeave={() => setHoveredLink(null)}
+            className="hidden items-center gap-1 xl:gap-1.5 min-[1160px]:flex"
+            aria-label="Main navigation"
+          >
+            {PRIMARY_NAV_LINKS.map((item) => {
+              const morphKey = PATH_TO_MORPH_KEY[item.to];
+              const isRouteActive = isPathMatch(item.to);
+              const isPillHere = hoveredLink ? hoveredLink === item.to : isRouteActive;
+
+              if (morphKey) {
+                const isOpen = activeMorph === morphKey;
+
+                return (
+                  <div
+                    key={item.to}
+                    ref={(node) => {
+                      triggerRefs.current[morphKey] = node;
+                    }}
+                    onMouseEnter={() => openMorphTab(morphKey, item.to)}
+                    className="relative inline-flex shrink-0 items-center rounded-full px-3 py-1.5"
+                  >
+                    {isPillHere && (
+                      <motion.span
+                        layoutId="cb-nav-sliding-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 rounded-full ${
+                          hoveredLink === item.to
+                            ? "bg-[var(--brand-tint)] ring-1 ring-[var(--brand-tint-border)]"
+                            : "bg-[var(--paper-card)] ring-1 ring-[var(--line)]"
+                        }`}
+                      />
+                    )}
                     <NavLink
-                      to="/services/"
-                      className={`whitespace-nowrap py-2 text-sm transition-opacity hover:opacity-65 ${
-                        isServicesActive
-                          ? "font-semibold text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-[8px]"
-                          : "font-normal text-[var(--ink)]"
+                      to={item.to}
+                      onClick={() => setActiveMorph(null)}
+                      className={`relative z-10 whitespace-nowrap text-sm transition-colors ${
+                        isRouteActive || isOpen || hoveredLink === item.to
+                          ? "font-semibold text-[var(--ink)]"
+                          : "font-medium text-[var(--ink-soft)]"
                       }`}
                     >
-                      Services
+                      {item.label}
                     </NavLink>
                     <button
                       type="button"
-                      onClick={() => setServicesMenuOpen((v) => !v)}
-                      aria-expanded={servicesMenuOpen}
-                      aria-label="Open services directory"
-                      className="-mr-2 inline-flex h-11 w-9 cursor-pointer items-center justify-center text-[var(--quiet)] hover:text-[var(--ink)]"
+                      onClick={() =>
+                        setActiveMorph((prev) => (prev === morphKey ? null : morphKey))
+                      }
+                      aria-expanded={isOpen}
+                      aria-label={`Open ${item.label} menu`}
+                      className="relative z-10 -mr-1.5 ml-0.5 inline-flex h-6 w-5 cursor-pointer items-center justify-center text-[var(--quiet)] hover:text-[var(--brand)]"
                     >
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform ${
-                          servicesMenuOpen ? "rotate-180" : ""
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[var(--brand)]" : ""
                         }`}
                       />
                     </button>
                   </div>
-                  <AnimatePresence>
-                    {servicesMenuOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 4 }}
-                        transition={{ duration: 0.16 }}
-                        className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
-                      >
-                        <ServicesDropdown
-                          open={servicesMenuOpen}
-                          onClose={() => setServicesMenuOpen(false)}
-                        />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                );
+              }
+
+              return (
+                <div
+                  key={item.to}
+                  onMouseEnter={() => {
+                    clearCloseTimer();
+                    setActiveMorph(null);
+                    setHoveredLink(item.to);
+                  }}
+                  className="relative inline-flex shrink-0 items-center rounded-full"
+                >
+                  {isPillHere && (
+                    <motion.span
+                      layoutId="cb-nav-sliding-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 rounded-full ${
+                        hoveredLink === item.to
+                          ? "bg-[var(--brand-tint)] ring-1 ring-[var(--brand-tint-border)]"
+                          : "bg-[var(--paper-card)] ring-1 ring-[var(--line)]"
+                      }`}
+                    />
+                  )}
+                  <NavLink
+                    to={item.to}
+                    end={item.to === "/"}
+                    className={`relative z-10 whitespace-nowrap px-3.5 py-1.5 text-sm transition-colors ${
+                      isRouteActive || hoveredLink === item.to
+                        ? "font-semibold text-[var(--ink)]"
+                        : "font-medium text-[var(--ink-soft)]"
+                    }`}
+                  >
+                    {item.label}
+                  </NavLink>
                 </div>
               );
-            }
+            })}
+          </nav>
 
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) =>
-                  `shrink-0 whitespace-nowrap py-2 text-sm transition-opacity hover:opacity-65 ${
-                    isActive
-                      ? "font-semibold text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-[8px]"
-                      : "font-normal text-[var(--ink)]"
-                  }`
-                }
+          <div className="hidden shrink-0 items-center gap-2 xl:gap-3 min-[1160px]:flex">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Search site"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2.5 text-sm text-[var(--quiet)] transition-colors hover:border-[var(--line)] hover:bg-[var(--paper-card)] hover:text-[var(--ink)]"
+            >
+              <Search className="h-4 w-4 shrink-0" />
+              <span className="hidden text-xs font-medium xl:inline">⌘K</span>
+            </button>
+            <Magnet strength={5}>
+              <ActionButton
+                to="/contact/"
+                size="sm"
+                className="shrink-0 whitespace-nowrap !rounded-full px-5"
               >
-                {item.label}
-              </NavLink>
-            );
-          })}
-        </nav>
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              </ActionButton>
+            </Magnet>
+          </div>
 
-        <div className="hidden shrink-0 items-center gap-3 xl:gap-4 min-[1160px]:flex">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            aria-label="Search site"
-            className="inline-flex h-11 cursor-pointer items-center gap-1.5 px-2 text-sm text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
-          >
-            <Search className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden xl:inline">Search</span>
-          </button>
-          <ActionButton to="/contact/" size="sm" className="shrink-0 whitespace-nowrap">
-            Start a Project
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-          </ActionButton>
+          <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 min-[1160px]:hidden">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Search site"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white/90 text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-label="Toggle navigation menu"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white/90 text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 min-[1160px]:hidden">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            aria-label="Search site"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
+        {/* Subtle reading progress hairline clipped cleanly inside the rounded pill */}
+        {!mobileOpen && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 bottom-0 h-[2px] overflow-hidden rounded-full"
           >
-            <Search className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] min-[375px]:h-10 min-[375px]:w-10"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            <motion.div
+              style={{ scaleX }}
+              className="h-full origin-left bg-gradient-to-r from-[var(--brand)] via-[#3b82f6] to-[var(--signal)]"
+            />
+          </div>
+        )}
+
+        {/* Shared Desktop Morphing Dropdown anchored cleanly below the floating pill */}
+        <div className="hidden min-[1160px]:block">
+          <MorphingNavMenu
+            activeTab={activeMorph}
+            direction={morphDirection}
+            caretX={caretX}
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
+            onClose={() => setActiveMorph(null)}
+          />
         </div>
+
+        <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
       </div>
-
-      <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
-
-      {/* Scroll reading progress hairline */}
-      <motion.div
-        style={{ scaleX }}
-        className="h-[2px] origin-left bg-[var(--signal)]"
-      />
     </header>
   );
 }

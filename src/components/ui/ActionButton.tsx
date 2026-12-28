@@ -43,8 +43,8 @@ const VARIANT_CLASSES: Record<Variant, string> = {
 
 const SIZE_CLASSES: Record<Size, string> = {
   sm: "px-4 py-2.5 min-h-[38px]",
-  md: "px-5 py-3 min-h-[43px]",
-  lg: "px-6 py-3.5 min-h-[46px]",
+  md: "px-5 py-3 min-h-[44px]",
+  lg: "px-6 py-3.5 min-h-[48px]",
 };
 
 export function ActionButton(props: ButtonProps) {
@@ -52,19 +52,31 @@ export function ActionButton(props: ButtonProps) {
   const paddingClass = variant === "ghost" ? "" : SIZE_CLASSES[size];
   const classes = `${VARIANT_CLASSES[variant]} ${paddingClass} gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
 
+  const animatedLabel =
+    variant === "ghost" ? (
+      children
+    ) : (
+      <span className="cb-roll-text">
+        <span className="cb-roll-primary">{children}</span>
+        <span aria-hidden="true" className="cb-roll-clone">
+          {children}
+        </span>
+      </span>
+    );
+
   const content = rightMeta ? (
     <>
-      <span className="inline-flex items-center gap-2">{children}</span>
+      {animatedLabel}
       <span
         aria-hidden="true"
         className={`h-4 w-px ${
           variant === "primary" ? "bg-[var(--btn-divider-light)]" : "bg-[var(--line-strong)]"
         }`}
       />
-      <span className="inline-flex items-center gap-2 font-medium opacity-90">{rightMeta}</span>
+      <span className="inline-flex items-center gap-1.5 font-medium opacity-90">{rightMeta}</span>
     </>
   ) : (
-    children
+    animatedLabel
   );
 
   if ("to" in props && props.to !== undefined) {

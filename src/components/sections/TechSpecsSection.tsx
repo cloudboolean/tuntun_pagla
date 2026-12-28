@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
+import { ensureGsapRegistered, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 const ARCHITECTURE_SPECS = [
   {
@@ -30,6 +32,32 @@ const ARCHITECTURE_SPECS = [
 ];
 
 export function TechSpecsSection() {
+  const listRef = useRef<HTMLDListElement>(null);
+
+  useGSAP(
+    () => {
+      ensureGsapRegistered();
+      if (!listRef.current || prefersReducedMotion()) return;
+      const rows = listRef.current.querySelectorAll(".cb-spec-row");
+      if (!rows.length) return;
+
+      gsap.from(rows, {
+        y: 16,
+        opacity: 0,
+        duration: 0.52,
+        stagger: 0.07,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: listRef.current,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    },
+    { scope: listRef }
+  );
+
   return (
     <SectionWrapper id="specs" tone="specs">
       <Container>
@@ -59,13 +87,13 @@ export function TechSpecsSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <dl className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
+            <dl ref={listRef} className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
               {ARCHITECTURE_SPECS.map((row) => (
                 <div
                   key={row.label}
-                  className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  className="cb-spec-row group grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <dt className="text-[13px] font-semibold text-[var(--ink)] sm:col-span-4">
+                  <dt className="text-[13px] font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--signal-text)] sm:col-span-4">
                     {row.label}
                   </dt>
                   <dd className="text-[13px] leading-[1.8] text-[var(--quiet)] sm:col-span-8">

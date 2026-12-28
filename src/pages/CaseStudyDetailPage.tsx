@@ -1,7 +1,7 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers, Maximize2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SlidingTabs } from "@/components/motion/SlidingTabs";
@@ -25,6 +25,16 @@ export function CaseStudyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const study = slug ? getCaseStudyBySlug(slug) : undefined;
   const [compareView, setCompareView] = useState<CompareView>("both");
+  const [snapshotZoomOpen, setSnapshotZoomOpen] = useState(false);
+
+  useEffect(() => {
+    if (!snapshotZoomOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSnapshotZoomOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [snapshotZoomOpen]);
 
   if (!study) {
     return <NotFoundPage />;
@@ -72,11 +82,11 @@ export function CaseStudyDetailPage() {
               </div>
             </div>
 
-            <div className="rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] p-6 lg:col-span-4">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
+            <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.16)] lg:col-span-4">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--quiet)]">
                 Measured Impact
               </span>
-              <div className="mt-2 inline-flex items-baseline rounded-[3px] border border-[var(--signal-tint-border)] bg-[var(--signal-tint)] px-3 py-1 font-display text-3xl font-medium tracking-[-0.03em] text-[var(--signal-text)] sm:text-4xl">
+              <div className="mt-2.5 inline-flex items-baseline rounded-lg border border-[var(--brand-tint-border)] bg-[var(--brand-tint)] px-3.5 py-1.5 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--brand)] sm:text-4xl">
                 <AnimatedMetric value={study.outcomeMetric} />
               </div>
               <p className="mt-2 text-xs font-semibold text-[var(--ink)]">{study.outcomeLabel}</p>
@@ -101,16 +111,72 @@ export function CaseStudyDetailPage() {
             </div>
           </div>
 
-          <Reveal className="mt-10 overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--plane)]">
+          <Reveal className="group relative mt-10 overflow-hidden rounded-2xl border border-[var(--line)] bg-slate-950 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.22)]">
             <img
               src={study.image}
               width={1024}
               height={704}
               fetchPriority="high"
               alt={study.imageAlt}
-              className="media-warm aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
+              onClick={() => setSnapshotZoomOpen(true)}
+              className="media-warm aspect-[16/10] w-full cursor-zoom-in object-cover sm:aspect-[21/10]"
             />
+            <button
+              type="button"
+              onClick={() => setSnapshotZoomOpen(true)}
+              aria-label={`Inspect ${study.title} snapshot fullscreen`}
+              className="absolute bottom-4 right-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/65 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition-all hover:border-white/60 hover:bg-slate-950/85"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              <span>Inspect fullscreen</span>
+            </button>
           </Reveal>
+
+          <AnimatePresence>
+            {snapshotZoomOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setSnapshotZoomOpen(false)}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${study.title} fullscreen snapshot`}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#0f172a] shadow-2xl"
+                >
+                  <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+                    <span className="font-display text-sm font-medium text-white sm:text-base">
+                      {study.title} — {study.outcomeMetric} {study.outcomeLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSnapshotZoomOpen(false)}
+                      aria-label="Close fullscreen snapshot"
+                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white hover:bg-white/20"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <div className="bg-slate-950 p-2 sm:p-4">
+                    <img
+                      src={study.image}
+                      alt={study.imageAlt}
+                      className="max-h-[78vh] w-full rounded-xl object-contain"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </Container>
       </section>
 

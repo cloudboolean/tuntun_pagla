@@ -10,3 +10,6 @@ emailjs-templates
 
 # Local Netlify folder
 .netlify
+
+# Local reference videos / scratch media
+/Video-*.mp4

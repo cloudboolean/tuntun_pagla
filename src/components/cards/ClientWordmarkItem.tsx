@@ -1,5 +1,6 @@
-import { logoSources } from "@/utils/responsiveImages";
+import { SpotlightCard } from "@/components/motion/SpotlightCard";
 import type { NormalTestimonialAuthor } from "@/types";
+import { logoSources } from "@/utils/responsiveImages";
 
 interface ClientWordmarkItemProps {
   client: NormalTestimonialAuthor;
@@ -7,8 +8,12 @@ interface ClientWordmarkItemProps {
 
 export function ClientWordmarkItem({ client }: ClientWordmarkItemProps) {
   return (
-    <div className="flex items-center gap-3.5 rounded-[3px] border border-[var(--line)] bg-[var(--paper-card)] px-3.5 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[3px_3px_0_var(--signal)]">
-      <div className="logo-plate flex h-14 aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--logo-border)]">
+    <SpotlightCard
+      enableRipple
+      spotlightColor="rgba(37, 99, 235, 0.1)"
+      className="flex items-center gap-3.5 rounded-xl border border-[var(--line)] bg-white px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)]/55 hover:shadow-[0_14px_30px_-16px_rgba(37,99,235,0.28)]"
+    >
+      <div className="logo-plate flex h-14 aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--logo-border)]">
         <img
           src={client.logo}
           srcSet={logoSources(client.logo)}
@@ -24,6 +29,6 @@ export function ClientWordmarkItem({ client }: ClientWordmarkItemProps) {
         <div className="truncate text-sm font-semibold text-[var(--ink)]">{client.company}</div>
         <div className="truncate text-xs text-[var(--quiet)]">{client.sector}</div>
       </div>
-    </div>
+    </SpotlightCard>
   );
 }

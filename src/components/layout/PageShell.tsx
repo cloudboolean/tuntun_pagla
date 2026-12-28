@@ -1,6 +1,7 @@
 import { MotionConfig, motion } from "motion/react";
 import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -69,7 +70,11 @@ export function PageShell({ children }: PageShellProps) {
       }
     }
 
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (window.__cbLenis) {
+      window.__cbLenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
   }, [pathname, search, hash, key, navigationType]);
 
   useEffect(() => {
@@ -86,6 +91,7 @@ export function PageShell({ children }: PageShellProps) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider />
       <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
         <div className="site-frame flex min-h-[calc(100vh-20px)] flex-col md:min-h-[calc(100vh-36px)]">
           <a
@@ -94,19 +100,24 @@ export function PageShell({ children }: PageShellProps) {
           >
             Skip to content
           </a>
-          <Navbar onOpenCommand={() => { setSearchLoaded(true); setCommandOpen(true); }} />
-          <motion.main
-            key={pathname}
-            id="main-content"
-            tabIndex={-1}
-            className="flex-1"
-            initial={hydrated ? { opacity: 0, y: 6 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {children}
-          </motion.main>
-          <Footer />
+          {/* Solid upper page curtain covering 100% from y=0 to bottom of main so sticky footer never bleeds behind transparent navbar */}
+          <div className="relative z-20 flex flex-1 flex-col rounded-t-[10px] rounded-b-[20px] bg-[var(--paper)] shadow-[0_34px_82px_-24px_rgba(11,17,32,0.34)] md:rounded-t-[14px] sm:rounded-b-[26px]">
+            <Navbar onOpenCommand={() => { setSearchLoaded(true); setCommandOpen(true); }} />
+            <motion.main
+              key={pathname}
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1"
+              initial={hydrated ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {children}
+            </motion.main>
+          </div>
+          <div className="lg:sticky lg:bottom-0 lg:z-10">
+            <Footer />
+          </div>
         </div>
         <ScrollToTopButton />
         {searchLoaded && (

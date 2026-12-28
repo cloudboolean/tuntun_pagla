@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, Fragment } from "react";
-import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Pause, Play, Rocket, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Rocket } from "lucide-react";
 import { Link } from "react-router-dom";
 import "@/styles/explainer.css";
 
@@ -20,11 +20,6 @@ const SPRINT_GATES = [
   { tag: "Release", title: "Zero-Downtime Release", desc: "CI/CD cutover & monitoring.", status: "v2.4 deployed ✓" },
 ] as const;
 
-function formatTimecode(sec: number): string {
-  const clamped = Math.max(0, Math.min(DURATION_SECONDS, Math.floor(sec)));
-  return `00:${String(clamped).padStart(2, "0")}`;
-}
-
 export function TechnologyExplainerStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, "");
@@ -32,7 +27,6 @@ export function TechnologyExplainerStage() {
   const rightGradId = `cbx-rib-right-${uid}`;
 
   const [elapsed, setElapsed] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [manualSyncOverride, setManualSyncOverride] = useState<boolean | null>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -54,8 +48,6 @@ export function TechnologyExplainerStage() {
   };
 
   useEffect(() => {
-    if (!playing) return;
-
     let rafId = 0;
     let lastTs: number | null = null;
 
@@ -73,7 +65,7 @@ export function TechnologyExplainerStage() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [playing]);
+  }, []);
 
   let activeBeat = BEATS.length - 1;
   for (let i = 0; i < BEATS.length; i++) {
@@ -149,19 +141,13 @@ export function TechnologyExplainerStage() {
     setElapsed(gateTime);
   };
 
-  const handleRestart = () => {
-    setManualSyncOverride(null);
-    setElapsed(0);
-    setPlaying(true);
-  };
-
   return (
     <div
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       data-explainer-stage="true"
-      className={`cbx-stage ${!playing ? "cbx-paused" : ""}`}
+      className="cbx-stage"
       aria-label="Interactive CloudBoolean architecture overview"
     >
       <div className="cbx-ambient-wash" aria-hidden="true" />
@@ -184,39 +170,16 @@ export function TechnologyExplainerStage() {
       </svg>
 
       <div className="cbx-inner">
-        {/* Top-Right Playback Controls inside the scrolled video stage only (zero left text) */}
-        <div className="cbx-hud-top-right">
-          <div className="cbx-controls" aria-label="Playback controls">
-            <div className="cbx-time-display" aria-live="off">
-              <span className="cbx-eq" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-              <span className="font-semibold text-[var(--ink)]">{formatTimecode(elapsed)}</span>
-              <span className="text-[var(--quiet)]">/ 00:28</span>
-            </div>
-
-            <span className="cbx-ctrl-sep" aria-hidden="true" />
-
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause overview animation" : "Play overview animation"}
-              aria-pressed={!playing}
-              className="cbx-ctrl-btn cbx-ctrl-primary"
-            >
-              {playing ? <Pause className="h-3 w-3" /> : <Play className="ml-0.5 h-3 w-3" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleRestart}
-              aria-label="Restart overview from beginning"
-              className="cbx-ctrl-btn cbx-ctrl-secondary"
-            >
-              <RotateCcw className="h-3 w-3" />
-            </button>
+        {/* Clean Ambient Editorial Header — continuous loop with zero timer or play/pause chrome */}
+        <div className="cbx-hud-top">
+          <div className="flex items-center gap-3">
+            <span className="h-[1.5px] w-5 rounded-full bg-[var(--signal)]" aria-hidden="true" />
+            <span className="font-display text-sm font-semibold tracking-[-0.01em] text-[var(--ink)] sm:text-base">
+              How we work
+            </span>
+          </div>
+          <div className="rounded-full border border-[var(--line)] bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)] backdrop-blur-sm">
+            {BEATS[activeBeat]?.label}
           </div>
         </div>
 

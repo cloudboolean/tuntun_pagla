@@ -10,7 +10,7 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -18,6 +18,7 @@ import { BorderTrail } from "@/components/motion/MotionPrimitives";
 import { HERO_PRODUCT_SNAPSHOTS, type HeroProductSnapshot } from "@/data/portfolio";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { useIdleReady } from "@/hooks/useIdleReady";
 import { prefersReducedMotion } from "@/lib/gsap";
 import { casePhotoSources } from "@/utils/responsiveImages";
 
@@ -39,6 +40,7 @@ function TabIcon({ icon, className }: { icon: HeroProductSnapshot["icon"]; class
 export function HeroProductDeck() {
   const uid = useId().replace(/:/g, "");
   const hydrated = useHydrated();
+  const idleReady = useIdleReady();
   const prefersReduced = useReducedMotion();
   const reducedMotion = hydrated && (Boolean(prefersReduced) || prefersReducedMotion());
 
@@ -82,14 +84,14 @@ export function HeroProductDeck() {
     };
   }, [hydrated, reducedMotion]);
 
-  // Auto-advance only when motion is allowed, not hovered, not paused, and no lightbox open
+  // Auto-advance only after first interaction/idle when motion is allowed, not hovered, not paused, and no lightbox open
   useEffect(() => {
-    if (!hydrated || isPaused) return;
+    if (!hydrated || !idleReady || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_PRODUCT_SNAPSHOTS.length);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [hydrated, isPaused]);
+  }, [hydrated, idleReady, isPaused]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const card = cardRef.current;
@@ -151,7 +153,7 @@ export function HeroProductDeck() {
           className="relative aspect-[16/10.5] w-full overflow-hidden bg-[#0b1120] sm:aspect-[16/10]"
         >
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <m.div
               key={current.slug}
               initial={reducedMotion ? false : { opacity: 0.35, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -175,7 +177,7 @@ export function HeroProductDeck() {
                   className="h-full w-full object-cover"
                 />
               </picture>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {/* Top & rich bottom editorial gradients for crystal WCAG AA text legibility */}
@@ -200,7 +202,7 @@ export function HeroProductDeck() {
                     }`}
                   >
                     {idx === activeIndex && (
-                      <motion.span
+                      <m.span
                         key={`seg-${activeIndex}-${isPaused}`}
                         initial={{ scaleX: isPaused ? 1 : 0 }}
                         animate={{ scaleX: 1 }}
@@ -247,7 +249,7 @@ export function HeroProductDeck() {
 
           {/* Floating Live Telemetry Pill */}
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <m.div
               key={`pill-${current.slug}`}
               initial={reducedMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -268,13 +270,13 @@ export function HeroProductDeck() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {/* Bottom Overlay Title + Subline + Circular Action Arrow */}
           <div className="absolute inset-x-4 bottom-3.5 z-20 flex items-end justify-between gap-4 sm:inset-x-5 sm:bottom-5">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={`caption-${current.slug}`}
                 initial={reducedMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -291,7 +293,7 @@ export function HeroProductDeck() {
                 <p className="mt-1 line-clamp-1 text-xs text-slate-100 sm:text-[13.5px]">
                   {current.tagline}
                 </p>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             <Link
@@ -359,7 +361,7 @@ export function HeroProductDeck() {
         createPortal(
           <AnimatePresence>
             {lightboxItem && (
-              <motion.div
+              <m.div
                 ref={dialogRef}
                 tabIndex={-1}
                 initial={{ opacity: 0 }}
@@ -372,7 +374,7 @@ export function HeroProductDeck() {
                 aria-modal="true"
                 aria-label={`${lightboxItem.title} snapshot preview`}
               >
-                <motion.div
+                <m.div
                   initial={reducedMotion ? false : { opacity: 0, scale: 0.95, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -416,8 +418,8 @@ export function HeroProductDeck() {
                       className="max-h-[75vh] w-full rounded-xl object-contain"
                     />
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>,
           document.body

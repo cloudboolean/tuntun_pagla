@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { m } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -29,6 +29,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   const [hoveringNav, setHoveringNav] = useState(false);
 
   const dockRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Partial<Record<MorphMenuKey, HTMLDivElement | null>>>({});
   const closeTimerRef = useRef<number | null>(null);
   const lastScrollYRef = useRef(0);
@@ -36,13 +37,20 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   const location = useLocation();
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 30, restDelta: 0.001 });
-
-  // Pure GPU auto-hide on downward scroll, instant reveal on upward nudge — zero layout reflow
+  // Pure GPU auto-hide on downward scroll + native reading-progress bar (zero motion scroll hooks)
   useEffect(() => {
     if (typeof window === "undefined") return;
     lastScrollYRef.current = window.scrollY;
+
+    const updateProgress = (y: number) => {
+      const bar = progressBarRef.current;
+      if (!bar) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, y / maxScroll));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    updateProgress(window.scrollY);
 
     const onScroll = () => {
       const y = window.scrollY;
@@ -57,6 +65,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       }
 
       lastScrollYRef.current = y;
+      updateProgress(y);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -192,7 +201,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     className="relative inline-flex shrink-0 items-center rounded-full px-2 py-1.5 xl:px-3"
                   >
                     {isPillHere && (
-                      <motion.span
+                      <m.span
                         layoutId="cb-nav-sliding-pill"
                         transition={{ type: "spring", stiffness: 420, damping: 34 }}
                         aria-hidden="true"
@@ -244,7 +253,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   className="relative inline-flex shrink-0 items-center rounded-full"
                 >
                   {isPillHere && (
-                    <motion.span
+                    <m.span
                       layoutId="cb-nav-sliding-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                       aria-hidden="true"
@@ -319,9 +328,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 bottom-0 h-[2px] overflow-hidden rounded-full"
           >
-            <motion.div
-              style={{ scaleX }}
-              className="h-full origin-left bg-gradient-to-r from-[var(--brand)] via-[#3b82f6] to-[var(--signal)]"
+            <div
+              ref={progressBarRef}
+              style={{ transform: "scaleX(0)" }}
+              className="h-full origin-left bg-gradient-to-r from-[var(--brand)] via-[#3b82f6] to-[var(--signal)] transition-transform duration-75 ease-out will-change-transform"
             />
           </div>
         )}

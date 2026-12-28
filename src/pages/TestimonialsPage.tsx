@@ -1,6 +1,6 @@
 import { logoSources } from "@/utils/responsiveImages";
 import { LayoutGrid, List, Users, Video } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import { useHydrated, useHydratedSearchParams } from "@/hooks/useHydratedSearchParams";
 import { NormalTestimonialCard } from "@/components/cards/NormalTestimonialCard";
@@ -107,7 +107,7 @@ export function TestimonialsPage() {
       <SectionWrapper bordered={false} className="pt-8 sm:pt-12">
         <Container>
           <AnimatePresence mode="wait" initial={hydrated}>
-            <motion.div
+            <m.div
               key={panel}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -211,7 +211,7 @@ export function TestimonialsPage() {
                   ))}
                 </RevealGroup>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </Container>
       </SectionWrapper>

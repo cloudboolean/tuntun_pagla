@@ -4,11 +4,24 @@ import {
   basePath, notFound, pageSource, redirects, render, renderHead, routes, site,
 } from "../dist-ssr/entry-server.js";
 
-const template = readFileSync("dist/index.html", "utf8");
+let template = readFileSync("dist/index.html", "utf8");
 const root = '<div id="root"></div>';
 const head = "<!--seo-head-->";
 if (!template.includes(head) || !template.includes(root)) {
   throw new Error("Missing SEO or React insertion point in index.html");
+}
+
+// Inline the primary stylesheet (~17 KiB gzipped) to eliminate the render-blocking CSS network hop.
+// Since navigation after first load is client-side routed, each visitor downloads HTML only once.
+const cssLinkPattern = /<link\s+rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/;
+const cssMatch = template.match(cssLinkPattern);
+if (cssMatch) {
+  const href = cssMatch[1];
+  const relPath = href.startsWith(basePath) ? href.slice(basePath.length) : href.replace(/^\//, "");
+  const cssFilePath = join("dist", relPath);
+  const cssContent = readFileSync(cssFilePath, "utf8");
+  template = template.replace(cssLinkPattern, () => `<style>${cssContent}</style>`);
+  unlinkSync(cssFilePath);
 }
 
 function emit(file, html) {
@@ -48,11 +61,11 @@ for (const page of [...routes, notFound]) {
   const body = await render(page.path);
   const lcpPreload =
     page.kind === "home" || page.kind === "work"
-      ? `\n  <link rel="preload" as="image" type="image/webp" imagesrcset="${basePath}assets/images/case-retail-640.webp 640w, ${basePath}assets/images/case-retail.webp 1024w" imagesizes="${
+      ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${basePath}assets/images/case-retail-640.webp 640w, ${basePath}assets/images/case-retail.webp 1024w" imagesizes="${
           page.kind === "home" ? "(min-width: 1024px) 48vw, 86vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 86vw"
-        }" fetchpriority="high">`
+        }" fetchpriority="high">\n  `
       : "";
-  const html = template.replace(head, () => preloads(page) + lcpPreload + "\n  " + renderHead(page))
+  const html = template.replace(head, () => lcpPreload + preloads(page) + "\n  " + renderHead(page))
     .replace(root, () => '<div id="root">' + body + '</div>');
   emit(file, html);
 }

@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
@@ -28,7 +28,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           ref={dialog}
           tabIndex={-1}
           initial={{ opacity: 0 }}
@@ -41,7 +41,7 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
           aria-label={title}
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
@@ -67,8 +67,8 @@ export function ModalDialog({ open, onClose, title, subtitle, children }: ModalD
               </button>
             </div>
             <div className="max-h-[84dvh] overflow-y-auto p-4 sm:p-6">{children}</div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body

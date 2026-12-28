@@ -1,6 +1,7 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
+import { useIdleReady } from "@/hooks/useIdleReady";
 import { prefersReducedMotion } from "@/lib/gsap";
 
 /* ==========================================================================
@@ -27,7 +28,7 @@ export function TextEffect({
   const prefersReduced = useReducedMotion();
   const reduced = hydrated && Boolean(prefersReduced);
   const segments = per === "char" ? children.split("") : children.split(/(\s+)/);
-  const MotionTag = motion[as];
+  const MotionTag = m[as];
 
   return (
     <MotionTag
@@ -49,7 +50,7 @@ export function TextEffect({
           return <span key={`ws-${index}`}>{segment}</span>;
         }
         return (
-          <motion.span
+          <m.span
             key={`${segment}-${index}`}
             variants={{
               hidden: { opacity: 0, y: 10 },
@@ -62,7 +63,7 @@ export function TextEffect({
             className="inline-block will-change-transform"
           >
             {segment}
-          </motion.span>
+          </m.span>
         );
       })}
     </MotionTag>
@@ -226,6 +227,7 @@ export function RotatingBlurText({
   charClassName = "",
 }: RotatingBlurTextProps) {
   const hydrated = useHydrated();
+  const idleReady = useIdleReady();
   const prefersReduced = useReducedMotion();
   const reduced = hydrated && Boolean(prefersReduced);
   const [index, setIndex] = useState(0);
@@ -237,7 +239,7 @@ export function RotatingBlurText({
   );
 
   useEffect(() => {
-    if (!hydrated || reduced || paused || phrases.length <= 1) return;
+    if (!hydrated || !idleReady || reduced || paused || phrases.length <= 1) return;
     if (typeof window !== "undefined" && prefersReducedMotion()) return;
 
     const timer = window.setInterval(() => {
@@ -245,7 +247,7 @@ export function RotatingBlurText({
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [hydrated, reduced, paused, phrases.length, intervalMs]);
+  }, [hydrated, idleReady, reduced, paused, phrases.length, intervalMs]);
 
   const activePhrase = reduced ? (phrases[0] ?? "") : (phrases[index] ?? phrases[0] ?? "");
   const words = activePhrase.split(" ");
@@ -265,11 +267,11 @@ export function RotatingBlurText({
       </span>
 
       <span className="col-start-1 row-start-1 overflow-hidden py-[0.08em] -my-[0.08em]">
-        {!hydrated || reduced ? (
+        {!hydrated || !idleReady || reduced ? (
           <span className={`inline-block ${charClassName}`}>{phrases[0]}</span>
         ) : (
           <AnimatePresence mode="wait" initial={false}>
-            <motion.span
+            <m.span
               key={activePhrase}
               initial="enter"
               animate="center"
@@ -290,7 +292,7 @@ export function RotatingBlurText({
                   key={`${activePhrase}-w-${wordIdx}`}
                   className="inline-flex whitespace-nowrap"
                 >
-                  <motion.span
+                  <m.span
                     variants={{
                       enter: { y: "105%", opacity: 0 },
                       center: {
@@ -307,11 +309,11 @@ export function RotatingBlurText({
                     className={`inline-block ${charClassName}`}
                   >
                     {word}
-                  </motion.span>
+                  </m.span>
                   {wordIdx < words.length - 1 ? <span>&nbsp;</span> : null}
                 </span>
               ))}
-            </motion.span>
+            </m.span>
           </AnimatePresence>
         )}
       </span>
@@ -336,7 +338,7 @@ export function ScrollBlurHeading({
   const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
   const shouldAnimate = hydrated && !prefersReduced;
-  const MotionTag = motion[as];
+  const MotionTag = m[as];
 
   let wordOffset = 0;
 
@@ -359,7 +361,7 @@ export function ScrollBlurHeading({
                   key={`${word}-${lineIdx}-${wIdx}`}
                   className="inline-block overflow-hidden py-[0.06em] -my-[0.06em] align-bottom"
                 >
-                  <motion.span
+                  <m.span
                     variants={{
                       hidden: { y: "95%", opacity: 0 },
                       visible: {
@@ -376,7 +378,7 @@ export function ScrollBlurHeading({
                   >
                     {word}
                     {wIdx < words.length - 1 ? "\u00A0" : ""}
-                  </motion.span>
+                  </m.span>
                 </span>
               );
             })}

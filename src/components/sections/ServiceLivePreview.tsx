@@ -1,5 +1,5 @@
 import { Check, CheckCircle2, Cloud, Cpu, Layers, RefreshCw, Sparkles, Wifi, WifiOff } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useState } from "react";
 import type { ServiceItem } from "@/types";
 
@@ -90,7 +90,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
                 <div key={bar.label} className="flex items-center gap-2 text-[10px]">
                   <span className="w-9 shrink-0 font-semibold text-[var(--quiet)]">{bar.label}</span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
-                    <motion.div
+                    <m.div
                       initial={false}
                       animate={{ width: `${bar.pct}%` }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -452,7 +452,7 @@ export function ServiceLivePreview({ service, compact = false }: ServiceLivePrev
               <div key={s.label} className="flex items-center gap-2 text-[10px]">
                 <span className="w-10 shrink-0 font-semibold text-[var(--quiet)]">{s.label}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
-                  <motion.div
+                  <m.div
                     initial={false}
                     animate={{ width: `${s.pct}%` }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}

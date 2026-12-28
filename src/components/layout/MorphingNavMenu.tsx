@@ -1,5 +1,5 @@
 import { ArrowUpRight, Compass, HelpCircle, MessageSquareQuote, Sparkles } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon } from "@/components/ui/AppIcon";
@@ -79,7 +79,7 @@ export function MorphingNavMenu({
   return (
     <AnimatePresence>
       {activeTab && (
-        <motion.div
+        <m.div
           key="morph-menu-shell"
           initial={{ opacity: 0, y: 10, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -90,7 +90,7 @@ export function MorphingNavMenu({
           className="pointer-events-auto absolute left-0 right-0 top-full z-50 flex justify-center pt-2.5"
         >
           {/* Floating Glass Shell that morphs smoothly between widths & heights */}
-          <motion.div
+          <m.div
             animate={{
               width: PANEL_WIDTHS[activeTab],
               height: contentHeight,
@@ -112,7 +112,7 @@ export function MorphingNavMenu({
             />
 
             {/* Sliding Indicator Bar inside top edge tracking hovered trigger */}
-            <motion.div
+            <m.div
               aria-hidden="true"
               animate={{ x: caretX }}
               transition={{ type: "spring", stiffness: 420, damping: 34 }}
@@ -122,7 +122,7 @@ export function MorphingNavMenu({
             {/* Inner Directional Slide Viewport */}
             <div ref={measureRef} className="w-full">
               <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-                <motion.div
+                <m.div
                   key={activeTab}
                   custom={direction}
                   variants={{
@@ -313,11 +313,11 @@ export function MorphingNavMenu({
                       </div>
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -17,7 +17,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.nav
+        <m.nav
           key="mobile-drawer"
           aria-label="Mobile navigation"
           initial={{ opacity: 0, y: -6 }}
@@ -96,7 +96,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
               </ActionButton>
             </div>
           </div>
-        </motion.nav>
+        </m.nav>
       )}
     </AnimatePresence>
   );

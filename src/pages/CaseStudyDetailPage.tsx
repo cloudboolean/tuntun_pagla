@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Layers, Maximize2, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
 import { useCallback, useRef, useState } from "react";
@@ -139,7 +139,7 @@ export function CaseStudyDetailPage() {
             createPortal(
               <AnimatePresence>
                 {snapshotZoomOpen && (
-                  <motion.div
+                  <m.div
                     ref={dialogRef}
                     tabIndex={-1}
                     initial={{ opacity: 0 }}
@@ -152,7 +152,7 @@ export function CaseStudyDetailPage() {
                     aria-modal="true"
                     aria-label={`${study.title} fullscreen snapshot`}
                   >
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.96 }}
@@ -181,8 +181,8 @@ export function CaseStudyDetailPage() {
                           className="max-h-[78vh] w-full rounded-xl object-contain"
                         />
                       </div>
-                    </motion.div>
-                  </motion.div>
+                    </m.div>
+                  </m.div>
                 )}
               </AnimatePresence>,
               document.body
@@ -215,7 +215,7 @@ export function CaseStudyDetailPage() {
           </div>
 
           <AnimatePresence mode="wait" initial={hydrated}>
-            <motion.div
+            <m.div
               key={compareView}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -270,7 +270,7 @@ export function CaseStudyDetailPage() {
                   </div>
                 </div>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </Container>
       </SectionWrapper>

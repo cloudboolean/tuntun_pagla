@@ -185,7 +185,7 @@ export function HeroSection() {
             <div className="hero-marquee-track items-center py-0.5">
               {/* Track Half A (2 passes so wide/4K monitors stay edge-to-edge seamless) */}
               <div className="flex shrink-0 items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5">
-                {NORMAL_TESTIMONIAL_AUTHORS.map((client, idx) => {
+                {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
                   const dest = getClientDestination(client.id);
                   return (
                     <Link
@@ -201,7 +201,7 @@ export function HeroSection() {
                         sizes="(min-width: 640px) 118px, 98px"
                         width={800}
                         height={440}
-                        loading={idx < 4 ? "eager" : "lazy"}
+                        loading="lazy"
                         decoding="async"
                         alt={`${client.company} logo`}
                         className="h-full w-full object-cover"

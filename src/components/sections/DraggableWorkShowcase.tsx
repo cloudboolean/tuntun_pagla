@@ -12,8 +12,7 @@ import {
 } from "lucide-react";
 import {
   AnimatePresence,
-  animate,
-  motion,
+  m,
   useMotionValue,
   useTransform,
 } from "motion/react";
@@ -289,22 +288,26 @@ export function DraggableWorkShowcase() {
       const exitX = (direction === 1 ? -1 : 1) * (viewportTier === "desktop" ? 380 : 280);
       const exitY = dragY.get() + 24;
 
-      const xAnim = animate(dragX, exitX, {
-        duration: 0.2,
-        ease: [0.32, 0.72, 0, 1],
-      });
-      const yAnim = animate(dragY, exitY, {
-        duration: 0.2,
-        ease: [0.32, 0.72, 0, 1],
-      });
-
-      Promise.all([xAnim.finished, yAnim.finished]).finally(() => {
-        dragX.set(0);
-        dragY.set(0);
-        setIsFlipped(false);
-        setActiveIndex(nextIdx);
-        isAnimatingDealRef.current = false;
-      });
+      import("@/lib/motionFeatures")
+        .then(({ animate }) => {
+          const xAnim = animate(dragX, exitX, {
+            duration: 0.2,
+            ease: [0.32, 0.72, 0, 1],
+          });
+          const yAnim = animate(dragY, exitY, {
+            duration: 0.2,
+            ease: [0.32, 0.72, 0, 1],
+          });
+          return Promise.all([xAnim.finished, yAnim.finished]);
+        })
+        .catch(() => {})
+        .finally(() => {
+          dragX.set(0);
+          dragY.set(0);
+          setIsFlipped(false);
+          setActiveIndex(nextIdx);
+          isAnimatingDealRef.current = false;
+        });
     },
     [activeIndex, totalCards, reducedMotion, viewportTier, dragX, dragY, resetDragInstant]
   );
@@ -411,8 +414,15 @@ export function DraggableWorkShowcase() {
       dragX.set(0);
       dragY.set(0);
     } else {
-      animate(dragX, 0, DECK_SPRING);
-      animate(dragY, 0, DECK_SPRING);
+      import("@/lib/motionFeatures")
+        .then(({ animate }) => {
+          animate(dragX, 0, DECK_SPRING);
+          animate(dragY, 0, DECK_SPRING);
+        })
+        .catch(() => {
+          dragX.set(0);
+          dragY.set(0);
+        });
     }
   };
 
@@ -601,7 +611,7 @@ export function DraggableWorkShowcase() {
                 pose.role === "prev-2";
 
               return (
-                <motion.div
+                <m.div
                   key={study.slug}
                   initial={false}
                   animate={{
@@ -619,7 +629,7 @@ export function DraggableWorkShowcase() {
                 >
                   {isActive ? (
                     /* ACTIVE TOP PLAYING CARD: Draggable + 3D Flippable */
-                    <motion.div
+                    <m.div
                       style={{
                         x: dragX,
                         y: dragY,
@@ -635,23 +645,23 @@ export function DraggableWorkShowcase() {
                       }`}
                     >
                       {/* Drag Direction Deal Badges */}
-                      <motion.div
+                      <m.div
                         aria-hidden="true"
                         style={{ opacity: nextDealCueOpacity }}
                         className="pointer-events-none absolute -top-3.5 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[var(--brand-tint-border)] bg-white px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)] shadow-sm"
                       >
                         Deal Next →
-                      </motion.div>
-                      <motion.div
+                      </m.div>
+                      <m.div
                         aria-hidden="true"
                         style={{ opacity: prevDealCueOpacity }}
                         className="pointer-events-none absolute -top-3.5 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[var(--signal-tint-border)] bg-white px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--signal-text)] shadow-sm"
                       >
                         ← Previous Card
-                      </motion.div>
+                      </m.div>
 
                       {/* 3D Flipper Container */}
-                      <motion.div
+                      <m.div
                         animate={{ rotateY: isFlipped ? 180 : 0 }}
                         transition={reducedMotion ? INSTANT_TRANSITION : FLIP_SPRING}
                         className="cb-card-preserve-3d relative h-full w-full"
@@ -900,8 +910,8 @@ export function DraggableWorkShowcase() {
                             </Link>
                           </div>
                         </article>
-                      </motion.div>
-                    </motion.div>
+                      </m.div>
+                    </m.div>
                   ) : isPeeking ? (
                     /* LAYERED PEEKING PLAYING CARD BEHIND ACTIVE CARD (single clickable surface, zero nested controls) */
                     <button
@@ -982,7 +992,7 @@ export function DraggableWorkShowcase() {
                       className="h-[462px] w-full rounded-[22px] border border-[var(--line)] bg-white sm:h-[472px]"
                     />
                   )}
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -1052,7 +1062,7 @@ export function DraggableWorkShowcase() {
         createPortal(
           <AnimatePresence>
             {lightboxStudy && (
-              <motion.div
+              <m.div
                 ref={dialogRef}
                 tabIndex={-1}
                 initial={{ opacity: 0 }}
@@ -1065,7 +1075,7 @@ export function DraggableWorkShowcase() {
                 aria-modal="true"
                 aria-label={`${lightboxStudy.title} snapshot preview`}
               >
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.94, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -1110,8 +1120,8 @@ export function DraggableWorkShowcase() {
                       className="max-h-[75vh] w-full rounded-xl object-contain"
                     />
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>,
           document.body

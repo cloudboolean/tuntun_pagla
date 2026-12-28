@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -132,7 +132,7 @@ export function InteractiveServicesShowcase() {
                   </span>
                 </button>
                 {isSelected && isAutoCycling && (
-                  <motion.span
+                  <m.span
                     key={`progress-${active.slug}`}
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
@@ -145,7 +145,7 @@ export function InteractiveServicesShowcase() {
                 {/* Inline preview drawer on phones/tablets (< lg) */}
                 <AnimatePresence initial={false}>
                   {isSelected && (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -196,7 +196,7 @@ export function InteractiveServicesShowcase() {
                           </Link>
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -233,7 +233,7 @@ export function InteractiveServicesShowcase() {
             </div>
 
             <AnimatePresence mode="wait" initial={hydrated}>
-              <motion.div
+              <m.div
                 key={active.slug}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -272,7 +272,7 @@ export function InteractiveServicesShowcase() {
                     role="img"
                     aria-label={`${active.workflow.length}-phase delivery roadmap`}
                   >
-                    <motion.div
+                    <m.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -342,7 +342,7 @@ export function InteractiveServicesShowcase() {
 
                 {/* Content inside screen */}
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <m.div
                     key={`${active.slug}-${previewTab}`}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -354,7 +354,7 @@ export function InteractiveServicesShowcase() {
                       <ServiceLivePreview service={active} />
                     ) : previewTab === "overview" ? (
                       active.deliverables.map((del, dIdx) => (
-                        <motion.div
+                        <m.div
                           key={del.title}
                           initial={{ opacity: 0, x: -4 }}
                           animate={{ opacity: 1, x: 0 }}
@@ -370,11 +370,11 @@ export function InteractiveServicesShowcase() {
                               {del.description}
                             </div>
                           </div>
-                        </motion.div>
+                        </m.div>
                       ))
                     ) : (
                       active.workflow.map((w, wIdx) => (
-                        <motion.div
+                        <m.div
                           key={w.step}
                           initial={{ opacity: 0, x: -4 }}
                           animate={{ opacity: 1, x: 0 }}
@@ -392,10 +392,10 @@ export function InteractiveServicesShowcase() {
                               {w.detail}
                             </div>
                           </div>
-                        </motion.div>
+                        </m.div>
                       ))
                     )}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
 
                 {/* Bottom inside-screen link */}
@@ -414,7 +414,7 @@ export function InteractiveServicesShowcase() {
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             {/* Home bar */}

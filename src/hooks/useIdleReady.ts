@@ -60,6 +60,18 @@ function ensureScheduled() {
 }
 
 /**
+ * Promise that resolves as soon as the user interacts (scroll/wheel/touch/pointer/mouse/key)
+ * or once the post-load idle fallback fires.
+ */
+export function waitForIdleReady(): Promise<void> {
+  if (settled || typeof window === "undefined") return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    listeners.add(resolve);
+    ensureScheduled();
+  });
+}
+
+/**
  * Returns `false` during SSR and critical first-paint hydration, then flips `true`
  * immediately upon first user interaction (scroll/wheel/touch/pointer/mouse/key)
  * or after the post-load idle fallback timer so initial Lighthouse TBT stays minimal.

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useId } from "react";
 
 interface AccordionItemProps {
@@ -46,7 +46,7 @@ export function AccordionItem({
         </span>
       </button>
 
-      <motion.div
+      <m.div
         id={panelId}
         aria-hidden={!isOpen}
         inert={!isOpen}
@@ -58,7 +58,7 @@ export function AccordionItem({
         <div className="pb-5 pr-8 text-xs leading-[1.9] text-[var(--quiet)] sm:text-[13px]">
           {answer}
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

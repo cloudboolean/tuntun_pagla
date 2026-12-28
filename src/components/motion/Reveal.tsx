@@ -1,4 +1,4 @@
-import { inView, motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
 
@@ -25,7 +25,17 @@ function useEntrance(immediate: boolean) {
     if (node.getBoundingClientRect().top < window.innerHeight) return;
 
     setWaiting(true);
-    return inView(node, () => setWaiting(false));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setWaiting(false);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [immediate, reduced]);
 
   return {
@@ -38,7 +48,7 @@ function useEntrance(immediate: boolean) {
 export function Reveal({ children, delay = 0, immediate = false, className = "" }: RevealProps) {
   const entrance = useEntrance(immediate);
   return (
-    <motion.div
+    <m.div
       {...entrance}
       variants={{
         hidden: { opacity: 0.92, y: immediate ? 8 : 10, transition: { duration: 0 } },
@@ -48,26 +58,26 @@ export function Reveal({ children, delay = 0, immediate = false, className = "" 
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function RevealGroup({ children, immediate = false, className = "" }: Omit<RevealProps, "delay">) {
   const entrance = useEntrance(immediate);
   return (
-    <motion.div
+    <m.div
       {...entrance}
       variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.045 } } }}
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function RevealItem({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div
+    <m.div
       variants={{
         hidden: { opacity: 0.92, y: 8, transition: { duration: 0 } },
         visible: {
@@ -79,6 +89,6 @@ export function RevealItem({ children, className = "" }: { children: ReactNode; 
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

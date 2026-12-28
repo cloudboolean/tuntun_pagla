@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { ReactNode } from "react";
 
 export interface TabOption<T extends string> {
@@ -68,7 +68,7 @@ export function SlidingTabs<T extends string>({
             }`}
           >
             {active && (
-              <motion.span
+              <m.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 className="absolute inset-0 rounded-[3px] bg-[var(--ink)]"

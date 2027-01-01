@@ -113,6 +113,7 @@ export function PageShell({ children }: PageShellProps) {
           </a>
           {/* Solid upper page curtain covering 100% from y=0 to bottom of main so sticky footer never bleeds behind transparent navbar */}
           <div className="relative z-20 flex flex-1 flex-col rounded-t-[10px] rounded-b-[20px] bg-[var(--paper)] shadow-[0_34px_82px_-24px_rgba(11,17,32,0.34)] md:rounded-t-[14px] sm:rounded-b-[26px]">
+            <div aria-hidden="true" className="cb-arch-rails" />
             <Navbar onOpenCommand={() => { setSearchLoaded(true); setCommandOpen(true); }} />
             <m.main
               key={pathname}
@@ -126,7 +127,7 @@ export function PageShell({ children }: PageShellProps) {
               {children}
             </m.main>
           </div>
-          <div className="lg:sticky lg:bottom-0 lg:z-10">
+          <div className="cb-sticky-footer">
             <Footer />
           </div>
         </div>

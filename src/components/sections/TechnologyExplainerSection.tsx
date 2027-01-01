@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, Fragment, type KeyboardEvent } from "react";
-import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Pause, Play, Rocket, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Check, CheckCircle2, ChevronRight, Rocket } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { useHydrated } from "@/hooks/useHydratedSearchParams";
@@ -133,15 +133,13 @@ export function TechnologyExplainerStage() {
   const rightGradId = `cbx-rib-right-${uid}`;
 
   const [inView, setInView] = useState(false);
-  const [userPlayOverride, setUserPlayOverride] = useState<boolean | null>(null);
   const [manualSyncOverride, setManualSyncOverride] = useState<boolean | null>(null);
   const [snap, setSnap] = useState<ExplainerSnapshot>(() => computeSnapshot(0, null));
 
   manualSyncRef.current = manualSyncOverride;
 
-  // Default to still when prefers-reduced-motion is active; allow explicit play/pause override
-  const isPlaying = userPlayOverride !== null ? userPlayOverride : !reducedMotion;
-  const shouldTick = hydrated && inView && isPlaying;
+  // Respect prefers-reduced-motion automatically while playing continuously when visible
+  const shouldTick = hydrated && inView && !reducedMotion;
 
   // Observe viewport intersection so offscreen explainer consumes 0 CPU during initial load
   useEffect(() => {
@@ -245,14 +243,6 @@ export function TechnologyExplainerStage() {
     setSnap(computeSnapshot(gateTime, null));
   };
 
-  const handleReplay = () => {
-    setManualSyncOverride(null);
-    elapsedRef.current = 0;
-    syncProgressDom(0);
-    setSnap(computeSnapshot(0, null));
-    setUserPlayOverride(true);
-  };
-
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
     const count = BEATS.length;
     let nextIdx: number | null = null;
@@ -302,7 +292,7 @@ export function TechnologyExplainerStage() {
       </svg>
 
       <div className="cbx-inner">
-        {/* Clean Editorial Header + Accessible Pause / Replay Controls */}
+        {/* Clean Editorial Header */}
         <div className="cbx-hud-top">
           <div className="flex items-center gap-3">
             <span className="h-[1.5px] w-5 rounded-full bg-[var(--signal)]" aria-hidden="true" />
@@ -310,29 +300,8 @@ export function TechnologyExplainerStage() {
               How we work
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="rounded-full border border-[var(--line)] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)]">
-              {BEATS[activeBeat]?.label}
-            </div>
-            <button
-              type="button"
-              onClick={() => setUserPlayOverride((prev) => !(prev ?? !reducedMotion))}
-              aria-pressed={!isPlaying}
-              aria-label={isPlaying ? "Pause overview animation" : "Play overview animation"}
-              title={isPlaying ? "Pause overview" : "Play overview"}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
-            >
-              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            </button>
-            <button
-              type="button"
-              onClick={handleReplay}
-              aria-label="Replay overview from chapter one"
-              title="Replay overview"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--line-strong)] bg-white text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
+          <div className="rounded-full border border-[var(--line)] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-dark)]">
+            {BEATS[activeBeat]?.label}
           </div>
         </div>
 

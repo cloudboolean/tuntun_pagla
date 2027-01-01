@@ -17,6 +17,7 @@ import {
 interface ContactFormProps {
   defaultService?: string;
   defaultProject?: string;
+  defaultBrief?: string;
   defaultModel?: string;
   defaultCall?: boolean;
 }
@@ -57,6 +58,7 @@ const SERVICE_CHOICES = [
 export function ContactForm({
   defaultService = "",
   defaultProject = "",
+  defaultBrief = "",
   defaultModel = "",
   defaultCall = false,
 }: ContactFormProps) {
@@ -76,7 +78,11 @@ export function ContactForm({
   const [requestNda, setRequestNda] = useState(false);
   const [consentAllowed, setConsentAllowed] = useState(false);
   const [message, setMessage] = useState(
-    defaultProject ? `Interested in building something similar to ${defaultProject}. ` : ""
+    defaultBrief
+      ? defaultBrief
+      : defaultProject
+        ? `Interested in building something similar to ${defaultProject}. `
+        : ""
   );
 
   const userEditedServiceRef = useRef(false);
@@ -105,13 +111,15 @@ export function ContactForm({
   }, [defaultService]);
 
   useEffect(() => {
-    if (defaultProject) {
+    if (defaultBrief && !userEditedMessageRef.current) {
+      setMessage(defaultBrief);
+    } else if (defaultProject) {
       setProjectContext(defaultProject);
       if (!userEditedMessageRef.current) {
         setMessage(`Interested in building something similar to ${defaultProject}. `);
       }
     }
-  }, [defaultProject]);
+  }, [defaultBrief, defaultProject]);
 
   useEffect(() => {
     if (defaultModel && !userEditedModelRef.current) {

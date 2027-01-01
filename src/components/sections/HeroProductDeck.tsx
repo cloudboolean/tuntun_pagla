@@ -143,7 +143,9 @@ export function HeroProductDeck() {
         onPointerLeave={handlePointerLeave}
         className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[0_28px_72px_-28px_rgba(15,23,42,0.22),0_4px_18px_-6px_rgba(37,99,235,0.08)] will-change-transform"
       >
-        <BorderTrail size={110} duration={7} />
+        <div className="hidden sm:block">
+          <BorderTrail size={110} duration={7} />
+        </div>
 
         {/* Main Product Snapshot Stage */}
         <div

@@ -104,13 +104,16 @@ export function LivingShowcaseSection() {
   return (
     <section
       ref={sectionRef}
-      className="overflow-x-clip border-b border-[var(--line)] bg-[var(--paper-split)] py-16 sm:py-24"
+      className="cb-defer-mobile overflow-x-clip border-b border-[var(--line)] bg-[var(--paper-split)] py-16 sm:py-24"
     >
       <Container>
         <div className="max-w-2xl">
           <Eyebrow label="How We Deliver" dot />
-          <h2 className="font-display mt-3 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[46px]">
-            Direct engineers. Clear milestones.
+          <h2 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[46px]">
+            Direct engineers.{" "}
+            <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+              Clear milestones.
+            </em>
           </h2>
           <p className="mt-3.5 text-sm leading-[1.8] text-[var(--quiet)] sm:text-base">
             Senior engineers on every build, two-week staging demos, and full repository ownership.

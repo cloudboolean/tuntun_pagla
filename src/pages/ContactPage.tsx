@@ -11,6 +11,7 @@ export function ContactPage() {
   const [searchParams] = useHydratedSearchParams();
   const preselectedService = searchParams.get("service") ?? "";
   const preselectedProject = searchParams.get("project") ?? "";
+  const preselectedBrief = searchParams.get("brief") ?? "";
   const preselectedModel = searchParams.get("model") ?? "";
   const preselectedCall = searchParams.get("call") === "1";
 
@@ -140,6 +141,7 @@ export function ContactPage() {
               <ContactForm
                 defaultService={preselectedService}
                 defaultProject={preselectedProject}
+                defaultBrief={preselectedBrief}
                 defaultModel={preselectedModel}
                 defaultCall={preselectedCall}
               />

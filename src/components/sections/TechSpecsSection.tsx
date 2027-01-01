@@ -37,8 +37,11 @@ export function TechSpecsSection() {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <Eyebrow label="Technical Stack" />
-              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
-                Proven tools your team can own.
+              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[44px]">
+                Proven tools your team{" "}
+                <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+                  can own.
+                </em>
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
                 Standard, well-supported technologies your own engineers can audit, hire for, and

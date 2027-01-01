@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Layers,
   Maximize2,
-  MoveHorizontal,
   RotateCcw,
   RotateCw,
   X,
@@ -36,20 +35,10 @@ import { casePhotoSources } from "@/utils/responsiveImages";
 interface PlayingCardDeckItem {
   study: CaseStudy;
   durationBadge: string;
-  chipLabel: string;
   suitPip: string;
 }
 
 const SUIT_PIPS = ["◆", "✚", "▲", "◉", "■", "✦"] as const;
-
-const CHIP_LABEL_OVERRIDES: Record<string, string> = {
-  "retail-erp-platform": "Retail ERP",
-  "healthcare-management-system": "Healthcare",
-  "school-erp": "School ERP",
-  "sales-crm-platform": "Sales CRM",
-  "d2c-ecommerce-website": "D2C Store",
-  "digital-marketing-campaign": "Growth",
-};
 
 /**
  * Typed deck configuration derived directly from CASE_STUDIES so adding or
@@ -58,7 +47,6 @@ const CHIP_LABEL_OVERRIDES: Record<string, string> = {
 const PLAYING_CARDS_DECK: PlayingCardDeckItem[] = CASE_STUDIES.map((study, index) => ({
   study,
   durationBadge: study.timeline.split("·")[0].trim().toUpperCase(),
-  chipLabel: CHIP_LABEL_OVERRIDES[study.slug] ?? study.category,
   suitPip: SUIT_PIPS[index % SUIT_PIPS.length],
 }));
 
@@ -499,8 +487,11 @@ export function DraggableWorkShowcase() {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <Eyebrow label="Selected Work" dot />
-            <h2 className="font-display mt-2 text-2xl font-normal leading-[1.1] tracking-[-0.03em] text-[var(--ink)] sm:text-3xl lg:text-[40px]">
-              Systems in daily operation.
+            <h2 className="font-display mt-2 text-2xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-3xl lg:text-[42px]">
+              Systems in{" "}
+              <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+                daily operation.
+              </em>
             </h2>
           </div>
 
@@ -564,21 +555,8 @@ export function DraggableWorkShowcase() {
           aria-label="Systems in daily operation interactive card deck. Use left and right arrow keys to cycle cards, or press Space to flip the active card."
           data-flipped={isFlipped ? "true" : "false"}
           tabIndex={0}
-          className="relative mt-5 rounded-3xl border border-[var(--line)] bg-[var(--paper-card)]/65 px-3 pb-4 pt-9 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 sm:mt-6 sm:px-6 sm:pb-5 sm:pt-7"
+          className="relative mt-5 rounded-3xl border border-[var(--line)] bg-[var(--paper-card)]/65 px-3 py-5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 sm:mt-6 sm:px-6 sm:py-6"
         >
-          {/* Subtle Architectural Corner Registration Marks on the Light Tabletop */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-4 select-none font-mono text-[10px] tracking-[0.16em] text-[var(--ink-soft)]/55"
-          >
-            + DECK / 0{totalCards}
-          </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-4 hidden select-none font-mono text-[10px] tracking-[0.16em] text-[var(--ink-soft)]/55 sm:inline"
-          >
-            DRAG · CLICK · SPACE TO FLIP +
-          </span>
 
           {/* Subtle ambient tabletop illumination */}
           <div
@@ -995,64 +973,6 @@ export function DraggableWorkShowcase() {
                 </m.div>
               );
             })}
-          </div>
-
-          {/* Bottom Deck Index Strip & Subtle Controls Cue */}
-          <div className="relative z-20 mt-5 flex flex-col items-center justify-between gap-3 pt-1 sm:flex-row">
-            <div
-              role="group"
-              aria-label="Jump to case study card"
-              className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-start"
-            >
-              {PLAYING_CARDS_DECK.map((item, index) => {
-                const selected = index === activeIndex;
-                return (
-                  <button
-                    key={item.study.slug}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => selectIndex(index)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors ${
-                      selected
-                        ? "border-[var(--brand)] bg-[var(--brand-tint)] text-[var(--brand-dark)]"
-                        : "border-[var(--line)] bg-white text-[var(--quiet)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
-                    }`}
-                  >
-                    <span className="font-mono text-[10px]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{item.chipLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-3 text-[11.5px] font-medium text-[var(--quiet)]">
-              <span className="inline-flex items-center gap-1.5">
-                <MoveHorizontal className="h-3.5 w-3.5 text-[var(--brand-dark)]" aria-hidden="true" />
-                <span>Drag card to deal</span>
-              </span>
-              <span aria-hidden="true" className="text-[var(--line-strong)]">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={toggleFlip}
-                className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[var(--brand-dark)] underline-offset-4 hover:underline"
-              >
-                {isFlipped ? (
-                  <>
-                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                    <span>Show front</span>
-                  </>
-                ) : (
-                  <>
-                    <RotateCw className="h-3 w-3" aria-hidden="true" />
-                    <span>Flip for specs</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
         </div>
       </Container>

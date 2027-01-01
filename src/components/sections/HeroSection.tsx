@@ -109,11 +109,11 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <h1 className="font-display mt-3 text-[27px] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--ink)] min-[360px]:text-[32px] min-[400px]:text-[36px] sm:mt-4 sm:text-[48px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
+                <h1 className="font-display mt-3 text-[27px] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--ink)] min-[360px]:text-[32px] min-[400px]:text-[36px] sm:mt-4 sm:text-[48px] lg:text-[46px] xl:text-[56px] 2xl:text-[62px]">
                   <span className="block text-[var(--ink)]">
                     Custom software.
                   </span>{" "}
-                  <span className="block text-[var(--brand-dark)]">
+                  <span className="font-editorial block text-[1.14em] leading-[1.0] text-[var(--brand-dark)] sm:whitespace-nowrap">
                     <RotatingBlurText
                       phrases={HERO_ROTATING_OUTCOMES}
                       intervalMs={3400}
@@ -121,20 +121,21 @@ export function HeroSection() {
                   </span>
                 </h1>
 
-                <p className="mt-3 max-w-[490px] text-[14px] leading-[1.65] text-[var(--quiet)] sm:mt-5 sm:text-[16px] sm:leading-[1.7]">
-                  We create intelligent software, cloud systems, and measurable SEO funnels that
-                  replace manual spreadsheets and scattered tools.
+                <p className="mt-3 max-w-[540px] text-[14px] leading-[1.65] text-[var(--quiet)] sm:mt-5 sm:text-[15.5px] sm:leading-[1.72]">
+                  We create intelligent software, deliver reliable cloud solutions, and drive
+                  meaningful digital growth — helping businesses simplify operations, connect
+                  seamlessly, and reach more customers.
                 </p>
 
-                <div className="mt-5 grid grid-cols-1 gap-2.5 min-[350px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+                <div className="mt-5 grid grid-cols-1 gap-2.5 min-[430px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                   <Magnet strength={5} className="w-full sm:w-auto">
                     <ActionButton
                       to="/contact/#inquiry-form"
                       size="lg"
+                      arrowChip
                       className="w-full whitespace-nowrap !px-4 text-[13px] sm:w-auto sm:!px-6 sm:text-[13.5px]"
                     >
                       <span>Start a Project</span>
-                      <ArrowUpRight className="h-4 w-4 shrink-0" />
                     </ActionButton>
                   </Magnet>
 
@@ -151,7 +152,7 @@ export function HeroSection() {
                   </Magnet>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center text-xs text-[var(--quiet)] sm:mt-5">
+                <div className="mt-4 flex flex-wrap items-center text-xs text-[var(--quiet)] sm:mt-5">
                   <span className="inline-flex items-center gap-1.5 font-medium">
                     <Clock className="h-3.5 w-3.5 text-[var(--ink-soft)]" aria-hidden="true" />
                     <span>We reply within one business day.</span>
@@ -209,7 +210,7 @@ export function HeroSection() {
                     </Link>
                   );
                 })}
-                {NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+                {NORMAL_TESTIMONIAL_AUTHORS.slice(0, 4).map((client) => {
                   const dest = getClientDestination(client.id);
                   return (
                     <Link
@@ -240,12 +241,12 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="hero-marquee-duplicate flex shrink-0 items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5"
               >
-                {[0, 1].flatMap((pass) =>
-                  NORMAL_TESTIMONIAL_AUTHORS.map((client) => {
+                {[...NORMAL_TESTIMONIAL_AUTHORS, ...NORMAL_TESTIMONIAL_AUTHORS.slice(0, 4)].map(
+                  (client, idx) => {
                     const dest = getClientDestination(client.id);
                     return (
                       <Link
-                        key={`${client.id}-b${pass}`}
+                        key={`${client.id}-b${idx}`}
                         to={dest.to}
                         tabIndex={-1}
                         className="logo-plate group relative flex h-[54px] aspect-[20/11] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--logo-border)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_8px_18px_-8px_rgba(37,99,235,0.35)] sm:h-[64px]"
@@ -262,7 +263,7 @@ export function HeroSection() {
                         />
                       </Link>
                     );
-                  })
+                  }
                 )}
               </div>
             </div>

@@ -56,7 +56,6 @@ export function Footer() {
   const hydrated = useHydrated();
   const idleReady = useIdleReady();
   const footerRef = useRef<HTMLElement>(null);
-  const footerInnerRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
@@ -68,30 +67,10 @@ export function Footer() {
     (gsap) => {
       if (prefersReducedMotion() || !footerRef.current) return;
 
-      if (footerInnerRef.current) {
-        gsap.fromTo(
-          footerInnerRef.current,
-          { y: -28, scale: 0.98, opacity: 0.7, force3D: true },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            force3D: true,
-            scrollTrigger: {
-              trigger: footerRef.current,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.4,
-            },
-          }
-        );
-      }
-
       if (watermarkRef.current) {
         gsap.fromTo(
           watermarkRef.current,
-          { yPercent: 24, scale: 0.95, opacity: 0.35, force3D: true },
+          { yPercent: 18, scale: 0.96, opacity: 0.45, force3D: true },
           {
             yPercent: 0,
             scale: 1,
@@ -128,10 +107,10 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="rounded-b-[10px] bg-[var(--paper-card)] px-5 pb-5 pt-9 text-[var(--ink)] sm:px-9 md:rounded-b-[14px]"
+      className="rounded-b-[10px] bg-[var(--paper-card)] px-5 pb-4 pt-12 text-[var(--ink)] sm:px-9 sm:pt-14 md:rounded-b-[14px]"
     >
-      <div ref={footerInnerRef} className="mx-auto max-w-[1340px] will-change-transform">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1340px]">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-9">
           {/* Brand column */}
           <div className="lg:col-span-4">
             <BrandMark size="lg" showSubLabel />
@@ -185,7 +164,7 @@ export function Footer() {
             </h2>
             <ul
               id="footer-pages-list"
-              className={`mt-3 space-y-2.5 text-sm md:mt-4 md:block ${pagesOpen ? "block" : "hidden"}`}
+              className={`mt-3 space-y-2 text-sm md:mt-3.5 md:block ${pagesOpen ? "block" : "hidden"}`}
             >
               {FOOTER_QUICK_LINKS.map((item) => (
                 <li key={item.to}>
@@ -223,7 +202,7 @@ export function Footer() {
             </h2>
             <ul
               id="footer-capabilities-list"
-              className={`mt-3 space-y-2.5 text-sm md:mt-4 md:block ${
+              className={`mt-3 space-y-2 text-sm md:mt-3.5 md:block ${
                 servicesOpen ? "block" : "hidden"
               }`}
             >
@@ -280,7 +259,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mt-6 border-t border-[var(--line)] pt-5">
+            <div className="mt-4 border-t border-[var(--line)] pt-4">
               <h3 className="[font-family:Manrope,system-ui,sans-serif] text-sm font-semibold text-[var(--ink)]">
                 Quarterly engineering brief
               </h3>
@@ -355,11 +334,11 @@ export function Footer() {
         {/* Editorial architectural brand watermark strip (rendered as decorative SVG to satisfy WCAG contrast) */}
         <div
           aria-hidden="true"
-          className="mt-4 select-none overflow-hidden border-t border-[var(--line)] pt-3 text-center"
+          className="mt-4 select-none overflow-hidden border-t border-[var(--line)] pt-2.5 text-center"
         >
           <div
             ref={watermarkRef}
-            className="mx-auto max-w-[920px] text-[var(--ink)]/[0.065] transition-colors duration-500 will-change-transform hover:text-[var(--brand)]/[0.12]"
+            className="mx-auto max-w-[740px] text-[var(--ink)]/[0.065] transition-colors duration-500 will-change-transform hover:text-[var(--brand)]/[0.12]"
           >
             <svg
               viewBox="0 0 920 118"

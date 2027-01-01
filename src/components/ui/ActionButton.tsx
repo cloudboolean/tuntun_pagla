@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
@@ -7,6 +8,7 @@ type Size = "sm" | "md" | "lg";
 interface BaseProps {
   children: ReactNode;
   rightMeta?: ReactNode;
+  arrowChip?: boolean;
   variant?: Variant;
   size?: Size;
   className?: string;
@@ -48,7 +50,14 @@ const SIZE_CLASSES: Record<Size, string> = {
 };
 
 export function ActionButton(props: ButtonProps) {
-  const { children, rightMeta, variant = "primary", size = "md", className = "" } = props;
+  const {
+    children,
+    rightMeta,
+    arrowChip = false,
+    variant = "primary",
+    size = "md",
+    className = "",
+  } = props;
   const paddingClass = variant === "ghost" ? "" : SIZE_CLASSES[size];
   const classes = `${VARIANT_CLASSES[variant]} ${paddingClass} gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
 
@@ -64,6 +73,22 @@ export function ActionButton(props: ButtonProps) {
       </span>
     );
 
+  const chipElement =
+    arrowChip && variant !== "ghost" ? (
+      <span
+        aria-hidden="true"
+        className={`cb-arrow-disc -mr-1.5 ${
+          variant === "primary"
+            ? "bg-white text-[var(--ink)]"
+            : variant === "inverted"
+              ? "bg-[var(--dark-plane)] text-white"
+              : "bg-[var(--ink)] text-white"
+        }`}
+      >
+        <ArrowUpRight className="h-3.5 w-3.5" />
+      </span>
+    ) : null;
+
   const content = rightMeta ? (
     <>
       {animatedLabel}
@@ -74,9 +99,13 @@ export function ActionButton(props: ButtonProps) {
         }`}
       />
       <span className="inline-flex items-center gap-1.5 font-medium opacity-90">{rightMeta}</span>
+      {chipElement}
     </>
   ) : (
-    animatedLabel
+    <>
+      {animatedLabel}
+      {chipElement}
+    </>
   );
 
   if ("to" in props && props.to !== undefined) {

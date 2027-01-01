@@ -79,8 +79,11 @@ export function InteractiveServicesShowcase() {
       {/* Left Column — Service Selector List */}
       <div className="lg:col-span-5">
         <Eyebrow label="Services" dot />
-        <h2 className="font-display mt-3 text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[42px]">
-          Eight practices, one team.
+        <h2 className="font-display mt-3 text-3xl font-normal leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl lg:text-[44px]">
+          Eight practices,{" "}
+          <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+            one team.
+          </em>
         </h2>
         <p className="mt-4 max-w-sm text-sm leading-[1.7] text-[var(--quiet)] sm:text-base">
           Select any practice to preview typical timelines, deliverables, and live UI modules.

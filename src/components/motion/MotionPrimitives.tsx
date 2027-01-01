@@ -328,12 +328,14 @@ interface ScrollBlurHeadingProps {
   lines: readonly string[];
   className?: string;
   as?: "h2" | "h3" | "p";
+  italicLineIndex?: number;
 }
 
 export function ScrollBlurHeading({
   lines,
   className = "",
   as = "h2",
+  italicLineIndex,
 }: ScrollBlurHeadingProps) {
   const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
@@ -351,8 +353,12 @@ export function ScrollBlurHeading({
     >
       {lines.map((line, lineIdx) => {
         const words = line.split(" ");
+        const isItalicLine = italicLineIndex === lineIdx;
         return (
-          <span key={`${line}-${lineIdx}`} className="block">
+          <span
+            key={`${line}-${lineIdx}`}
+            className={`block ${isItalicLine ? "font-editorial text-[1.14em] leading-[1.04] text-[var(--brand-dark)]" : ""}`}
+          >
             {words.map((word, wIdx) => {
               const delay = wordOffset * 0.055;
               wordOffset += 1;

@@ -4,7 +4,7 @@ import { Eyebrow } from "./Eyebrow";
 interface SectionHeaderProps {
   eyebrow?: string;
   dot?: boolean;
-  title: string;
+  title: ReactNode;
   description?: string;
   align?: "left" | "center";
   action?: ReactNode;

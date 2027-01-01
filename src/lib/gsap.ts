@@ -25,6 +25,7 @@ export function loadGsap(): Promise<LoadedGsap> {
         const gsap = gsapMod.default;
         const ScrollTrigger = stMod.ScrollTrigger;
         gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
 
         if (!fontsRefreshBound && typeof document !== "undefined") {
           fontsRefreshBound = true;

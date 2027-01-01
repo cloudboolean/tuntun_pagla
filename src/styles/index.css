@@ -19,6 +19,16 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  font-style: italic;
+  size-adjust: 76%;
+  ascent-override: 102%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --paper: #fcfbf8;
@@ -98,6 +108,13 @@
     color: var(--ink);
   }
 
+  .font-editorial {
+    font-family: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
   h4, h5, h6 {
     font-family: "Manrope", "Manrope Fallback", system-ui, sans-serif;
     color: var(--ink);
@@ -130,12 +147,12 @@
   }
 }
 
-/* Studio kinetic CTA buttons with crisp obsidian & cobalt hover physics */
+/* Studio machined pill CTA buttons with multi-layer physical depth */
 .aura-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 9999px;
   font-family: "Manrope", sans-serif;
   font-size: 13.5px;
   font-weight: 600;
@@ -143,7 +160,7 @@
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.22s ease,
-    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.22s ease,
     color 0.22s ease;
   cursor: pointer;
@@ -152,8 +169,11 @@
 .aura-btn-dark {
   background-color: var(--ink);
   color: #ffffff;
-  border: 1px solid var(--ink);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  border: 1px solid #1e293b;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.16),
+    0 4px 10px -2px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .aura-btn-dark:hover:not(:disabled) {
@@ -161,52 +181,76 @@
   border-color: var(--brand);
   transform: translateY(-1.5px);
   box-shadow:
-    0 12px 26px -10px rgba(37, 99, 235, 0.42),
-    0 2px 0 0 var(--brand);
+    0 12px 26px -10px rgba(37, 99, 235, 0.48),
+    0 2px 6px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .aura-btn-dark:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.16);
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
 }
 
 .aura-btn-light {
   background-color: #ffffff;
   color: var(--dark-plane);
-  border: 1px solid #ffffff;
-  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    0 8px 22px -6px rgba(0, 0, 0, 0.36),
+    inset 0 2px 6px rgba(255, 255, 255, 0.7);
 }
 
 .aura-btn-light:hover:not(:disabled) {
   background-color: #f8fafc;
   transform: translateY(-1.5px);
   box-shadow:
-    0 14px 30px -10px rgba(59, 130, 246, 0.55),
-    0 2px 0 0 var(--brand);
+    0 14px 30px -10px rgba(59, 130, 246, 0.56),
+    0 4px 12px rgba(0, 0, 0, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.85);
 }
 
 .aura-btn-light:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
-  box-shadow: none;
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .aura-btn-outline {
   background-color: #ffffff;
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.04),
+    0 4px 16px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .aura-btn-outline:hover:not(:disabled) {
   background-color: var(--paper-card);
   border-color: var(--ink);
   transform: translateY(-1.5px);
-  box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.24);
 }
 
 .aura-btn-outline:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(0) scale(0.975);
   box-shadow: none;
+}
+
+/* Contrasting arrow disc inside machined pill CTAs */
+.cb-arrow-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+.aura-btn:hover:not(:disabled) .cb-arrow-disc {
+  transform: translate(1.5px, -1.5px) scale(1.06);
 }
 
 /* Osmo-inspired kinetic label roll on button hover */
@@ -241,9 +285,38 @@
   }
 }
 
-/* True-color crisp product & case study imagery */
+/* True-color crisp product & case study imagery (MotionSites 700ms settle zoom) */
 .media-warm {
-  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+}
+
+/* Tactile SVG film grain for dark architectural planes (zero network requests) */
+.cb-grain-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* Faint architectural guide rails flanking desktop container edges */
+.cb-arch-rails {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .cb-arch-rails {
+    display: block;
+    margin-inline: auto;
+    max-width: 1340px;
+    border-inline: 1px solid rgba(15, 23, 42, 0.045);
+  }
 }
 
 /* Frosted studio glass */
@@ -527,6 +600,15 @@ html.lenis body {
   animation: cb-border-trail var(--trail-duration, 6s) linear infinite;
 }
 
+/* Reveal footer underneath page only when viewport is tall enough to show it uncropped */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .cb-sticky-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+  }
+}
+
 /* Defer offscreen layout/paint on non-sticky sections (zero gsap opacity:0 traps) */
 .cb-defer-section {
   content-visibility: auto;
@@ -536,6 +618,14 @@ html.lenis body {
 .cb-defer-compact {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
+}
+
+/* Defer non-sticky mobile layout for desktop-sticky / scrub sections */
+@media (max-width: 1023px) {
+  .cb-defer-mobile {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1100px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

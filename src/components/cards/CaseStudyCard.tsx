@@ -19,7 +19,7 @@ export function CaseStudyCard({ study, heading: Heading = "h3", priority = false
     >
       <SpotlightCard enableRipple className="flex h-full flex-col justify-between">
         <div>
-          <div className="aspect-[16/10] overflow-hidden border-b border-[var(--line)] bg-slate-950">
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--line)] bg-slate-950">
             <picture>
               <source
                 srcSet={casePhotoSources(study.image)}
@@ -34,9 +34,22 @@ export function CaseStudyCard({ study, heading: Heading = "h3", priority = false
                 loading={priority ? "eager" : "lazy"}
                 decoding={priority ? "sync" : "async"}
                 fetchPriority={priority ? "high" : undefined}
-                className="media-warm h-full w-full object-cover group-hover:scale-[1.04]"
+                className="media-warm h-full w-full object-cover group-hover:scale-[1.05]"
               />
             </picture>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/55 via-slate-950/15 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-slate-950/65 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md transition-all duration-300 group-hover:border-white/60 group-hover:bg-white group-hover:text-slate-950"
+            >
+              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-[70px] group-hover:opacity-100">
+                Explore
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </span>
           </div>
 
           <div className="p-6 sm:p-7">

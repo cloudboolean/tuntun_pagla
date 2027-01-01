@@ -241,6 +241,9 @@ function validateBuild() {
 
   check("GitHub Pages", () => {
     ok(read("CNAME").trim() === "cloudboolean.com" && files.has(".nojekyll"), "missing domain or .nojekyll");
+    ok(files.has("llms.txt") && read("llms.txt").includes("CloudBoolean"), "missing or invalid llms.txt");
+    ok(read("19782ef3d32744f999bdd309a09258f6.txt").trim() === "19782ef3d32744f999bdd309a09258f6", "missing Bing Webmaster key file");
+    ok(read("654d50de213d4ed183955b8c9f46aab1.txt").trim() === "654d50de213d4ed183955b8c9f46aab1", "missing IndexNow verification file");
     validateRobots(read("robots.txt"));
     for (const file of files) {
       ok(file === ".nojekyll" || !/(^|\/)\./.test(file), "unexpected hidden file in dist: " + file);

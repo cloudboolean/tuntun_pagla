@@ -50,7 +50,15 @@ export function StatsBand() {
       <Container>
         <SectionHeader
           eyebrow="Core Capabilities"
-          title="Software, cloud, and growth under one team."
+          title={
+            <>
+              Software, cloud, and{" "}
+              <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+                growth
+              </em>{" "}
+              under one team.
+            </>
+          }
           description="Custom operational software, reliable infrastructure, and tracked acquisition—built to work together."
         />
 

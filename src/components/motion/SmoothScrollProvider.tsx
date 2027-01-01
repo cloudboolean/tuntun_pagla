@@ -45,9 +45,9 @@ export function SmoothScrollProvider() {
       .then(([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          lerp: 0.13,
+          lerp: 0.11,
           smoothWheel: true,
-          wheelMultiplier: 1,
+          wheelMultiplier: 0.95,
           anchors: false,
         });
 

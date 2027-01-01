@@ -14,8 +14,11 @@ export function ClientWordmarkStrip() {
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <Eyebrow label="Clients" />
-              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.15] tracking-[-0.03em] text-[var(--ink)] sm:text-[36px]">
-                Trusted by teams in production.
+              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[var(--ink)] sm:text-[38px]">
+                Trusted by teams{" "}
+                <em className="font-editorial text-[1.14em] font-normal text-[var(--brand-dark)]">
+                  in production.
+                </em>
               </h2>
               <p className="mt-3 max-w-md text-[13px] leading-[1.85] text-[var(--quiet)] sm:text-sm">
                 Businesses running custom ERPs, clinic systems, websites, and growth funnels built
